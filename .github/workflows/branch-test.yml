@@ -4,7 +4,7 @@ name: Branch test (no live changes)
 # Saves the Neon cache and the report back to the same branch for review.
 on:
   push:
-    branches: [neon-details]
+    branches: [neon-details, neon-api]
     paths-ignore: ["branch-test/**", "cache/**"]
 
 permissions:
@@ -30,6 +30,9 @@ jobs:
       - name: Dry run against the current live data
         id: run
         continue-on-error: true
+        env:
+          NEON_ORG_ID: ${{ secrets.NEON_ORG_ID }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
         run: |
           mkdir -p branch-test
           BORP_DEBUG_DIR=branch-test python3 -I run.py --out branch-test/calendar-data.json

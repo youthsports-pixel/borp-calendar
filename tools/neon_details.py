@@ -4,7 +4,9 @@
 Usage: python3 -I tools/neon_details.py CACHE.json NEON-MONTH.json [NEON-MONTH.json ...]
        [--pause SECONDS] [--max-new N] [--no-browser]
 
-Fetches only event IDs that are not in the cache yet, or whose title changed. Pauses between fetches.
+Reads an event page when the event is new, its title changed, it could not be read before, or it was
+last read on an earlier day (so time and place edits come through at least daily). Events read from
+the Neon API in this run (--skip-api-run RUN) are skipped. Pauses between fetches.
 Prints one JSON line: {"fetched": n, "unreadable": [...], "cached": n}
 
 What it keeps per event ID (public information only):
@@ -166,6 +168,7 @@ def main():
             i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
         return default
     pause = float(opt('--pause', '6')); max_new = int(opt('--max-new', '400'))
+    skip_run = opt('--skip-api-run', '')
     no_browser = '--no-browser' in args
     args = [a for a in args if a != '--no-browser']
     cache_path, months = args[0], args[1:]
@@ -176,7 +179,17 @@ def main():
         d = json.load(open(f))
         for tok in d['sessions'].split():
             day, ti, eid = tok.split(':'); want[eid] = d['titles'][int(ti)]
-    todo = [e for e, title in want.items() if e not in cache or cache[e].get('neon_title') != title or not cache[e].get('ok')]
+    today = datetime.date.today().isoformat()
+    def needs_read(e, title):
+        c = cache.get(e)
+        if c is None or not c.get('ok'): return True
+        if skip_run and c.get('style') == 'api' and c.get('api_run') == skip_run:
+            return False  # read from the Neon API in this run
+        if c.get('neon_title') != title: return True
+        # Dec 9, 2026 fix: time and place edits in Neon keep the same title, so every page is
+        # read again once a day (next-gen pages always; legacy pages when the API did not run).
+        return c.get('checked') != today
+    todo = [e for e, title in want.items() if needs_read(e, title)]
     todo = todo[:max_new]
     fetched, browser, pw = 0, None, None
     for i, eid in enumerate(todo):

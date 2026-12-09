@@ -101,7 +101,28 @@ def main():
     if source == 'neon':
         # 3a. each session's details from its Neon event page (cached by event ID)
         cache = os.path.join(HERE, 'cache/neon-details.json')
-        code, txt = run(PY + ['tools/neon_details.py', cache] + month_files + ['--pause', str(CFG['neon_detail_pause_seconds'])])
+        dbg = os.environ.get('BORP_DEBUG_DIR')
+        if dbg:
+            os.makedirs(os.path.join(HERE, dbg), exist_ok=True)
+            shutil.copy(cache, os.path.join(work, 'page-cache-before.json'))
+        # legacy events: Neon API v2, every run. If it fails or the secrets are missing, read pages instead.
+        api_cmd = PY + ['tools/neon_api.py', cache] + ['%04d-%02d' % x for x in ym]
+        if dbg: api_cmd += ['--fields-out', os.path.join(HERE, dbg, 'api-fields.json')]
+        code, txt = run(api_cmd)
+        try: api = json.loads(last(txt))
+        except ValueError: api = {'api': 'failed', 'why': 'no answer'}
+        skip = []
+        if code == 0 and api.get('api') == 'ok':
+            say('Neon API: %d legacy events read (%d event lookups for fields the search does not offer).' % (api['events'], api['extra_gets']))
+            skip = ['--skip-api-run', api['run']]
+        else:
+            note = 'the API secrets are not set' if api.get('api') == 'no-secrets' else (api.get('why') or 'it failed')
+            say('NOTE: Neon API not used this run (%s). Event pages were read instead. Edits still come through, at least once a day.' % note)
+            result['api_fallback'] = note
+        if dbg:
+            code2, txt2 = run(PY + ['tools/compare_api_pages.py', os.path.join(work, 'page-cache-before.json'), cache] + month_files)
+            open(os.path.join(HERE, dbg, 'api-vs-page.txt'), 'w').write(txt2 + '\n')
+        code, txt = run(PY + ['tools/neon_details.py', cache] + month_files + ['--pause', str(CFG['neon_detail_pause_seconds'])] + skip)
         if code:
             stop('neon-details-crash', 'Reading the Neon event pages failed: ' + last(txt), 'Tell Raph. This needs a fix in the calendar code.')
         say('Neon event pages: ' + last(txt))

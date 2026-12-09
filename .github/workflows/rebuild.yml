@@ -32,6 +32,9 @@ jobs:
           test -x /usr/bin/google-chrome
       - name: Build, test, and replace the data only if every test passes
         id: run
+        env:
+          NEON_ORG_ID: ${{ secrets.NEON_ORG_ID }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
         run: python3 -I run.py
         continue-on-error: true
       - name: Email Molly when a run stops, and once when it recovers
