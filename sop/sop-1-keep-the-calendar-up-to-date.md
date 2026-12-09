@@ -2,7 +2,7 @@
 
 **Staff only edit Neon.** The calendar on borp.org updates by itself. Nobody pastes code, and nobody has to start anything.
 
-(Before Dec 2026, this SOP said to rebuild the calendar in a chat and paste it into WordPress. That is no longer needed once the Neon switch is live. The old way is still described in the repo README under `source: sheet`.)
+(Until Dec 2026, this SOP said to rebuild the calendar in a chat and paste it into WordPress. That is no longer needed. Since Dec 8, 2026 the calendar reads Neon directly.)
 
 ## What to do when an event changes
 

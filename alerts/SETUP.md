@@ -36,13 +36,17 @@ In GitHub: the repo, **Settings**, **Secrets and variables**, **Actions**, **New
 - Name `ALERT_URL`, value: the Web app URL from step 3.
 - Name `ALERT_TOKEN`, value: the token from step 1.
 
-## 5. Test it
+## 5. Test it (goes to youthsports@borp.org, not Molly)
 
-Ask Claude in the Website calendar project: "Send a test calendar alert using SOP 6." Or tell Raph. Molly should get one email from "BORP website calendar".
+1. In GitHub: the repo, **Actions** tab, **Send test alert**, **Run workflow**, then the green **Run workflow** button.
+2. Within a minute, youthsports@borp.org gets an email called "[TEST] Website calendar alert test" from "BORP website calendar".
+3. If the run shows a red X, open it. "not set up yet" means a secret is missing or misspelled. "denied" means the token in GitHub and in Script Properties are not the same.
+
+Real alerts go to Molly only after this works. Nothing else changes when you send a test.
 
 ## Good to know
 
-- The script only emails molly@borp.org. To change that, edit `TO` at the top of the script and deploy a new version.
+- Real alerts go only to molly@borp.org. Test alerts go only to youthsports@borp.org. To change either, edit `TO` or `TEST_TO` at the top of the script and deploy a new version.
 - At most 10 emails a day.
 - To turn alerts off: delete the `ALERT_URL` secret. Runs keep working, and the GitHub issue still opens.
 - If you change the script, use **Deploy**, **Manage deployments**, edit, **New version**, so the URL stays the same.

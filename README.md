@@ -59,6 +59,8 @@ When a run stops, Molly gets one plain-text email: what broke, that the website 
 
 Emails go through a small Google Apps Script web app in the youthsports@borp.org account (`alerts/apps-script.gs`). Setup steps: `alerts/SETUP.md`.
 
+To test alerts without emailing Molly: Actions tab, "Send test alert", "Run workflow". One email goes to youthsports@borp.org.
+
 ## Settings (`config.json`)
 
 - `source`: `neon` (read details from Neon event pages) or `sheet` (the Nov 2026 way: the sheet is the master list).
@@ -96,9 +98,10 @@ Preview without WordPress: https://youthsports-pixel.github.io/borp-calendar/
 - `tests/test_live.py`: the tests every run must pass
 - `tests/test_fixture.py`: proves the loader version matches the Nov 23 calendar exactly
 - `alerts/`: the Apps Script and its setup steps
+- `sop/`: SOP 1 for staff (also in the Website calendar project)
 
 ## Rules this follows
 
-- Calendar design rules and SOPs 1, 4, 5 and 6 from the Website calendar project.
+- Calendar design rules and SOPs 1, 4, 5 and 6 from the Website calendar project. SOP 1: `sop/sop-1-keep-the-calendar-up-to-date.md`.
 - Times and places are never guessed. If Neon and the sheet have nothing, the event shows "See the event page".
 - An automated scan is not a screen reader test. Test with VoiceOver or NVDA before this replaces the site's Calendar link.

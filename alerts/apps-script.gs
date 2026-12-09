@@ -6,11 +6,14 @@
  * Safety:
  * - Only requests with the right token are accepted. The token lives in Script Properties,
  *   never in this code. GitHub keeps its copy in a GitHub Secret.
- * - The recipient is fixed below. A request cannot choose who gets the email.
+ * - The recipients are fixed below. A request can only ask for test mode
+ *   (youthsports@borp.org instead of Molly). It cannot choose any other address.
  * - At most 10 emails a day, in case something goes wrong.
  * - Plain text email, so it reads well with a screen reader.
  */
 const TO = 'molly@borp.org';
+// Test mode: a request with "test": true goes here instead of to Molly.
+const TEST_TO = 'youthsports@borp.org';
 const MAX_PER_DAY = 10;
 
 function doPost(e) {
@@ -32,7 +35,8 @@ function doPost(e) {
   if (!underDailyLimit_()) {
     return reply_('daily limit');
   }
-  MailApp.sendEmail({ to: TO, subject: subject, body: body, name: 'BORP website calendar' });
+  const to = data.test === true ? TEST_TO : TO;
+  MailApp.sendEmail({ to: to, subject: (data.test === true ? '[TEST] ' : '') + subject, body: body, name: 'BORP website calendar' });
   return reply_('sent');
 }
 

@@ -1,0 +1,22 @@
+name: Send test alert
+
+# Sends one test email to youthsports@borp.org (not Molly). Changes nothing else.
+# Actions tab > Send test alert > Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send one test email to youthsports@borp.org
+        env:
+          ALERT_URL: ${{ secrets.ALERT_URL }}
+          ALERT_TOKEN: ${{ secrets.ALERT_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -I tools/send_alert.py --test "$RUN_URL"
