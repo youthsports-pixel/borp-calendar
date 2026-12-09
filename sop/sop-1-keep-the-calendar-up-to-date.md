@@ -17,13 +17,13 @@ Edit the event in Neon and save. Editing Neon is the sign-off: whoever updates t
 
 ## When it shows up
 
-Every 2 hours from 6 AM to 10 PM, an update reads Neon, rebuilds, and runs every test, including the accessibility scan at desktop and phone widths. If everything passes, borp.org shows the change within about 10 minutes.
+Every 30 minutes, around the clock, an update reads Neon, rebuilds, and runs every test, including the accessibility scan at desktop and phone widths. If everything passes, borp.org shows the change within about 10 minutes.
 
 To update right away: GitHub, repo `youthsports-pixel/borp-calendar`, Actions tab, "Rebuild calendar", "Run workflow". Or use SOP 6 prompt C.
 
 ## If the update stops
 
-Molly gets one email that says what broke and the one thing to fix. The website keeps showing the last good calendar, so members can still use it. After the fix, the next update picks it up, and Molly gets one "back to normal" email.
+Molly gets one email that says what broke and the one thing to fix. If it stops between 10 PM and 7 AM, the email waits until 7 AM (and is skipped if it fixed itself by then). The "back to normal" email also waits until 7 AM. The website keeps showing the last good calendar, so members can still use it. After the fix, the next update picks it up, and Molly gets one "back to normal" email.
 
 For help with a stop, use SOP 6 prompt B.
 

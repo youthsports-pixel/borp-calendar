@@ -4,8 +4,9 @@
 Usage: python3 -I tools/neon_details.py CACHE.json NEON-MONTH.json [NEON-MONTH.json ...]
        [--pause SECONDS] [--max-new N] [--no-browser]
 
-Reads an event page when the event is new, its title changed, it could not be read before, or it was
-last read on an earlier day (so time and place edits come through at least daily). Events read from
+Reads an event page when the event is new, its title changed, or it was last read on an earlier day
+(so time and place edits come through at least daily). A page that could not be read last time is
+tried again only every --retry-hours hours (default 3), since runs are every 30 minutes. Events read from
 the Neon API in this run (--skip-api-run RUN) are skipped. Pauses between fetches.
 Prints one JSON line: {"fetched": n, "unreadable": [...], "cached": n}
 
@@ -169,6 +170,7 @@ def main():
         return default
     pause = float(opt('--pause', '6')); max_new = int(opt('--max-new', '400'))
     skip_run = opt('--skip-api-run', '')
+    retry_hours = float(opt('--retry-hours', '3'))
     no_browser = '--no-browser' in args
     args = [a for a in args if a != '--no-browser']
     cache_path, months = args[0], args[1:]
@@ -180,9 +182,18 @@ def main():
         for tok in d['sessions'].split():
             day, ti, eid = tok.split(':'); want[eid] = d['titles'][int(ti)]
     today = datetime.date.today().isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    def tried_recently(c):
+        try: at = datetime.datetime.fromisoformat(c.get('checked_at') or '')
+        except ValueError: return False
+        return now - at < datetime.timedelta(hours=retry_hours)
     def needs_read(e, title):
         c = cache.get(e)
-        if c is None or not c.get('ok'): return True
+        if c is None: return True
+        if not c.get('ok'):
+            # Could not be read last time (for example Explore More Clinic): try again right away
+            # if its title changed, otherwise only every retry_hours hours.
+            return c.get('neon_title') != title or not tried_recently(c)
         if c.get('style') == 'api':
             # Read from the Neon API in this run: done. Otherwise (the search did not return it,
             # or the API failed this run) fall back to its public page right away.
@@ -218,7 +229,8 @@ def main():
             missing = [k for k in need if not rec.get(k)]
             why = 'missing ' + ', '.join(missing)
         entry = dict(rec or {}); entry.update(neon_title=want[eid], ok=ok, why='' if ok else why,
-                                               checked=datetime.date.today().isoformat())
+                                               checked=datetime.date.today().isoformat(),
+                                               checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'))
         cache[eid] = entry; fetched += 1
         if fetched % 10 == 0:
             json.dump(cache, open(cache_path, 'w'), indent=1, sort_keys=True)
