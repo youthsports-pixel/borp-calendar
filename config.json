@@ -1,10 +1,59 @@
 {
-  "sheet_csv_url": "https://docs.google.com/spreadsheets/d/1gwmyAluAG8opByWZia3ma3YcR79VTdwa4D7Ew5rWqnE/gviz/tq?tqx=out:csv&sheet=Events&headers=1",
-  "neon_calendar_url": "https://borp.app.neoncrm.com/nx/portal/event-calendar",
-  "data_url": "https://youthsports-pixel.github.io/borp-calendar/calendar-data.json",
-  "months_ahead": 1,
-  "neon_pause_seconds": 20,
-  "unknown_titles": "stop",
-  "max_drop_ratio": 0.5,
-  "axe_path": ".cache/node_modules/axe-core/axe.min.js"
+ "sheet_csv_url": "https://docs.google.com/spreadsheets/d/1gwmyAluAG8opByWZia3ma3YcR79VTdwa4D7Ew5rWqnE/gviz/tq?tqx=out:csv&sheet=Events&headers=1",
+ "neon_calendar_url": "https://borp.app.neoncrm.com/nx/portal/event-calendar",
+ "data_url": "https://youthsports-pixel.github.io/borp-calendar/calendar-data.json",
+ "months_ahead": 1,
+ "neon_pause_seconds": 20,
+ "unknown_titles": "stop",
+ "max_drop_ratio": 0.5,
+ "axe_path": ".cache/node_modules/axe-core/axe.min.js",
+ "source": "neon",
+ "max_unreadable_share": 0.2,
+ "neon_detail_pause_seconds": 6,
+ "who_source": "sheet",
+ "category_groups": {
+  "Adult Wheelchair Basketball": "wcbb",
+  "Youth Wheelchair Basketball": "wcbb",
+  "Goalball": "goalball",
+  "Power Soccer": "powersoccer",
+  "Wheelchair Rugby": "rugby",
+  "Pickleball": "pickleball",
+  "Rock Climbing": "climbing",
+  "In-Person Fitness": "fitness",
+  "Cycling": "cycling",
+  "Miscellaneous": "events",
+  "Virtual Fitness": "virtual",
+  "Special Events": "events"
+ },
+ "sheet_category_groups": {
+  "Adult Wheelchair Basketball": "wcbb",
+  "Youth Wheelchair Basketball": "wcbb",
+  "Goalball": "goalball",
+  "Power Soccer": "powersoccer",
+  "Wheelchair Rugby": "rugby",
+  "Pickleball": "pickleball",
+  "Rock Climbing": "climbing",
+  "In-Person Fitness": "fitness",
+  "Cycling": "cycling",
+  "Miscellaneous": "events",
+  "Virtual Fitness": "virtual",
+  "Special Events": "events"
+ },
+ "online_categories": [
+  "Virtual Fitness"
+ ],
+ "title_aliases": {
+  "Sit Fit. VIRTUAL Class": "Sit Fit",
+  "Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class": "Tai Chi and Internal Chinese Martial Arts Practice",
+  "Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual": "Staying Driven with Steph: An Adaptive Functional Fitness Class",
+  "Chair Yoga-Virtual": "Chair Yoga",
+  "Move to the Beats! VIRTUAL Class": "Move to the Beats!",
+  "Adapt & Strengthen with Nikki-virtual class": "Adapt & Strengthen with Nikki",
+  "Adaptive Pickleball Thursdays at Ocean View!": "Adaptive Pickleball Thursdays at Ocean View",
+  "Adaptive Pickleball Saturdays at Ocean View!": "Adaptive Pickleball Saturdays at Ocean View",
+  "BORP 50 Years of Power, Play, and Progress: Free Community Screening(Copied)": "BORP 50 Years of Power, Play, and Progress: Free Community Screening"
+ },
+ "venue_fill": {
+  "Youth Varsity Wheelchair Basketball Practice: Santa Rosa": "Santa Rosa Bible Church"
+ }
 }

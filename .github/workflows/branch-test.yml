@@ -1,0 +1,46 @@
+name: Branch test (no live changes)
+
+# Runs the whole update on a branch without touching the live data file or emailing anyone.
+# Saves the Neon cache and the report back to the same branch for review.
+on:
+  push:
+    branches: [neon-details]
+    paths-ignore: ["branch-test/**", "cache/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: branch-test
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: |
+          pip install playwright==1.49.1
+          npm install --prefix .cache axe-core@4.10.2
+      - name: Dry run against the current live data
+        id: run
+        continue-on-error: true
+        run: |
+          mkdir -p branch-test
+          python3 -I run.py --out branch-test/calendar-data.json
+      - name: Save the report and cache to this branch
+        if: always()
+        run: |
+          cp run-report.txt branch-test/report.txt 2>/dev/null || true
+          cp run-result.json branch-test/result.json 2>/dev/null || true
+          git add branch-test/ cache/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "borp-calendar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Branch test results $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

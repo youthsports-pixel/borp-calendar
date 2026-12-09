@@ -1,75 +1,104 @@
 # BORP programs calendar
 
-This keeps the calendar on borp.org up to date by itself. Nobody pastes code after setup.
+This keeps the calendar on borp.org up to date by itself. **Staff only ever edit Neon.**
 
 Public event information only. No member names, no Zoom links, no keys or passwords.
 
-## How it works
+## For staff: how to change the calendar
 
-1. A program manager changes an event in Neon. Editing Neon is the sign-off.
-2. Every 2 hours from 6 AM to 10 PM Pacific, GitHub runs `run.py`. It reads:
-   - the Events tab of the event sheet (times, places, who can come), and
-   - Neon's public calendar for this month and next (dates, Canceled, Closed).
-3. It builds the calendar data with the builder and runs every test:
-   - script check (no ampersand, no backslash, plain ASCII)
-   - every month, month tabs, list and month view
-   - keyboard, and phone widths 380 and 320
-   - axe accessibility scan with 0 issues allowed
-   - tap targets at least 44 pixels tall
-4. Only if every test passes and something changed, it replaces `docs/calendar-data.json`.
-   borp.org loads that file, so the calendar updates within about 10 minutes.
-5. If anything fails, nothing is replaced. borp.org keeps the last good version.
-   GitHub opens an issue called "The calendar stopped updating" with the reason.
-   The issue closes by itself once a run works again.
+Edit the event in Neon and save. That's it. Editing Neon is the sign-off.
+
+The next update (every 2 hours, 6 AM to 10 PM) reads the change, tests the calendar, and borp.org shows it within about 10 minutes.
+
+- **New event:** create it in Neon with a Category, date, start and end time, and address. It shows up on its own.
+- **Canceled or closed for one day:** use the SOP 4 title formats (`Canceled! ` or `**CLOSED** ` at the start).
+- **Different time for one day:** change the time in Neon, or add ` - 9-10am` at the end of the title (SOP 4).
+- **Different place:** change the address in Neon.
+- **Hide an event from the public calendar:** set "Show on public calendar?" to No on the event sheet.
+
+## Where each detail comes from
+
+| Detail | From |
+| --- | --- |
+| Date, Canceled, Closed | Neon public calendar |
+| Start and end time | A one-day time in the Neon title, else the Neon event page, else the event sheet |
+| Sport group (filter) | The Neon Category, mapped in `config.json` (`category_groups`). Unknown goes to Clinics and Special Events |
+| Street, city, ZIP | The Neon event page, else the event sheet |
+| Place name (like "Berkeley Adult School Gym") | The event sheet, when its street matches Neon's. Neon hides place names on public pages (see below) |
+| Online | Neon Category "Virtual Fitness", "virtual" in the title, or the sheet |
+| Who can come | The event sheet for programs it knows. New programs get no label. See `who_source` |
+| Hidden | Event sheet "Show on public calendar?" = No |
+
+The event sheet is now an override list. It is not needed for new events.
+
+**Why place names come from the sheet:** Neon shows an event's place name on its public page only when "display event location" is on, and that also prints Zoom links on public pages. So that setting stays off, and the street address is read from the event page's "Add to Google Calendar" link instead.
+
+## How a run works
+
+1. Read Neon's public calendar for this month and next.
+2. Read each session's public Neon event page (no login). Results are kept in `cache/neon-details.json` by event ID. Only new event IDs, or events whose title changed, are read again, with a pause between pages.
+   - Older Neon events hold their details in the page.
+   - Newer events open in the Neon Events app. Those are opened in Chrome (Playwright) and read from the page.
+   - The reader never keeps the summary, the description, the Virtual Meeting URL, or any link.
+3. Build the calendar data and run every test: every month, month tabs, list and month view, keyboard, phone widths 380 and 320, axe accessibility scan (0 issues allowed), tap targets at least 44 pixels.
+4. Only if every test passes and something changed, replace `docs/calendar-data.json`. borp.org loads that file.
+
+## Safety stops
+
+If any of these happen, nothing is replaced. borp.org keeps the last good version.
+
+- More than 20% of sessions cannot be read from Neon (`max_unreadable_share`). That usually means Neon changed its pages.
+- A month suddenly loses more than half its sessions (`max_drop_ratio`).
+- A Neon title has a one-day time that cannot be read, or ends before it starts.
+- The event sheet's header row changed.
+- Any test fails.
+
+## Alerts
+
+When a run stops, Molly gets one plain-text email: what broke, that the website still shows the last good calendar, and the one fix. Same problem on the next runs: no new email. When runs work again: one "back to normal" email. A GitHub issue is opened and closed too.
+
+Emails go through a small Google Apps Script web app in the youthsports@borp.org account (`alerts/apps-script.gs`). Setup steps: `alerts/SETUP.md`.
+
+## Settings (`config.json`)
+
+- `source`: `neon` (read details from Neon event pages) or `sheet` (the Nov 2026 way: the sheet is the master list).
+- `category_groups`: Neon Category to calendar sport group. Add a line when Neon gets a new Category.
+- `online_categories`: Neon Categories that are always online.
+- `who_source`: `sheet` (now) or `neon`. Neon's public event pages do not show who can come yet. If that changes, the reader can fill `who` in the cache and this setting switches to it.
+- `title_aliases`: Neon title to the event sheet's name, when they differ.
+- `max_unreadable_share`: default 0.2. `max_drop_ratio`: default 0.5. `months_ahead`: default 1.
+- `neon_detail_pause_seconds`: pause between Neon event pages. Default 6. Neon blocks fast page loads.
 
 ## Run it now
 
 GitHub, Actions tab, "Rebuild calendar", "Run workflow".
 
-## When it stops
-
-The report in the issue says why. Most common:
-
-- **No match for Neon title.** An event in Neon has no row on the event sheet. Add a row to the sheet, or fix the title in Neon using the SOP 4 formats.
-- **Could not read.** Neon or Google was down. The next run tries again.
-- **A month dropped from X to Y sessions.** That usually means Neon's page changed. A person should check.
-
-## Settings (`config.json`)
-
-- `unknown_titles`: what to do with a Neon event that is not on the sheet.
-  - `stop` (default): the whole update waits until someone adds a sheet row.
-  - `leave_off`: update everything else and leave that event off.
-  - `details_only`: show it with no time or place, and a Details link to its Neon page.
-- `months_ahead`: how many months after this one to show. Default 1.
-- `max_drop_ratio`: stop if a month loses more than this share of its sessions. Default 0.5.
-
 ## Setup, once
 
-**For Dora (borp.org):**
-
-1. Open the calendar page in Elementor (page ID 18930) and click the HTML widget.
-2. Replace everything in it with the contents of `wordpress/loader-snippet.html`.
-3. Save. Do not edit the snippet by hand.
-
-After this, WordPress never needs to change for event updates.
+**For Dora (borp.org):** open the calendar page in Elementor (page ID 18930), click the HTML widget, replace everything in it with `wordpress/loader-snippet.html`, and save. Do not edit the snippet by hand. After this, WordPress never needs to change for event updates.
 
 **GitHub Pages:** Settings, Pages, "Deploy from a branch", branch `main`, folder `/docs`.
+
+**Email alerts:** see `alerts/SETUP.md`.
 
 Preview without WordPress: https://youthsports-pixel.github.io/borp-calendar/
 
 ## What is in here
 
 - `run.py`: one automatic run
-- `builder/`: the calendar builder (Nov 23, 2026, plus months across a new year and the data file)
 - `tools/neon_to_json.py`: reads Neon's public calendar page
+- `tools/neon_details.py`: reads each Neon event page, with the cache
+- `tools/build_from_neon.py`: builds the calendar data from Neon plus the sheet overrides
 - `tools/sheet_to_programs.py`: reads the Events tab
+- `tools/send_alert.py`: the email alert (one per problem)
 - `tools/make_loader.py`: makes the WordPress snippet that loads the data file
+- `builder/`: the Nov 2026 builder (used when `source` is `sheet`, and for the fixture test)
 - `tests/test_live.py`: the tests every run must pass
 - `tests/test_fixture.py`: proves the loader version matches the Nov 23 calendar exactly
-- `builder/data/oneoffs.json`: one-time events that are in Neon but not on the sheet
+- `alerts/`: the Apps Script and its setup steps
 
 ## Rules this follows
 
-- Calendar design rules and SOP 1, 4 and 5 from the Website calendar project.
-- The builder stops instead of guessing times or places.
+- Calendar design rules and SOPs 1, 4, 5 and 6 from the Website calendar project.
+- Times and places are never guessed. If Neon and the sheet have nothing, the event shows "See the event page".
 - An automated scan is not a screen reader test. Test with VoiceOver or NVDA before this replaces the site's Calendar link.
