@@ -1,7 +1,7 @@
 {
- "outputFields": "GET /events/search/outputFields answered HTTP 403",
- "searchFields": "GET /events/search/searchFields answered HTTP 403",
- "search (2 fields)": "POST /events/search answered HTTP 403",
+ "outputFields": "ok",
+ "searchFields": "ok",
+ "search (2 fields)": "ok (keys: pagination, searchResults)",
  "one event": "ok (keys: archived, campaign, category, code, createAccountsforAttendees, detailsUrl, enableEventRegistrationForm, enableWaitListing, eventDates, eventDescription, financialSettings, id, location, maximumAttendees, name, publishEvent, registrationUrl, summary, thumbnailUrl, topic)",
  "event categories": "ok"
 }
