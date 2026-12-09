@@ -114,10 +114,19 @@ def main():
             label = '%s %d: %s (ID %s)' % (mon, day, re.sub(r'\s*\((Wednesday|Thursday)\)$', '', name), eid)
             if row and row[9].strip().lower() != 'yes':
                 report['LEFT OFF'].append(label + ', sheet says not on the public calendar'); continue
-            det = cache.get(eid) or {}
+            det = dict(cache.get(eid) or {})
             ok = bool(det.get('ok'))
+            if ok and det.get('style') == 'new':
+                # one Neon Events app event can hold several sessions: use this day's
+                sess = (det.get('sessions') or {}).get('%02d-%02d' % (m, day))
+                if sess:
+                    det.update(dict((k, v) for k, v in sess.items() if v or k != 'venue'))
+                    det['date'] = '%04d-%02d-%02d' % (y, m, day)
+                else:
+                    ok = False; det['why'] = 'this day is not on its Neon event page'
             if not ok:
                 unreadable += 1
+                det = {'why': det.get('why')}
                 report['COULD NOT READ FROM NEON'].append('%s, %s' % (label, det.get('why') or 'not read yet'))
             elif det.get('date') and not (det['date'] <= '%04d-%02d-%02d' % (y, m, day) <= (det.get('end_date') or det['date'])):
                 report['DATE MISMATCH'].append('%s: calendar day vs event page %s' % (label, det['date']))
@@ -173,7 +182,7 @@ def main():
                 # same street as the sheet, or Neon has no address: keep the sheet's place name and wording
                 place, addr = s_place, s_addr
             else:
-                place, addr = n_venue, ''
+                place, addr = ', '.join(x for x in [n_venue, n_city] if x), ''
             if len(addr) > 0 and addr.startswith(', '): addr = ''
             if row and ok and not ostart and n_start and s_start and (n_start, n_end) != (s_start, s_end):
                 report['NEON DIFFERS FROM THE SHEET'].append('%s: time %s to %s (sheet: %s to %s)' % (label, n_start, n_end, s_start, s_end))

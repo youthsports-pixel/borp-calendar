@@ -1802,7 +1802,7 @@
   "title": "",
   "venue": "",
   "virtual": false,
-  "why": "missing date, category",
+  "why": "re-read (new-style reader update)",
   "zip": ""
  },
  "209264": {
@@ -1819,7 +1819,7 @@
   "title": "",
   "venue": "",
   "virtual": false,
-  "why": "missing date, start, end, category",
+  "why": "re-read (new-style reader update)",
   "zip": ""
  },
  "209314": {
@@ -2618,7 +2618,7 @@
   "title": "",
   "venue": "",
   "virtual": false,
-  "why": "missing category",
+  "why": "re-read (new-style reader update)",
   "zip": ""
  }
 }

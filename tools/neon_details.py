@@ -117,21 +117,46 @@ def fetch_new(eid, browser_ctx):
     finally:
         page.close()
 
+MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+ADDR = re.compile(r'^(?:Meet:\s*)?(.*?),\s*([A-Za-z][A-Za-z .]+),\s*(?:CA|California),?\s*(\d{5})?\s*$')
+
 def parse_new_text(t):
-    t = LINK.sub(' ', t)  # never keep links
+    """Read the Neon Events app page (rendered text). One event can hold several sessions:
+       'Dec' / '12' / title / '10:00 AM - 4:00 PM PST' / ... / place name / 'street, City, CA, ZIP' / 'Get Tickets'.
+    Returns event-level fields plus 'sessions': {'MM-DD': {start, end, venue, street, city, zip}}.
+    The new-style page does not show the Category."""
+    t = LINK.sub(' ', t)
+    lines = [l.strip() for l in t.split('\n') if l.strip()]
     out = {'style': 'new', 'title': '', 'date': '', 'start': '', 'end': '', 'category': '',
-           'street': '', 'city': '', 'zip': '', 'venue': '', 'virtual': False}
-    m = re.search(r'([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}),? (\d{4})', t)
-    if m:
-        out['date'] = datetime.datetime.strptime('%s %s %s' % m.groups(), '%b %d %Y').date().isoformat()
-    m = re.search(r'(\d{1,2}):(\d{2})\s*([AaPp][Mm])\s*(?:-|to|–)\s*(\d{1,2}):(\d{2})\s*([AaPp][Mm])', t)
-    if m:
-        out['start'] = clean_time(*m.group(1, 2, 3)); out['end'] = clean_time(*m.group(4, 5, 6))
-    m = re.search(r'(\d{1,6} [^\n,]{2,60}?(?:St|Street|Ave|Avenue|Blvd|Way|Rd|Road|Dr|Drive|Ln|Lane|Ct|Pl|Pkwy)\.?)\s*,?\s*\n?\s*([A-Z][A-Za-z .]+),?\s*(?:CA|California)\s*(\d{5})?', t)
-    if m:
-        out['street'], out['city'], out['zip'] = m.group(1).strip(), m.group(2).strip(), m.group(3) or ''
-    m = re.search(r'Category\s*\n\s*([^\n]+)', t)
-    if m: out['category'] = m.group(1).strip()
+           'street': '', 'city': '', 'zip': '', 'venue': '', 'virtual': False, 'sessions': {}}
+    if 'Show more' in lines:
+        k = lines.index('Show more')
+        if k + 1 < len(lines) and not lines[k + 1].startswith('$') and lines[k + 1] != 'Get Tickets':
+            out['venue'] = lines[k + 1]
+    i = 0
+    while i < len(lines) - 3:
+        if lines[i] in MON3 and re.fullmatch(r'\d{1,2}', lines[i + 1]):
+            mmdd = '%02d-%02d' % (MON3.index(lines[i]) + 1, int(lines[i + 1]))
+            tm = re.match(r'(\d{1,2}):(\d{2})\s*([AP]M)\s*-\s*(\d{1,2}):(\d{2})\s*([AP]M)', lines[i + 3])
+            if tm:
+                sess = {'start': clean_time(*tm.group(1, 2, 3)), 'end': clean_time(*tm.group(4, 5, 6)),
+                        'venue': '', 'street': '', 'city': '', 'zip': ''}
+                j = i + 4
+                while j < len(lines) and lines[j] != 'Get Tickets' and not (lines[j] in MON3 and j + 1 < len(lines) and re.fullmatch(r'\d{1,2}', lines[j + 1])):
+                    am = ADDR.match(lines[j])
+                    if am and j > i + 4:
+                        street = am.group(1).strip()
+                        if re.match(r'\d', street):
+                            sess['street'] = street
+                        sess['city'], sess['zip'], sess['venue'] = am.group(2).strip(), am.group(3) or '', lines[j - 1]
+                    j += 1
+                out['sessions'][mmdd] = sess
+                i = j; continue
+        i += 1
+    if out['sessions']:
+        first = sorted(out['sessions'])[0]; f = out['sessions'][first]
+        out.update(start=f['start'], end=f['end'], street=f['street'], city=f['city'], zip=f['zip'], venue=f['venue'] or out['venue'])
+        out['date'] = first  # month-day only; the year comes from the calendar
     return out
 
 def main():
@@ -172,9 +197,10 @@ def main():
             rec, why = None, '%s' % type(ex).__name__
         if rec is None and not why:
             why = 'no event data on the page'
-        ok = bool(rec and rec.get('date') and rec.get('start') and rec.get('end') and rec.get('category'))
+        need = ('date', 'start', 'end') if (rec or {}).get('style') == 'new' else ('date', 'start', 'end', 'category')
+        ok = bool(rec and all(rec.get(k) for k in need))
         if rec and not ok:
-            missing = [k for k in ('date', 'start', 'end', 'category') if not rec.get(k)]
+            missing = [k for k in need if not rec.get(k)]
             why = 'missing ' + ', '.join(missing)
         entry = dict(rec or {}); entry.update(neon_title=want[eid], ok=ok, why='' if ok else why,
                                                checked=datetime.date.today().isoformat())
