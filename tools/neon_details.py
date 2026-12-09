@@ -183,8 +183,10 @@ def main():
     def needs_read(e, title):
         c = cache.get(e)
         if c is None or not c.get('ok'): return True
-        if skip_run and c.get('style') == 'api' and c.get('api_run') == skip_run:
-            return False  # read from the Neon API in this run
+        if c.get('style') == 'api':
+            # Read from the Neon API in this run: done. Otherwise (the search did not return it,
+            # or the API failed this run) fall back to its public page right away.
+            return not (skip_run and c.get('api_run') == skip_run)
         if c.get('neon_title') != title: return True
         # Dec 9, 2026 fix: time and place edits in Neon keep the same title, so every page is
         # read again once a day (next-gen pages always; legacy pages when the API did not run).
