@@ -360,7 +360,7 @@
     var end=(FIRST+DAYS)%7; if(end){ for(var j=end;j<7;j++) h+='<td><div class="bc-pad" aria-hidden="true"></div></td>'; }
     h+='</tr></tbody></table></div>';
     var evs2=by[sel]||[];
-    h+='<section class="bc-daypanel" aria-labelledby="bc-dayhead"><h3 class="bc-dayhead" aria-level="2" id="bc-dayhead"><span class="bc-big" aria-hidden="true">'+sel+'</span><span>'+dateLabel(sel)+'</span>'+dayTag(sel)+'</h3>'+
+    h+='<section class="bc-daypanel" aria-labelledby="bc-dayhead"><h3 class="bc-dayhead" aria-level="2" id="bc-dayhead"><span class="bc-big" aria-hidden="true">'+sel+'</span><span>'+dateLabel(sel)+'</span>'+(dayTag(sel)?'<span class="bc-sr"> </span>'+dayTag(sel):'')+'</h3>'+
       (evs2.length?cards(evs2):'<p class="bc-empty">No events on this day. Choose another day, or pick All programs.</p>')+'</section></div>';
     return h;
   }

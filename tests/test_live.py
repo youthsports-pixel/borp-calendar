@@ -65,6 +65,9 @@ async def run():
                 # month view
                 await page.click('label:has-text("A month calendar")'); await page.wait_for_timeout(500)
                 days = await page.locator('#bc-out button[data-day]').count()
+                # month view day heading: a real space before Today / Tomorrow
+                glued = await page.evaluate(r"Array.from(document.querySelectorAll('#bc-out h3')).map(function(h){return h.textContent;}).filter(function(t){return /\S(Today|Tomorrow)$/.test(t);})")
+                if glued: problems.append(tag + ' day heading runs into Today/Tomorrow: ' + glued[0][-40:])
                 if days != calendar.monthrange(M['y'], M['m'] + 1)[1]: problems.append(tag + ' month grid days %d' % days)
                 await axe(page, tag + ' month view')
                 # keyboard: arrow key moves to the next month tab
