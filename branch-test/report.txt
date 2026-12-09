@@ -1,13 +1,13 @@
-BORP calendar run, Dec 08, 2026 07:50 PM (Pacific time). Source: Neon event pages
+BORP calendar run, Dec 08, 2026 07:53 PM (Pacific time). Source: Neon event pages
 Months: December 2026, January 2027
 Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
 Neon 2026-12: 108 sessions, 39 titles
 Neon 2027-01: 48 sessions, 15 titles
-Neon event pages: {"fetched": 3, "cached": 154, "sessions_ids": 154, "unreadable": ["209263", "209264", "215276"]}
+Neon event pages: {"fetched": 3, "cached": 154, "sessions_ids": 154, "unreadable": ["209264"]}
 
 Neon build: December 2026, January 2027
 Sessions: December 108, January 48
-Read from Neon: 152 of 156 (3% could not be read)
+Read from Neon: 155 of 156 (1% could not be read)
 
 LEFT OFF
   none
@@ -30,10 +30,7 @@ CATEGORY NOT IN THE MAP
   none
 
 COULD NOT READ FROM NEON
-  December 12: December Cycling El Cerrito (ID 209263), missing date, category
-  December 13: Power Soccer Explore More Clinic (ID 209264), missing date, start, end, category
-  December 19: December Cycling El Cerrito (ID 209263), missing date, category
-  January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276), missing category
+  December 13: Power Soccer Explore More Clinic (ID 209264), missing date, start, end
 
 DATE MISMATCH
   none

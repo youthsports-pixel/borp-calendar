@@ -1791,19 +1791,37 @@
  "209263": {
   "category": "",
   "checked": "2026-12-09",
-  "city": "",
-  "date": "",
+  "city": "El Cerrito",
+  "date": "12-12",
   "end": "4:00 PM",
   "neon_title": "December Cycling El Cerrito",
-  "ok": false,
+  "ok": true,
+  "sessions": {
+   "12-12": {
+    "city": "El Cerrito",
+    "end": "4:00 PM",
+    "start": "10:00 AM",
+    "street": "",
+    "venue": "El Cerrito Del Norte BART",
+    "zip": "94530"
+   },
+   "12-19": {
+    "city": "",
+    "end": "4:00 PM",
+    "start": "10:00 AM",
+    "street": "",
+    "venue": "",
+    "zip": ""
+   }
+  },
   "start": "10:00 AM",
   "street": "",
   "style": "new",
   "title": "",
-  "venue": "",
+  "venue": "El Cerrito Del Norte BART",
   "virtual": false,
-  "why": "re-read (new-style reader update)",
-  "zip": ""
+  "why": "",
+  "zip": "94530"
  },
  "209264": {
   "category": "",
@@ -1813,13 +1831,14 @@
   "end": "",
   "neon_title": "Power Soccer Explore More Clinic",
   "ok": false,
+  "sessions": {},
   "start": "",
   "street": "",
   "style": "new",
   "title": "",
-  "venue": "",
+  "venue": "James Kenney Community Center",
   "virtual": false,
-  "why": "re-read (new-style reader update)",
+  "why": "missing date, start, end",
   "zip": ""
  },
  "209314": {
@@ -2608,17 +2627,27 @@
   "category": "",
   "checked": "2026-12-09",
   "city": "Oakland",
-  "date": "2027-01-25",
+  "date": "01-25",
   "end": "3:00 PM",
   "neon_title": "MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT)",
-  "ok": false,
+  "ok": true,
+  "sessions": {
+   "01-25": {
+    "city": "Oakland",
+    "end": "3:00 PM",
+    "start": "12:00 PM",
+    "street": "469 10th Street",
+    "venue": "Grassroots Open Assistive Tech (GOAT)",
+    "zip": "94607"
+   }
+  },
   "start": "12:00 PM",
   "street": "469 10th Street",
   "style": "new",
   "title": "",
-  "venue": "",
+  "venue": "Grassroots Open Assistive Tech (GOAT)",
   "virtual": false,
-  "why": "re-read (new-style reader update)",
-  "zip": ""
+  "why": "",
+  "zip": "94607"
  }
 }
