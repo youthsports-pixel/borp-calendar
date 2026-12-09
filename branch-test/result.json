@@ -1,8 +1,7 @@
 {
  "status": "ok",
- "changed": false,
+ "changed": true,
  "problem": "",
  "fix": "",
- "key": "",
- "api_fallback": "POST /events/search answered HTTP 403"
+ "key": ""
 }
