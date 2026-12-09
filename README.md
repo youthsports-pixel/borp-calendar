@@ -40,7 +40,7 @@ The event sheet is now an override list. It is not needed for new events.
    - The API user has Read Event plus Reports > View Report and Include Event Reports (needed for search).
    - Secrets `NEON_ORG_ID` and `NEON_API_KEY` reach the run as environment variables only. The key is never printed, logged or saved.
    - If the API fails or the secrets are missing, the run reads the event pages instead, says so in the report, and keeps going.
-3. Newer (next-gen) events, and any event the API did not cover: read the public Neon event page (no login). Results are kept in `cache/neon-details.json` by event ID. Each event is read again at least once a day, or right away if its title changes, with a pause between pages.
+3. Any event on the public calendar that this run's API search did not return (next-gen events, new ones too, or all of them if the API failed): read the public Neon event page (no login). There is no fixed list of IDs. Results are kept in `cache/neon-details.json` by event ID. Each page is read again at least once a day, or right away if its title changes, with a pause between pages.
    - Older Neon events hold their details in the page.
    - Newer events open in the Neon Events app. Those are opened in Chrome (Playwright) and read from the page.
    - The reader never keeps the summary, the description, the Virtual Meeting URL, or any link.
