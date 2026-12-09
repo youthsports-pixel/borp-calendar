@@ -252,10 +252,18 @@ def from_event(d):
     dates = d.get('eventDates') or {}
     return {'title': text(d.get('name')), 'date': clean_date(dates.get('startDate')), 'end_date': clean_date(dates.get('endDate')),
             'start': clean_time(dates.get('startTime')), 'end': clean_time(dates.get('endTime')),
-            'category': text(cat.get('name') if isinstance(cat, dict) else cat),
+            'category': category_name(cat),
             'venue': text(loc.get('name')), 'street': text(loc.get('address')),
             'city': text(loc.get('city')), 'zip': text(loc.get('zipCode'))[:5],
             'publish': d.get('publishEvent'), 'archived': d.get('archived')}
+
+def category_name(cat):
+    """The API gives the category as {"name": ...} or as a list of those. Use the first name."""
+    if isinstance(cat, list):
+        cat = next((c for c in cat if isinstance(c, dict) and c.get('name')), cat[0] if cat else '')
+    if isinstance(cat, dict):
+        cat = cat.get('name')
+    return text(cat)
 
 if __name__ == '__main__':
     main()
