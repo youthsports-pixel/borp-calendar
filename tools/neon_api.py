@@ -220,20 +220,8 @@ def main():
                         if not rec.get(k) and e.get(k) not in (None, ''): rec[k] = e[k]
             recs[eid] = rec
     except ApiError as ex:
-        if 'HTTP 403' not in str(ex) and 'not offered' not in str(ex):
-            print(json.dumps({'api': 'failed', 'why': str(ex)})); sys.exit(3)
-        # The API user may read single events but not search them: read each calendar event (at most 4 a second).
-        mode, why_get = 'get', str(ex)
-        failures = 0
-        for eid in on_calendar:
-            if (cache.get(eid) or {}).get('style') == 'new':
-                continue  # next-gen events are not in the API: their page is read instead
-            try:
-                recs[eid] = from_event(call('GET', '/events/%s' % eid, auth=auth) or {}); gets += 1
-            except ApiError as ex2:
-                failures += 1
-                if '404' not in str(ex2) and failures > 10:
-                    print(json.dumps({'api': 'failed', 'why': 'event lookups failing: ' + str(ex2)})); sys.exit(3)
+        # No one-by-one fallback: run.py reads the event pages instead and notes it in the report.
+        print(json.dumps({'api': 'failed', 'why': str(ex)})); sys.exit(3)
 
     got = 0
     for eid, rec in recs.items():
