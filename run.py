@@ -108,12 +108,16 @@ def main():
         # legacy events: Neon API v2, every run. If it fails or the secrets are missing, read pages instead.
         api_cmd = PY + ['tools/neon_api.py', cache] + ['%04d-%02d' % x for x in ym]
         if dbg: api_cmd += ['--fields-out', os.path.join(HERE, dbg, 'api-fields.json')]
+        api_cmd += ['--calendar'] + month_files
         code, txt = run(api_cmd)
         try: api = json.loads(last(txt))
         except ValueError: api = {'api': 'failed', 'why': 'no answer'}
         skip = []
         if code == 0 and api.get('api') == 'ok':
-            say('Neon API: %d legacy events read (%d event lookups for fields the search does not offer).' % (api['events'], api['extra_gets']))
+            if api.get('mode') == 'get':
+                say('Neon API: %d legacy events read one by one (search not allowed for this API user: %s).' % (api['events'], api.get('why_mode')))
+            else:
+                say('Neon API: %d legacy events read by search (%d event lookups for fields the search does not offer).' % (api['events'], api['extra_gets']))
             skip = ['--skip-api-run', api['run']]
         else:
             note = 'the API secrets are not set' if api.get('api') == 'no-secrets' else (api.get('why') or 'it failed')
