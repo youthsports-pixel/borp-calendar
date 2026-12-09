@@ -1,261 +1,13 @@
 Neon API vs event pages: 151 legacy events compared
 
-DIFFERENCES (date, time, category, city, ZIP, or street number) (151)
-  2026-12-01 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202765): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-01 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206632): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-02 Adult Wheelchair Basketball: San Jose (ID 204470): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-02 Chair Yoga-Virtual (ID 203515): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-02 Move to the Beats! VIRTUAL Class (ID 201260): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-02 Open Gym (ID 191726): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-02 Power Soccer Open Gym (ID 209262): category page "Power Soccer", API "[{'id': '5', 'name': 'Power Soccer', 'status': None}]"
-  2026-12-02 Weekly Goalball Practice (ID 206180): category page "Goalball", API "[{'id': '18', 'name': 'Goalball', 'status': None}]"
-  2026-12-02 Youth/ Young Adult Fitness Class (ID 198308): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-03 ** CLOSED** Cycling Center Thursday Open Hours (ID 162939): category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-03 Adapt & Strengthen with Nikki-virtual class (ID 202160): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-03 Adaptive Pickleball Thursdays at Ocean View! (ID 194041): category page "Pickleball", API "[{'id': '11', 'name': 'Pickleball', 'status': None}]"
-  2026-12-03 Adult Wheelchair Basketball: Berkeley (ID 204670): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-03 Open Gym- (ID 192476): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-04 Fitness for All (ID 210864): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-04 Rock Climbing at Berkeley Ironworks (ID 208440): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2026-12-05 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160834): category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-05 29th Annual BORP Goalball Invitational Tournament (ID 207105): category page "Special Events", API "[{'id': '20', 'name': 'Special Events', 'status': None}]"
-  2026-12-05 Adaptive Pickleball Saturdays at Ocean View! (ID 194591): category page "Pickleball", API "[{'id': '11', 'name': 'Pickleball', 'status': None}]"
-  2026-12-05 Power Soccer Practice: Berkeley (ID 205530): category page "Power Soccer", API "[{'id': '5', 'name': 'Power Soccer', 'status': None}]"
-  2026-12-05 San Francisco Wheelchair Basketball (ID 197558): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-05 Women's Wheelchair Basketball Practice: Berkeley (ID 205475): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-05 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 199249): category page "Youth Wheelchair Basketball", API "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]"
-  2026-12-05 Youth Varsity Wheelchair Basketball Practice: Santa Rosa (ID 199274): category page "Youth Wheelchair Basketball", API "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]"
-  2026-12-06 Wheelchair Rugby Practice (ID 195592): category page "Wheelchair Rugby", API "[{'id': '8', 'name': 'Wheelchair Rugby ', 'status': None}]"
-  2026-12-07 Canceled Today! Sit Fit. VIRTUAL Class (ID 200560): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-07 DIII Wheelchair Basketball Practice: Hayward (ID 196497): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-07 Gentle Stretch and Movement (ID 211614): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-08 Rock Climbing at Diablo Rock Gym (ID 207590): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2026-12-08 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202815): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-08 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206682): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-09 Adult Wheelchair Basketball: San Jose (ID 204520): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-09 Chair Yoga-Virtual (ID 203565): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-09 Move to the Beats! VIRTUAL Class (ID 201310): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-09 Open Gym (ID 209314): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-09 Weekly Goalball Practice (ID 206230): category page "Goalball", API "[{'id': '18', 'name': 'Goalball', 'status': None}]"
-  2026-12-09 Youth/ Young Adult Fitness Class (ID 198358): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-10 ** CLOSED** Cycling Center Thursday Open Hours (ID 162989): category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-10 Adapt & Strengthen with Nikki-virtual class (ID 202210): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-10 Adaptive Pickleball Thursdays at Ocean View! (ID 194091): category page "Pickleball", API "[{'id': '11', 'name': 'Pickleball', 'status': None}]"
-  2026-12-10 Adult Wheelchair Basketball: Berkeley (ID 204720): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-10 Open Gym- (ID 210064): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-11 Fitness for All (ID 210914): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-11 Rock Climbing at Berkeley Ironworks (ID 208490): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2026-12-12 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160884): start page "8:00 PM", API "10:00 AM"; end page "10:00 PM", API "2:00 PM"; category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-12 Adaptive Pickleball Saturdays at Ocean View! (ID 194641): category page "Pickleball", API "[{'id': '11', 'name': 'Pickleball', 'status': None}]"
-  2026-12-12 Power Soccer Practice: Berkeley (ID 193163): category page "Power Soccer", API "[{'id': '5', 'name': 'Power Soccer', 'status': None}]"
-  2026-12-12 San Francisco Wheelchair Basketball (ID 197608): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-12 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 198979): category page "Youth Wheelchair Basketball", API "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]"
-  2026-12-12 Youth Varsity Wheelchair Basketball Practice: Berkeley (ID 199304): category page "Youth Wheelchair Basketball", API "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]"
-  2026-12-13 Wheelchair Rugby Practice (ID 195642): category page "Wheelchair Rugby", API "[{'id': '8', 'name': 'Wheelchair Rugby ', 'status': None}]"
-  2026-12-14 DIII Wheelchair Basketball Practice: Hayward (ID 204820): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-14 Gentle Stretch and Movement (ID 211664): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-14 Sit Fit. VIRTUAL Class (ID 200610): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-15 BORP 50 Years of Power, Play, and Progress: Free Community Screening(Copied) (ID 215275): category page "Special Events", API "[{'id': '20', 'name': 'Special Events', 'status': None}]"
-  2026-12-15 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202865): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-15 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206732): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-16 Adult Wheelchair Basketball: San Jose (ID 204570): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-16 Chair Yoga-Virtual (ID 203615): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-16 Move to the Beats! VIRTUAL Class (ID 201360): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-16 Open Gym (ID 209364): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-16 Weekly Goalball Practice (ID 206280): category page "Goalball", API "[{'id': '18', 'name': 'Goalball', 'status': None}]"
-  2026-12-16 Youth/ Young Adult Fitness Class (ID 198408): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-17 ** CLOSED** Cycling Center Thursday Open Hours (ID 163039): category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-17 Adapt & Strengthen with Nikki-virtual class (ID 202260): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-17 Adaptive Pickleball Thursdays at Ocean View! (ID 194141): category page "Pickleball", API "[{'id': '11', 'name': 'Pickleball', 'status': None}]"
-  2026-12-17 Adult Wheelchair Basketball: Berkeley (ID 204770): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-17 Open Gym- (ID 210114): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-18 Fitness for All (ID 210964): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-18 Rock Climbing at Berkeley Ironworks (ID 208540): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2026-12-19 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160934): start page "8:00 PM", API "10:00 AM"; end page "9:00 PM", API "2:00 PM"; category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-19 3v3 Wheelchair Basketball Tournament (ID 209252): category page "Special Events", API "[{'id': '20', 'name': 'Special Events', 'status': None}]"
-  2026-12-19 Adaptive Pickleball Saturdays at Ocean View! (ID 194691): category page "Pickleball", API "[{'id': '11', 'name': 'Pickleball', 'status': None}]"
-  2026-12-19 Power Soccer Practice: Berkeley (ID 193213): category page "Power Soccer", API "[{'id': '5', 'name': 'Power Soccer', 'status': None}]"
-  2026-12-19 San Francisco Wheelchair Basketball (ID 197658): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-19 Women's Wheelchair Basketball Practice: Berkeley (ID 205525): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-19 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 199029): category page "Youth Wheelchair Basketball", API "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]"
-  2026-12-19 Youth Varsity Wheelchair Basketball Practice: Santa Rosa (ID 199279): category page "Youth Wheelchair Basketball", API "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]"
-  2026-12-20 Wheelchair Rugby Practice (ID 195692): category page "Wheelchair Rugby", API "[{'id': '8', 'name': 'Wheelchair Rugby ', 'status': None}]"
-  2026-12-21 DIII Wheelchair Basketball Practice: Hayward (ID 204870): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-21 Gentle Stretch and Movement (ID 211714): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-21 Sit Fit. VIRTUAL Class (ID 200660): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-22 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202915): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-22 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206782): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-23 Chair Yoga-Virtual (ID 203665): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-23 Move to the Beats! VIRTUAL Class (ID 201410): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-23 Open Gym (ID 209414): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-24 **CLOSED** Cycling Center Thursday Open Hours (ID 163089): category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-24 Cancelled! Adapt & Strengthen with Nikki-virtual class (ID 202310): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-24 Open Gym- (ID 210164): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-25 Fitness for All (ID 211014): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-26 **CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160984): category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-28 DIII Wheelchair Basketball Practice: Hayward (ID 204920): category page "Adult Wheelchair Basketball", API "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]"
-  2026-12-28 Gentle Stretch and Movement (ID 211764): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-28 Sit Fit. VIRTUAL Class (ID 200710): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-29 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202965): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-29 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206832): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-30 Chair Yoga-Virtual (ID 203715): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-30 Move to the Beats! VIRTUAL Class (ID 201460): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-30 Open Gym (ID 209464): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2026-12-31 **CLOSED** Cycling Center Thursday Open Hours (ID 163139): category page "Cycling", API "[{'id': '4', 'name': 'Cycling', 'status': None}]"
-  2026-12-31 Adapt & Strengthen with Nikki-virtual class (ID 213114): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2026-12-31 Adaptive Pickleball Thursdays at Ocean View - 6:30-8! (ID 194241): category page "Pickleball", API "[{'id': '11', 'name': 'Pickleball', 'status': None}]"
-  2026-12-31 Open Gym- (ID 210214): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-01 Fitness for All (ID 211064): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-02 Power Soccer Practice: Berkeley (ID 193218): category page "Power Soccer", API "[{'id': '5', 'name': 'Power Soccer', 'status': None}]"
-  2027-01-04 Gentle Stretch and Movement (ID 211814): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-04 Sit Fit. VIRTUAL Class (ID 200760): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-05 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 203015): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-05 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206882): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-06 Chair Yoga-Virtual (ID 203765): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-06 Move to the Beats! VIRTUAL Class (ID 201510): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-06 Open Gym (ID 209514): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-07 Adapt & Strengthen with Nikki-virtual class (ID 213164): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-07 Open Gym- (ID 210264): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-08 Fitness for All (ID 211114): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-08 Rock Climbing at Berkeley Ironworks (ID 208690): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2027-01-10 Monthly Community Goalball Practice at Cal (ID 207115): category page "Goalball", API "[{'id': '18', 'name': 'Goalball', 'status': None}]"
-  2027-01-11 Gentle Stretch and Movement (ID 211864): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-11 Sit Fit. VIRTUAL Class (ID 200810): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-12 Rock Climbing at Diablo Rock Gym (ID 207640): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2027-01-12 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 203065): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-12 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206932): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-13 Chair Yoga-Virtual (ID 203815): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-13 Move to the Beats! VIRTUAL Class (ID 201560): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-13 Open Gym (ID 209564): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-14 Adapt & Strengthen with Nikki-virtual class (ID 213214): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-14 Open Gym- (ID 210314): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-15 Fitness for All (ID 211164): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-15 Rock Climbing at Berkeley Ironworks (ID 208740): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2027-01-18 Gentle Stretch and Movement (ID 211914): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-18 Sit Fit. VIRTUAL Class (ID 213769): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-19 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206982): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-20 Chair Yoga-Virtual (ID 213819): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-20 Open Gym (ID 209614): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-21 Adapt & Strengthen with Nikki-virtual class (ID 213264): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-21 Open Gym- (ID 210364): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-22 Fitness for All (ID 211214): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-22 Rock Climbing at Berkeley Ironworks (ID 208790): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2027-01-23 Move to the Beats! VIRTUAL Class (ID 214569): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-23 Sit Fit. VIRTUAL Class (ID 212314): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-25 Gentle Stretch and Movement (ID 211964): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-26 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 207032): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-27 Chair Yoga-Virtual (ID 213869): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-27 Open Gym (ID 209664): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-28 Adapt & Strengthen with Nikki-virtual class (ID 213314): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-28 Open Gym- (ID 210414): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-29 Fitness for All (ID 211264): category page "In-Person Fitness", API "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]"
-  2027-01-29 Rock Climbing at Berkeley Ironworks (ID 208840): category page "Rock Climbing", API "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]"
-  2027-01-30 Move to the Beats! VIRTUAL Class (ID 214619): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
-  2027-01-30 Sit Fit. VIRTUAL Class (ID 212364): category page "Virtual Fitness", API "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]"
+DIFFERENCES (date, time, category, city, ZIP, or street number) (0)
+  none
 
 SAME PLACE, DIFFERENT WORDING (no change on the site: the sheet wording is kept when the street number matches) (0)
   none
 
-PLACE NAMES THE API HAS (event pages hide them) (99)
-  2026-12-02 Adult Wheelchair Basketball: San Jose (ID 204470): "Bascom Community Center"
-  2026-12-02 Open Gym (ID 191726): "Ed Roberts Campus"
-  2026-12-02 Power Soccer Open Gym (ID 209262): "James Kenney Community Center"
-  2026-12-02 Weekly Goalball Practice (ID 206180): "West Campus Gym"
-  2026-12-02 Youth/ Young Adult Fitness Class (ID 198308): "Ed Roberts Campus"
-  2026-12-03 ** CLOSED** Cycling Center Thursday Open Hours (ID 162939): "BORP Adaptive Cycling Center"
-  2026-12-03 Adaptive Pickleball Thursdays at Ocean View! (ID 194041): "Ocean View Park"
-  2026-12-03 Adult Wheelchair Basketball: Berkeley (ID 204670): "Adult School"
-  2026-12-03 Open Gym- (ID 192476): "Ed Roberts Campus"
-  2026-12-04 Fitness for All (ID 210864): "Ed Roberts Campus"
-  2026-12-04 Rock Climbing at Berkeley Ironworks (ID 208440): "Berkeley Ironworks"
-  2026-12-05 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160834): "BORP Adaptive Cycling Center"
-  2026-12-05 29th Annual BORP Goalball Invitational Tournament (ID 207105): "James Kenney Community Center"
-  2026-12-05 Adaptive Pickleball Saturdays at Ocean View! (ID 194591): "Ocean View Park"
-  2026-12-05 Power Soccer Practice: Berkeley (ID 205530): "James Kenney Community Center"
-  2026-12-05 San Francisco Wheelchair Basketball (ID 197558): "Glen Park Recreation Center"
-  2026-12-05 Women's Wheelchair Basketball Practice: Berkeley (ID 205475): "James Kenney Community Center"
-  2026-12-05 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 199249): "James Kenney Community Center"
-  2026-12-05 Youth Varsity Wheelchair Basketball Practice: Santa Rosa (ID 199274): "Santa Rosa Bible Church"
-  2026-12-06 Wheelchair Rugby Practice (ID 195592): "James Kenney Community Center"
-  2026-12-07 DIII Wheelchair Basketball Practice: Hayward (ID 196497): "Chabot College Practice Gym"
-  2026-12-07 Gentle Stretch and Movement (ID 211614): "Ed Roberts Campus"
-  2026-12-08 Rock Climbing at Diablo Rock Gym (ID 207590): "Diablo Rock Gym"
-  2026-12-09 Adult Wheelchair Basketball: San Jose (ID 204520): "Bascom Community Center"
-  2026-12-09 Open Gym (ID 209314): "Ed Roberts Campus"
-  2026-12-09 Weekly Goalball Practice (ID 206230): "West Campus Gym"
-  2026-12-09 Youth/ Young Adult Fitness Class (ID 198358): "Ed Roberts Campus"
-  2026-12-10 ** CLOSED** Cycling Center Thursday Open Hours (ID 162989): "BORP Adaptive Cycling Center"
-  2026-12-10 Adaptive Pickleball Thursdays at Ocean View! (ID 194091): "Ocean View Park"
-  2026-12-10 Adult Wheelchair Basketball: Berkeley (ID 204720): "Adult School"
-  2026-12-10 Open Gym- (ID 210064): "Ed Roberts Campus"
-  2026-12-11 Fitness for All (ID 210914): "Ed Roberts Campus"
-  2026-12-11 Rock Climbing at Berkeley Ironworks (ID 208490): "Berkeley Ironworks"
-  2026-12-12 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160884): "BORP Adaptive Cycling Center"
-  2026-12-12 Adaptive Pickleball Saturdays at Ocean View! (ID 194641): "Ocean View Park"
-  2026-12-12 Power Soccer Practice: Berkeley (ID 193163): "James Kenney Community Center"
-  2026-12-12 San Francisco Wheelchair Basketball (ID 197608): "Glen Park Recreation Center"
-  2026-12-12 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 198979): "James Kenney Community Center"
-  2026-12-12 Youth Varsity Wheelchair Basketball Practice: Berkeley (ID 199304): "James Kenney Community Center"
-  2026-12-13 Wheelchair Rugby Practice (ID 195642): "James Kenney Community Center"
-  2026-12-14 DIII Wheelchair Basketball Practice: Hayward (ID 204820): "Chabot College Practice Gym"
-  2026-12-14 Gentle Stretch and Movement (ID 211664): "Ed Roberts Campus"
-  2026-12-15 BORP 50 Years of Power, Play, and Progress: Free Community Screening(Copied) (ID 215275): "Ed Roberts Campus"
-  2026-12-16 Adult Wheelchair Basketball: San Jose (ID 204570): "Bascom Community Center"
-  2026-12-16 Open Gym (ID 209364): "Ed Roberts Campus"
-  2026-12-16 Weekly Goalball Practice (ID 206280): "West Campus Gym"
-  2026-12-16 Youth/ Young Adult Fitness Class (ID 198408): "Ed Roberts Campus"
-  2026-12-17 ** CLOSED** Cycling Center Thursday Open Hours (ID 163039): "BORP Adaptive Cycling Center"
-  2026-12-17 Adaptive Pickleball Thursdays at Ocean View! (ID 194141): "Ocean View Park"
-  2026-12-17 Adult Wheelchair Basketball: Berkeley (ID 204770): "Adult School"
-  2026-12-17 Open Gym- (ID 210114): "Ed Roberts Campus"
-  2026-12-18 Fitness for All (ID 210964): "Ed Roberts Campus"
-  2026-12-18 Rock Climbing at Berkeley Ironworks (ID 208540): "Berkeley Ironworks"
-  2026-12-19 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160934): "BORP Adaptive Cycling Center"
-  2026-12-19 3v3 Wheelchair Basketball Tournament (ID 209252): "Gene Friend Rec Center"
-  2026-12-19 Adaptive Pickleball Saturdays at Ocean View! (ID 194691): "Ocean View Park"
-  2026-12-19 Power Soccer Practice: Berkeley (ID 193213): "James Kenney Community Center"
-  2026-12-19 San Francisco Wheelchair Basketball (ID 197658): "Glen Park Recreation Center"
-  2026-12-19 Women's Wheelchair Basketball Practice: Berkeley (ID 205525): "James Kenney Community Center"
-  2026-12-19 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 199029): "James Kenney Community Center"
-  2026-12-19 Youth Varsity Wheelchair Basketball Practice: Santa Rosa (ID 199279): "Santa Rosa Bible Church"
-  2026-12-20 Wheelchair Rugby Practice (ID 195692): "James Kenney Community Center"
-  2026-12-21 DIII Wheelchair Basketball Practice: Hayward (ID 204870): "Chabot College Practice Gym"
-  2026-12-21 Gentle Stretch and Movement (ID 211714): "Ed Roberts Campus"
-  2026-12-23 Open Gym (ID 209414): "Ed Roberts Campus"
-  2026-12-24 **CLOSED** Cycling Center Thursday Open Hours (ID 163089): "BORP Adaptive Cycling Center"
-  2026-12-24 Open Gym- (ID 210164): "Ed Roberts Campus"
-  2026-12-25 Fitness for All (ID 211014): "Ed Roberts Campus"
-  2026-12-26 **CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160984): "BORP Adaptive Cycling Center"
-  2026-12-28 DIII Wheelchair Basketball Practice: Hayward (ID 204920): "Chabot College Practice Gym"
-  2026-12-28 Gentle Stretch and Movement (ID 211764): "Ed Roberts Campus"
-  2026-12-30 Open Gym (ID 209464): "Ed Roberts Campus"
-  2026-12-31 **CLOSED** Cycling Center Thursday Open Hours (ID 163139): "BORP Adaptive Cycling Center"
-  2026-12-31 Adaptive Pickleball Thursdays at Ocean View - 6:30-8! (ID 194241): "Ocean View Park"
-  2026-12-31 Open Gym- (ID 210214): "Ed Roberts Campus"
-  2027-01-01 Fitness for All (ID 211064): "Ed Roberts Campus"
-  2027-01-02 Power Soccer Practice: Berkeley (ID 193218): "James Kenney Community Center"
-  2027-01-04 Gentle Stretch and Movement (ID 211814): "Ed Roberts Campus"
-  2027-01-06 Open Gym (ID 209514): "Ed Roberts Campus"
-  2027-01-07 Open Gym- (ID 210264): "Ed Roberts Campus"
-  2027-01-08 Fitness for All (ID 211114): "Ed Roberts Campus"
-  2027-01-08 Rock Climbing at Berkeley Ironworks (ID 208690): "Berkeley Ironworks"
-  2027-01-10 Monthly Community Goalball Practice at Cal (ID 207115): "Berkeley RecWell - University of California, Berkeley"
-  2027-01-11 Gentle Stretch and Movement (ID 211864): "Ed Roberts Campus"
-  2027-01-12 Rock Climbing at Diablo Rock Gym (ID 207640): "Diablo Rock Gym"
-  2027-01-13 Open Gym (ID 209564): "Ed Roberts Campus"
-  2027-01-14 Open Gym- (ID 210314): "Ed Roberts Campus"
-  2027-01-15 Fitness for All (ID 211164): "Ed Roberts Campus"
-  2027-01-15 Rock Climbing at Berkeley Ironworks (ID 208740): "Berkeley Ironworks"
-  2027-01-18 Gentle Stretch and Movement (ID 211914): "Ed Roberts Campus"
-  2027-01-20 Open Gym (ID 209614): "Ed Roberts Campus"
-  2027-01-21 Open Gym- (ID 210364): "Ed Roberts Campus"
-  2027-01-22 Fitness for All (ID 211214): "Ed Roberts Campus"
-  2027-01-22 Rock Climbing at Berkeley Ironworks (ID 208790): "Berkeley Ironworks"
-  2027-01-25 Gentle Stretch and Movement (ID 211964): "Ed Roberts Campus"
-  2027-01-27 Open Gym (ID 209664): "Ed Roberts Campus"
-  2027-01-28 Open Gym- (ID 210414): "Ed Roberts Campus"
-  2027-01-29 Fitness for All (ID 211264): "Ed Roberts Campus"
-  2027-01-29 Rock Climbing at Berkeley Ironworks (ID 208840): "Berkeley Ironworks"
+PLACE NAMES THE API HAS (event pages hide them) (0)
+  none
 
 API SAYS NOT PUBLISHED OR ARCHIVED (but on the public calendar) (0)
   none
@@ -265,5 +17,155 @@ NOT FROM THE API (still read from the event page) (3)
   2026-12-13 Power Soccer Explore More Clinic (ID 209264): next-gen page
   2027-01-25 MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276): next-gen page
 
-NO EARLIER PAGE VALUE (0)
-  none
+NO EARLIER PAGE VALUE (151)
+  2026-12-01 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202765): no earlier page read to compare
+  2026-12-01 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206632): no earlier page read to compare
+  2026-12-02 Adult Wheelchair Basketball: San Jose (ID 204470): no earlier page read to compare
+  2026-12-02 Chair Yoga-Virtual (ID 203515): no earlier page read to compare
+  2026-12-02 Move to the Beats! VIRTUAL Class (ID 201260): no earlier page read to compare
+  2026-12-02 Open Gym (ID 191726): no earlier page read to compare
+  2026-12-02 Power Soccer Open Gym (ID 209262): no earlier page read to compare
+  2026-12-02 Weekly Goalball Practice (ID 206180): no earlier page read to compare
+  2026-12-02 Youth/ Young Adult Fitness Class (ID 198308): no earlier page read to compare
+  2026-12-03 ** CLOSED** Cycling Center Thursday Open Hours (ID 162939): no earlier page read to compare
+  2026-12-03 Adapt & Strengthen with Nikki-virtual class (ID 202160): no earlier page read to compare
+  2026-12-03 Adaptive Pickleball Thursdays at Ocean View! (ID 194041): no earlier page read to compare
+  2026-12-03 Adult Wheelchair Basketball: Berkeley (ID 204670): no earlier page read to compare
+  2026-12-03 Open Gym- (ID 192476): no earlier page read to compare
+  2026-12-04 Fitness for All (ID 210864): no earlier page read to compare
+  2026-12-04 Rock Climbing at Berkeley Ironworks (ID 208440): no earlier page read to compare
+  2026-12-05 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160834): no earlier page read to compare
+  2026-12-05 29th Annual BORP Goalball Invitational Tournament (ID 207105): no earlier page read to compare
+  2026-12-05 Adaptive Pickleball Saturdays at Ocean View! (ID 194591): no earlier page read to compare
+  2026-12-05 Power Soccer Practice: Berkeley (ID 205530): no earlier page read to compare
+  2026-12-05 San Francisco Wheelchair Basketball (ID 197558): no earlier page read to compare
+  2026-12-05 Women's Wheelchair Basketball Practice: Berkeley (ID 205475): no earlier page read to compare
+  2026-12-05 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 199249): no earlier page read to compare
+  2026-12-05 Youth Varsity Wheelchair Basketball Practice: Santa Rosa (ID 199274): no earlier page read to compare
+  2026-12-06 Wheelchair Rugby Practice (ID 195592): no earlier page read to compare
+  2026-12-07 Canceled Today! Sit Fit. VIRTUAL Class (ID 200560): no earlier page read to compare
+  2026-12-07 DIII Wheelchair Basketball Practice: Hayward (ID 196497): no earlier page read to compare
+  2026-12-07 Gentle Stretch and Movement (ID 211614): no earlier page read to compare
+  2026-12-08 Rock Climbing at Diablo Rock Gym (ID 207590): no earlier page read to compare
+  2026-12-08 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202815): no earlier page read to compare
+  2026-12-08 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206682): no earlier page read to compare
+  2026-12-09 Adult Wheelchair Basketball: San Jose (ID 204520): no earlier page read to compare
+  2026-12-09 Chair Yoga-Virtual (ID 203565): no earlier page read to compare
+  2026-12-09 Move to the Beats! VIRTUAL Class (ID 201310): no earlier page read to compare
+  2026-12-09 Open Gym (ID 209314): no earlier page read to compare
+  2026-12-09 Weekly Goalball Practice (ID 206230): no earlier page read to compare
+  2026-12-09 Youth/ Young Adult Fitness Class (ID 198358): no earlier page read to compare
+  2026-12-10 ** CLOSED** Cycling Center Thursday Open Hours (ID 162989): no earlier page read to compare
+  2026-12-10 Adapt & Strengthen with Nikki-virtual class (ID 202210): no earlier page read to compare
+  2026-12-10 Adaptive Pickleball Thursdays at Ocean View! (ID 194091): no earlier page read to compare
+  2026-12-10 Adult Wheelchair Basketball: Berkeley (ID 204720): no earlier page read to compare
+  2026-12-10 Open Gym- (ID 210064): no earlier page read to compare
+  2026-12-11 Fitness for All (ID 210914): no earlier page read to compare
+  2026-12-11 Rock Climbing at Berkeley Ironworks (ID 208490): no earlier page read to compare
+  2026-12-12 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160884): no earlier page read to compare
+  2026-12-12 Adaptive Pickleball Saturdays at Ocean View! (ID 194641): no earlier page read to compare
+  2026-12-12 Power Soccer Practice: Berkeley (ID 193163): no earlier page read to compare
+  2026-12-12 San Francisco Wheelchair Basketball (ID 197608): no earlier page read to compare
+  2026-12-12 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 198979): no earlier page read to compare
+  2026-12-12 Youth Varsity Wheelchair Basketball Practice: Berkeley (ID 199304): no earlier page read to compare
+  2026-12-13 Wheelchair Rugby Practice (ID 195642): no earlier page read to compare
+  2026-12-14 DIII Wheelchair Basketball Practice: Hayward (ID 204820): no earlier page read to compare
+  2026-12-14 Gentle Stretch and Movement (ID 211664): no earlier page read to compare
+  2026-12-14 Sit Fit. VIRTUAL Class (ID 200610): no earlier page read to compare
+  2026-12-15 BORP 50 Years of Power, Play, and Progress: Free Community Screening(Copied) (ID 215275): no earlier page read to compare
+  2026-12-15 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202865): no earlier page read to compare
+  2026-12-15 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206732): no earlier page read to compare
+  2026-12-16 Adult Wheelchair Basketball: San Jose (ID 204570): no earlier page read to compare
+  2026-12-16 Chair Yoga-Virtual (ID 203615): no earlier page read to compare
+  2026-12-16 Move to the Beats! VIRTUAL Class (ID 201360): no earlier page read to compare
+  2026-12-16 Open Gym (ID 209364): no earlier page read to compare
+  2026-12-16 Weekly Goalball Practice (ID 206280): no earlier page read to compare
+  2026-12-16 Youth/ Young Adult Fitness Class (ID 198408): no earlier page read to compare
+  2026-12-17 ** CLOSED** Cycling Center Thursday Open Hours (ID 163039): no earlier page read to compare
+  2026-12-17 Adapt & Strengthen with Nikki-virtual class (ID 202260): no earlier page read to compare
+  2026-12-17 Adaptive Pickleball Thursdays at Ocean View! (ID 194141): no earlier page read to compare
+  2026-12-17 Adult Wheelchair Basketball: Berkeley (ID 204770): no earlier page read to compare
+  2026-12-17 Open Gym- (ID 210114): no earlier page read to compare
+  2026-12-18 Fitness for All (ID 210964): no earlier page read to compare
+  2026-12-18 Rock Climbing at Berkeley Ironworks (ID 208540): no earlier page read to compare
+  2026-12-19 ** CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160934): no earlier page read to compare
+  2026-12-19 3v3 Wheelchair Basketball Tournament (ID 209252): no earlier page read to compare
+  2026-12-19 Adaptive Pickleball Saturdays at Ocean View! (ID 194691): no earlier page read to compare
+  2026-12-19 Power Soccer Practice: Berkeley (ID 193213): no earlier page read to compare
+  2026-12-19 San Francisco Wheelchair Basketball (ID 197658): no earlier page read to compare
+  2026-12-19 Women's Wheelchair Basketball Practice: Berkeley (ID 205525): no earlier page read to compare
+  2026-12-19 Youth Recreation Wheelchair Basketball Practice: Berkeley (ID 199029): no earlier page read to compare
+  2026-12-19 Youth Varsity Wheelchair Basketball Practice: Santa Rosa (ID 199279): no earlier page read to compare
+  2026-12-20 Wheelchair Rugby Practice (ID 195692): no earlier page read to compare
+  2026-12-21 DIII Wheelchair Basketball Practice: Hayward (ID 204870): no earlier page read to compare
+  2026-12-21 Gentle Stretch and Movement (ID 211714): no earlier page read to compare
+  2026-12-21 Sit Fit. VIRTUAL Class (ID 200660): no earlier page read to compare
+  2026-12-22 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202915): no earlier page read to compare
+  2026-12-22 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206782): no earlier page read to compare
+  2026-12-23 Chair Yoga-Virtual (ID 203665): no earlier page read to compare
+  2026-12-23 Move to the Beats! VIRTUAL Class (ID 201410): no earlier page read to compare
+  2026-12-23 Open Gym (ID 209414): no earlier page read to compare
+  2026-12-24 **CLOSED** Cycling Center Thursday Open Hours (ID 163089): no earlier page read to compare
+  2026-12-24 Cancelled! Adapt & Strengthen with Nikki-virtual class (ID 202310): no earlier page read to compare
+  2026-12-24 Open Gym- (ID 210164): no earlier page read to compare
+  2026-12-25 Fitness for All (ID 211014): no earlier page read to compare
+  2026-12-26 **CLOSED** Berkeley Cycling Center Saturday Open Hours (ID 160984): no earlier page read to compare
+  2026-12-28 DIII Wheelchair Basketball Practice: Hayward (ID 204920): no earlier page read to compare
+  2026-12-28 Gentle Stretch and Movement (ID 211764): no earlier page read to compare
+  2026-12-28 Sit Fit. VIRTUAL Class (ID 200710): no earlier page read to compare
+  2026-12-29 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 202965): no earlier page read to compare
+  2026-12-29 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206832): no earlier page read to compare
+  2026-12-30 Chair Yoga-Virtual (ID 203715): no earlier page read to compare
+  2026-12-30 Move to the Beats! VIRTUAL Class (ID 201460): no earlier page read to compare
+  2026-12-30 Open Gym (ID 209464): no earlier page read to compare
+  2026-12-31 **CLOSED** Cycling Center Thursday Open Hours (ID 163139): no earlier page read to compare
+  2026-12-31 Adapt & Strengthen with Nikki-virtual class (ID 213114): no earlier page read to compare
+  2026-12-31 Adaptive Pickleball Thursdays at Ocean View - 6:30-8! (ID 194241): no earlier page read to compare
+  2026-12-31 Open Gym- (ID 210214): no earlier page read to compare
+  2027-01-01 Fitness for All (ID 211064): no earlier page read to compare
+  2027-01-02 Power Soccer Practice: Berkeley (ID 193218): no earlier page read to compare
+  2027-01-04 Gentle Stretch and Movement (ID 211814): no earlier page read to compare
+  2027-01-04 Sit Fit. VIRTUAL Class (ID 200760): no earlier page read to compare
+  2027-01-05 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 203015): no earlier page read to compare
+  2027-01-05 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206882): no earlier page read to compare
+  2027-01-06 Chair Yoga-Virtual (ID 203765): no earlier page read to compare
+  2027-01-06 Move to the Beats! VIRTUAL Class (ID 201510): no earlier page read to compare
+  2027-01-06 Open Gym (ID 209514): no earlier page read to compare
+  2027-01-07 Adapt & Strengthen with Nikki-virtual class (ID 213164): no earlier page read to compare
+  2027-01-07 Open Gym- (ID 210264): no earlier page read to compare
+  2027-01-08 Fitness for All (ID 211114): no earlier page read to compare
+  2027-01-08 Rock Climbing at Berkeley Ironworks (ID 208690): no earlier page read to compare
+  2027-01-10 Monthly Community Goalball Practice at Cal (ID 207115): no earlier page read to compare
+  2027-01-11 Gentle Stretch and Movement (ID 211864): no earlier page read to compare
+  2027-01-11 Sit Fit. VIRTUAL Class (ID 200810): no earlier page read to compare
+  2027-01-12 Rock Climbing at Diablo Rock Gym (ID 207640): no earlier page read to compare
+  2027-01-12 Staying Driven with Steph: An Adaptive Functional Fitness Class-Virtual (ID 203065): no earlier page read to compare
+  2027-01-12 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206932): no earlier page read to compare
+  2027-01-13 Chair Yoga-Virtual (ID 203815): no earlier page read to compare
+  2027-01-13 Move to the Beats! VIRTUAL Class (ID 201560): no earlier page read to compare
+  2027-01-13 Open Gym (ID 209564): no earlier page read to compare
+  2027-01-14 Adapt & Strengthen with Nikki-virtual class (ID 213214): no earlier page read to compare
+  2027-01-14 Open Gym- (ID 210314): no earlier page read to compare
+  2027-01-15 Fitness for All (ID 211164): no earlier page read to compare
+  2027-01-15 Rock Climbing at Berkeley Ironworks (ID 208740): no earlier page read to compare
+  2027-01-18 Gentle Stretch and Movement (ID 211914): no earlier page read to compare
+  2027-01-18 Sit Fit. VIRTUAL Class (ID 213769): no earlier page read to compare
+  2027-01-19 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 206982): no earlier page read to compare
+  2027-01-20 Chair Yoga-Virtual (ID 213819): no earlier page read to compare
+  2027-01-20 Open Gym (ID 209614): no earlier page read to compare
+  2027-01-21 Adapt & Strengthen with Nikki-virtual class (ID 213264): no earlier page read to compare
+  2027-01-21 Open Gym- (ID 210364): no earlier page read to compare
+  2027-01-22 Fitness for All (ID 211214): no earlier page read to compare
+  2027-01-22 Rock Climbing at Berkeley Ironworks (ID 208790): no earlier page read to compare
+  2027-01-23 Move to the Beats! VIRTUAL Class (ID 214569): no earlier page read to compare
+  2027-01-23 Sit Fit. VIRTUAL Class (ID 212314): no earlier page read to compare
+  2027-01-25 Gentle Stretch and Movement (ID 211964): no earlier page read to compare
+  2027-01-26 Tai Chi and Internal Chinese Martial Arts Practice. VIRTUAL Class (ID 207032): no earlier page read to compare
+  2027-01-27 Chair Yoga-Virtual (ID 213869): no earlier page read to compare
+  2027-01-27 Open Gym (ID 209664): no earlier page read to compare
+  2027-01-28 Adapt & Strengthen with Nikki-virtual class (ID 213314): no earlier page read to compare
+  2027-01-28 Open Gym- (ID 210414): no earlier page read to compare
+  2027-01-29 Fitness for All (ID 211264): no earlier page read to compare
+  2027-01-29 Rock Climbing at Berkeley Ironworks (ID 208840): no earlier page read to compare
+  2027-01-30 Move to the Beats! VIRTUAL Class (ID 214619): no earlier page read to compare
+  2027-01-30 Sit Fit. VIRTUAL Class (ID 212364): no earlier page read to compare

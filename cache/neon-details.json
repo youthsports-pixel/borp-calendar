@@ -1,8 +1,8 @@
 {
  "160834": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-05",
@@ -20,9 +20,9 @@
   "zip": "94710"
  },
  "160884": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-12",
@@ -40,9 +40,9 @@
   "zip": "94710"
  },
  "160934": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-19",
@@ -60,9 +60,9 @@
   "zip": "94710"
  },
  "160984": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-26",
@@ -80,9 +80,9 @@
   "zip": "94710"
  },
  "162939": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-03",
@@ -100,9 +100,9 @@
   "zip": "94710"
  },
  "162989": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-10",
@@ -120,9 +120,9 @@
   "zip": "94710"
  },
  "163039": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-17",
@@ -140,9 +140,9 @@
   "zip": "94710"
  },
  "163089": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-24",
@@ -160,9 +160,9 @@
   "zip": "94710"
  },
  "163139": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '4', 'name': 'Cycling', 'status': None}]",
+  "category": "Cycling",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-31",
@@ -180,9 +180,9 @@
   "zip": "94710"
  },
  "191726": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-02",
@@ -200,9 +200,9 @@
   "zip": "94703"
  },
  "192476": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-03",
@@ -220,9 +220,9 @@
   "zip": "94703"
  },
  "193163": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '5', 'name': 'Power Soccer', 'status': None}]",
+  "category": "Power Soccer",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-12",
@@ -240,9 +240,9 @@
   "zip": "94710"
  },
  "193213": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '5', 'name': 'Power Soccer', 'status': None}]",
+  "category": "Power Soccer",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-19",
@@ -260,9 +260,9 @@
   "zip": "94710"
  },
  "193218": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '5', 'name': 'Power Soccer', 'status': None}]",
+  "category": "Power Soccer",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-02",
@@ -280,9 +280,9 @@
   "zip": "94703"
  },
  "194041": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '11', 'name': 'Pickleball', 'status': None}]",
+  "category": "Pickleball",
   "checked": "2026-12-09",
   "city": "Albany",
   "date": "2026-12-03",
@@ -300,9 +300,9 @@
   "zip": "94706"
  },
  "194091": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '11', 'name': 'Pickleball', 'status': None}]",
+  "category": "Pickleball",
   "checked": "2026-12-09",
   "city": "Albany",
   "date": "2026-12-10",
@@ -320,9 +320,9 @@
   "zip": "94706"
  },
  "194141": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '11', 'name': 'Pickleball', 'status': None}]",
+  "category": "Pickleball",
   "checked": "2026-12-09",
   "city": "Albany",
   "date": "2026-12-17",
@@ -340,9 +340,9 @@
   "zip": "94706"
  },
  "194241": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '11', 'name': 'Pickleball', 'status': None}]",
+  "category": "Pickleball",
   "checked": "2026-12-09",
   "city": "Albany",
   "date": "2026-12-31",
@@ -360,9 +360,9 @@
   "zip": "94706"
  },
  "194591": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '11', 'name': 'Pickleball', 'status': None}]",
+  "category": "Pickleball",
   "checked": "2026-12-09",
   "city": "Albany",
   "date": "2026-12-05",
@@ -380,9 +380,9 @@
   "zip": "94706"
  },
  "194641": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '11', 'name': 'Pickleball', 'status': None}]",
+  "category": "Pickleball",
   "checked": "2026-12-09",
   "city": "Albany",
   "date": "2026-12-12",
@@ -400,9 +400,9 @@
   "zip": "94706"
  },
  "194691": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '11', 'name': 'Pickleball', 'status': None}]",
+  "category": "Pickleball",
   "checked": "2026-12-09",
   "city": "Albany",
   "date": "2026-12-19",
@@ -420,9 +420,9 @@
   "zip": "94706"
  },
  "195592": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '8', 'name': 'Wheelchair Rugby ', 'status': None}]",
+  "category": "Wheelchair Rugby",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-06",
@@ -440,9 +440,9 @@
   "zip": "94710"
  },
  "195642": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '8', 'name': 'Wheelchair Rugby ', 'status': None}]",
+  "category": "Wheelchair Rugby",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-13",
@@ -460,9 +460,9 @@
   "zip": "94710"
  },
  "195692": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '8', 'name': 'Wheelchair Rugby ', 'status': None}]",
+  "category": "Wheelchair Rugby",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-20",
@@ -480,9 +480,9 @@
   "zip": "94710"
  },
  "196497": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Hayward",
   "date": "2026-12-07",
@@ -500,9 +500,9 @@
   "zip": "94545"
  },
  "197558": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "San Francisco",
   "date": "2026-12-05",
@@ -520,9 +520,9 @@
   "zip": "94131"
  },
  "197608": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "San Francisco",
   "date": "2026-12-12",
@@ -540,9 +540,9 @@
   "zip": "94131"
  },
  "197658": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "San Francisco",
   "date": "2026-12-19",
@@ -560,9 +560,9 @@
   "zip": "94131"
  },
  "198308": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-02",
@@ -580,9 +580,9 @@
   "zip": "94703"
  },
  "198358": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-09",
@@ -600,9 +600,9 @@
   "zip": "94703"
  },
  "198408": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-16",
@@ -620,9 +620,9 @@
   "zip": "94703"
  },
  "198979": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]",
+  "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-12",
@@ -640,9 +640,9 @@
   "zip": "94710"
  },
  "199029": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]",
+  "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-19",
@@ -660,9 +660,9 @@
   "zip": "94710"
  },
  "199249": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]",
+  "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-05",
@@ -680,9 +680,9 @@
   "zip": "94710"
  },
  "199274": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]",
+  "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Santa Rosa",
   "date": "2026-12-05",
@@ -700,9 +700,9 @@
   "zip": "95409"
  },
  "199279": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]",
+  "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Santa Rosa",
   "date": "2026-12-19",
@@ -720,9 +720,9 @@
   "zip": "95409"
  },
  "199304": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '14', 'name': 'Youth Wheelchair Basketball', 'status': None}]",
+  "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-12",
@@ -740,9 +740,9 @@
   "zip": "94710"
  },
  "200560": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-07",
@@ -760,9 +760,9 @@
   "zip": ""
  },
  "200610": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-14",
@@ -780,9 +780,9 @@
   "zip": ""
  },
  "200660": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-21",
@@ -800,9 +800,9 @@
   "zip": ""
  },
  "200710": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-28",
@@ -820,9 +820,9 @@
   "zip": ""
  },
  "200760": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-04",
@@ -840,9 +840,9 @@
   "zip": ""
  },
  "200810": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-11",
@@ -860,9 +860,9 @@
   "zip": ""
  },
  "201260": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-02",
@@ -880,9 +880,9 @@
   "zip": ""
  },
  "201310": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-09",
@@ -900,9 +900,9 @@
   "zip": ""
  },
  "201360": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-16",
@@ -920,9 +920,9 @@
   "zip": ""
  },
  "201410": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-23",
@@ -940,9 +940,9 @@
   "zip": ""
  },
  "201460": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-30",
@@ -960,9 +960,9 @@
   "zip": ""
  },
  "201510": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-06",
@@ -980,9 +980,9 @@
   "zip": ""
  },
  "201560": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-13",
@@ -1000,9 +1000,9 @@
   "zip": ""
  },
  "202160": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-03",
@@ -1020,9 +1020,9 @@
   "zip": ""
  },
  "202210": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-10",
@@ -1040,9 +1040,9 @@
   "zip": ""
  },
  "202260": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-17",
@@ -1060,9 +1060,9 @@
   "zip": ""
  },
  "202310": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-24",
@@ -1080,9 +1080,9 @@
   "zip": ""
  },
  "202765": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-01",
@@ -1100,9 +1100,9 @@
   "zip": ""
  },
  "202815": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-08",
@@ -1120,9 +1120,9 @@
   "zip": ""
  },
  "202865": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-15",
@@ -1140,9 +1140,9 @@
   "zip": ""
  },
  "202915": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-22",
@@ -1160,9 +1160,9 @@
   "zip": ""
  },
  "202965": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-29",
@@ -1180,9 +1180,9 @@
   "zip": ""
  },
  "203015": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-05",
@@ -1200,9 +1200,9 @@
   "zip": ""
  },
  "203065": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-12",
@@ -1220,9 +1220,9 @@
   "zip": ""
  },
  "203515": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-02",
@@ -1240,9 +1240,9 @@
   "zip": ""
  },
  "203565": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-09",
@@ -1260,9 +1260,9 @@
   "zip": ""
  },
  "203615": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-16",
@@ -1280,9 +1280,9 @@
   "zip": ""
  },
  "203665": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-23",
@@ -1300,9 +1300,9 @@
   "zip": ""
  },
  "203715": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-30",
@@ -1320,9 +1320,9 @@
   "zip": ""
  },
  "203765": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-06",
@@ -1340,9 +1340,9 @@
   "zip": ""
  },
  "203815": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-13",
@@ -1360,9 +1360,9 @@
   "zip": ""
  },
  "204470": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "San Jose",
   "date": "2026-12-02",
@@ -1380,9 +1380,9 @@
   "zip": "95128"
  },
  "204520": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "San Jose",
   "date": "2026-12-09",
@@ -1400,9 +1400,9 @@
   "zip": "95128"
  },
  "204570": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "San Jose",
   "date": "2026-12-16",
@@ -1420,9 +1420,9 @@
   "zip": "95128"
  },
  "204670": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-03",
@@ -1440,9 +1440,9 @@
   "zip": "94702"
  },
  "204720": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-10",
@@ -1460,9 +1460,9 @@
   "zip": "94702"
  },
  "204770": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-17",
@@ -1480,9 +1480,9 @@
   "zip": "94702"
  },
  "204820": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Hayward",
   "date": "2026-12-14",
@@ -1500,9 +1500,9 @@
   "zip": "94545"
  },
  "204870": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Hayward",
   "date": "2026-12-21",
@@ -1520,9 +1520,9 @@
   "zip": "94545"
  },
  "204920": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Hayward",
   "date": "2026-12-28",
@@ -1540,9 +1540,9 @@
   "zip": "94545"
  },
  "205475": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-05",
@@ -1560,9 +1560,9 @@
   "zip": "94710"
  },
  "205525": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '2', 'name': 'Adult Wheelchair Basketball', 'status': None}]",
+  "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-19",
@@ -1580,9 +1580,9 @@
   "zip": "94710"
  },
  "205530": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '5', 'name': 'Power Soccer', 'status': None}]",
+  "category": "Power Soccer",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-05",
@@ -1600,9 +1600,9 @@
   "zip": "94710"
  },
  "206180": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '18', 'name': 'Goalball', 'status': None}]",
+  "category": "Goalball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-02",
@@ -1620,9 +1620,9 @@
   "zip": "94702"
  },
  "206230": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '18', 'name': 'Goalball', 'status': None}]",
+  "category": "Goalball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-09",
@@ -1640,9 +1640,9 @@
   "zip": "94702"
  },
  "206280": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '18', 'name': 'Goalball', 'status': None}]",
+  "category": "Goalball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-16",
@@ -1660,9 +1660,9 @@
   "zip": "94702"
  },
  "206632": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-01",
@@ -1680,9 +1680,9 @@
   "zip": ""
  },
  "206682": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-08",
@@ -1700,9 +1700,9 @@
   "zip": ""
  },
  "206732": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-15",
@@ -1720,9 +1720,9 @@
   "zip": ""
  },
  "206782": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-22",
@@ -1740,9 +1740,9 @@
   "zip": ""
  },
  "206832": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-29",
@@ -1760,9 +1760,9 @@
   "zip": ""
  },
  "206882": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-05",
@@ -1780,9 +1780,9 @@
   "zip": ""
  },
  "206932": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-12",
@@ -1800,9 +1800,9 @@
   "zip": ""
  },
  "206982": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-19",
@@ -1820,9 +1820,9 @@
   "zip": ""
  },
  "207032": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-26",
@@ -1840,9 +1840,9 @@
   "zip": ""
  },
  "207105": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '20', 'name': 'Special Events', 'status': None}]",
+  "category": "Special Events",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-05",
@@ -1860,9 +1860,9 @@
   "zip": "94703"
  },
  "207115": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '18', 'name': 'Goalball', 'status': None}]",
+  "category": "Goalball",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-10",
@@ -1880,9 +1880,9 @@
   "zip": "94720"
  },
  "207590": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "Concord",
   "date": "2026-12-08",
@@ -1900,9 +1900,9 @@
   "zip": "94520"
  },
  "207640": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "Concord",
   "date": "2027-01-12",
@@ -1920,9 +1920,9 @@
   "zip": "94520"
  },
  "208440": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-04",
@@ -1940,9 +1940,9 @@
   "zip": "94710"
  },
  "208490": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-11",
@@ -1960,9 +1960,9 @@
   "zip": "94710"
  },
  "208540": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-18",
@@ -1980,9 +1980,9 @@
   "zip": "94710"
  },
  "208690": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-08",
@@ -2000,9 +2000,9 @@
   "zip": ""
  },
  "208740": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-15",
@@ -2020,9 +2020,9 @@
   "zip": ""
  },
  "208790": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-22",
@@ -2040,9 +2040,9 @@
   "zip": ""
  },
  "208840": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '12', 'name': 'Rock Climbing', 'status': None}]",
+  "category": "Rock Climbing",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-29",
@@ -2060,9 +2060,9 @@
   "zip": ""
  },
  "209252": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '20', 'name': 'Special Events', 'status': None}]",
+  "category": "Special Events",
   "checked": "2026-12-09",
   "city": "San Francisco",
   "date": "2026-12-19",
@@ -2080,9 +2080,9 @@
   "zip": "94103"
  },
  "209262": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '5', 'name': 'Power Soccer', 'status': None}]",
+  "category": "Power Soccer",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-02",
@@ -2153,9 +2153,9 @@
   "zip": ""
  },
  "209314": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-09",
@@ -2173,9 +2173,9 @@
   "zip": "94703"
  },
  "209364": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-16",
@@ -2193,9 +2193,9 @@
   "zip": "94703"
  },
  "209414": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-23",
@@ -2213,9 +2213,9 @@
   "zip": "94703"
  },
  "209464": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-30",
@@ -2233,9 +2233,9 @@
   "zip": "94703"
  },
  "209514": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-06",
@@ -2253,9 +2253,9 @@
   "zip": "94703"
  },
  "209564": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-13",
@@ -2273,9 +2273,9 @@
   "zip": "94703"
  },
  "209614": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-20",
@@ -2293,9 +2293,9 @@
   "zip": "94703"
  },
  "209664": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-27",
@@ -2313,9 +2313,9 @@
   "zip": "94703"
  },
  "210064": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-10",
@@ -2333,9 +2333,9 @@
   "zip": "94703"
  },
  "210114": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-17",
@@ -2353,9 +2353,9 @@
   "zip": "94703"
  },
  "210164": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-24",
@@ -2373,9 +2373,9 @@
   "zip": "94703"
  },
  "210214": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-31",
@@ -2393,9 +2393,9 @@
   "zip": "94703"
  },
  "210264": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-07",
@@ -2413,9 +2413,9 @@
   "zip": "94703"
  },
  "210314": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-14",
@@ -2433,9 +2433,9 @@
   "zip": "94703"
  },
  "210364": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-21",
@@ -2453,9 +2453,9 @@
   "zip": "94703"
  },
  "210414": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-28",
@@ -2473,9 +2473,9 @@
   "zip": "94703"
  },
  "210864": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-04",
@@ -2493,9 +2493,9 @@
   "zip": "94703"
  },
  "210914": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-11",
@@ -2513,9 +2513,9 @@
   "zip": "94703"
  },
  "210964": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-18",
@@ -2533,9 +2533,9 @@
   "zip": "94703"
  },
  "211014": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-25",
@@ -2553,9 +2553,9 @@
   "zip": "94703"
  },
  "211064": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-01",
@@ -2573,9 +2573,9 @@
   "zip": "94703"
  },
  "211114": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-08",
@@ -2593,9 +2593,9 @@
   "zip": "94703"
  },
  "211164": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-15",
@@ -2613,9 +2613,9 @@
   "zip": "94703"
  },
  "211214": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-22",
@@ -2633,9 +2633,9 @@
   "zip": "94703"
  },
  "211264": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-29",
@@ -2653,9 +2653,9 @@
   "zip": "94703"
  },
  "211614": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-07",
@@ -2673,9 +2673,9 @@
   "zip": "94703"
  },
  "211664": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-14",
@@ -2693,9 +2693,9 @@
   "zip": "94703"
  },
  "211714": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-21",
@@ -2713,9 +2713,9 @@
   "zip": "94703"
  },
  "211764": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2026-12-28",
@@ -2733,9 +2733,9 @@
   "zip": "94703"
  },
  "211814": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-04",
@@ -2753,9 +2753,9 @@
   "zip": "94703"
  },
  "211864": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-11",
@@ -2773,9 +2773,9 @@
   "zip": "94703"
  },
  "211914": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-18",
@@ -2793,9 +2793,9 @@
   "zip": "94703"
  },
  "211964": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '7', 'name': 'In-Person Fitness', 'status': None}]",
+  "category": "In-Person Fitness",
   "checked": "2026-12-09",
   "city": "Berkeley",
   "date": "2027-01-25",
@@ -2813,9 +2813,9 @@
   "zip": "94703"
  },
  "212314": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-23",
@@ -2833,9 +2833,9 @@
   "zip": ""
  },
  "212364": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-30",
@@ -2853,9 +2853,9 @@
   "zip": ""
  },
  "213114": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-31",
@@ -2873,9 +2873,9 @@
   "zip": ""
  },
  "213164": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-07",
@@ -2893,9 +2893,9 @@
   "zip": ""
  },
  "213214": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-14",
@@ -2913,9 +2913,9 @@
   "zip": ""
  },
  "213264": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-21",
@@ -2933,9 +2933,9 @@
   "zip": ""
  },
  "213314": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-28",
@@ -2953,9 +2953,9 @@
   "zip": ""
  },
  "213769": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-18",
@@ -2973,9 +2973,9 @@
   "zip": ""
  },
  "213819": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-20",
@@ -2993,9 +2993,9 @@
   "zip": ""
  },
  "213869": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-27",
@@ -3013,9 +3013,9 @@
   "zip": ""
  },
  "214569": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-23",
@@ -3033,9 +3033,9 @@
   "zip": ""
  },
  "214619": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '6', 'name': 'Virtual Fitness', 'status': None}]",
+  "category": "Virtual Fitness",
   "checked": "2026-12-09",
   "city": "",
   "date": "2027-01-30",
@@ -3053,9 +3053,9 @@
   "zip": ""
  },
  "215275": {
-  "api_run": "2026-12-09T17:29:35Z",
+  "api_run": "2026-12-09T17:32:39Z",
   "archived": false,
-  "category": "[{'id': '20', 'name': 'Special Events', 'status': None}]",
+  "category": "Special Events",
   "checked": "2026-12-09",
   "city": "",
   "date": "2026-12-15",
