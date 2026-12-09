@@ -1,0 +1,88 @@
+"""Test a freshly built calendar-data.json with the loader snippet, before it goes live.
+Works for any months: expectations come from the data file itself.
+Usage: python3 -I tests/test_live.py LOADER_SNIPPET DATA_JSON AXE_JS
+Prints LIVE PROBLEMS: N. Anything above 0 means the data file is NOT published."""
+import sys, asyncio, calendar, datetime, json
+from playwright.async_api import async_playwright
+
+F, DJ, AXE = sys.argv[1], sys.argv[2], open(sys.argv[3]).read()
+DATA = open(DJ).read(); D = json.loads(DATA)
+OPTS = "{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}}"
+problems = []
+
+async def axe(page, label):
+    r = await page.evaluate("axe.run(document," + OPTS + ").then(function(r){return r.violations.map(function(v){return v.id+' ('+v.nodes.length+')'})})")
+    if r: problems.append(label + ' axe: ' + str(r))
+
+def check_data():
+    if not D['M']: problems.append('no months in data')
+    for M in D['M']:
+        if not M['s']: problems.append('%s %d has no sessions' % (M['n'], M['y']))
+        days = calendar.monthrange(M['y'], M['m'] + 1)[1]
+        for s in M['s']:
+            if not 1 <= s[0] <= days: problems.append('%s bad day %r' % (M['n'], s))
+            if not 0 <= s[1] < len(D['P']): problems.append('%s bad program index %r' % (M['n'], s))
+    for p in D['P']:
+        for v in p:
+            if isinstance(v, str) and ('zoom.us' in v.lower() or 'http' in v.lower()):
+                problems.append('link inside program text (Zoom links must never show): %s' % p[0])
+
+async def run():
+    check_data()
+    html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>t</title></head><body><main>' + open(F).read() + '</main></body></html>')
+    def route(r):
+        u = r.request.url
+        if u == 'https://test.local/': return r.fulfill(body=html, content_type='text/html')
+        if u.split('?')[0].endswith('/calendar-data.json'): return r.fulfill(body=DATA, content_type='application/json')
+        return r.abort()
+    names = [M['n'] for M in D['M']]
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        for width in (1280, 380, 320):
+            for i, M in enumerate(D['M']):
+                tag = '%s %d@%d' % (M['n'], M['y'], width)
+                ctx = await b.new_context(viewport={'width': width, 'height': 900}, timezone_id='America/Los_Angeles')
+                page = await ctx.new_page(); errs = []
+                page.on('pageerror', lambda e: errs.append(str(e)))
+                await page.clock.set_fixed_time(datetime.datetime(M['y'], M['m'] + 1, 1, 9, 0))
+                await page.route('**/*', route)
+                await page.goto('https://test.local/'); await page.wait_for_timeout(600)
+                if not await page.is_visible('.bc-filters'): problems.append(tag + ' filters hidden (data did not load)')
+                sel = await page.evaluate("(function(){var x=document.querySelector('#bc-months input:checked');return x?x.nextElementSibling.textContent:''})()")
+                if M['n'] not in sel: problems.append(tag + ' opens on ' + sel)
+                tabs = await page.locator('#bc-months input').count()
+                if tabs != len(D['M']): problems.append(tag + ' month tabs %d' % tabs)
+                cards = await page.locator('#bc-out .bc-card').count()
+                if cards != len(M['s']): problems.append(tag + ' list cards %d != %d' % (cards, len(M['s'])))
+                await page.add_script_tag(content=AXE); await axe(page, tag + ' list')
+                # closed and canceled: no directions, no add to calendar
+                bad = await page.locator('#bc-out .bc-is-closed a.bc-addbtn, #bc-out .bc-is-closed details.bc-add, #bc-out .bc-is-closed a[href*="maps"]').count()
+                if bad: problems.append(tag + ' closed/canceled card has directions or add-to-calendar (%d)' % bad)
+                # month view
+                await page.click('label:has-text("A month calendar")'); await page.wait_for_timeout(500)
+                days = await page.locator('#bc-out button[data-day]').count()
+                if days != calendar.monthrange(M['y'], M['m'] + 1)[1]: problems.append(tag + ' month grid days %d' % days)
+                await axe(page, tag + ' month view')
+                # keyboard: arrow key moves to the next month tab
+                if len(D['M']) > 1:
+                    await page.focus('#bc-months input:checked'); await page.keyboard.press('ArrowRight' if i < len(D['M']) - 1 else 'ArrowLeft')
+                    await page.wait_for_timeout(500)
+                    st = await page.inner_text('#bc-status'); other = names[i + 1] if i < len(D['M']) - 1 else names[i - 1]
+                    if other not in st: problems.append(tag + ' keyboard month switch: ' + st)
+                t = await page.evaluate("(function(){var t=document.getElementById('borp-cal').innerText;var m=t.match(/undefined|NaN|[[]object/g);return m?m.join(','):''})()")
+                if t: problems.append(tag + ' bad text ' + t)
+                if await page.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"): problems.append(tag + ' sideways scroll')
+                dup = await page.evaluate("(function(){var s={},d=[];document.querySelectorAll('#borp-cal [id]').forEach(function(e){if(s[e.id])d.push(e.id);s[e.id]=1});return d})()")
+                if dup: problems.append(tag + ' duplicate ids ' + str(dup[:3]))
+                # skip link (only shown on focus) and links inside a sentence are exempt (WCAG 2.5.8 inline exception)
+                small = await page.evaluate("(function(){var n=[];document.querySelectorAll('#borp-cal button, #borp-cal a, #borp-cal .bc-chip label, #borp-cal summary').forEach(function(e){if(e.classList.contains('bc-skip')) return; if(e.tagName==='A'){if(e.closest('p')) return;} var r=e.getBoundingClientRect();if(r.width>0){if(r.height<44)n.push((e.textContent||'').trim().slice(0,30)+' '+Math.round(r.height));}});return n})()")
+                if small: problems.append(tag + ' tap targets under 44px: %d, e.g. %s' % (len(small), small[:3]))
+                if errs: problems.append(tag + ' JS errors ' + '; '.join(errs[:2]))
+                await ctx.close()
+        await b.close()
+    print('LIVE PROBLEMS: %d' % len(problems))
+    for x in problems[:30]: print(' -', x)
+    sys.exit(1 if problems else 0)
+
+asyncio.run(run())

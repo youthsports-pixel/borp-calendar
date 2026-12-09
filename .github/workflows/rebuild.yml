@@ -1,0 +1,66 @@
+name: Rebuild calendar
+
+# Runs every 2 hours from 6 AM to 10 PM Pacific (cron is in UTC), and on demand:
+# Actions tab > Rebuild calendar > Run workflow.
+on:
+  schedule:
+    - cron: "0 14-22/2 * * *"
+    - cron: "0 0-6/2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: rebuild-calendar
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: |
+          pip install playwright==1.49.1
+          npm install --prefix .cache axe-core@4.10.2
+          test -x /usr/bin/google-chrome
+      - name: Build, test, and replace the data only if every test passes
+        id: run
+        run: python3 -I run.py
+        continue-on-error: true
+      - name: Save the new data
+        if: steps.run.outcome == 'success'
+        run: |
+          if git diff --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "borp-calendar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ wordpress/loader-snippet.html
+          git commit -m "Calendar update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+      - name: Close the alert when runs work again
+        if: steps.run.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label calendar-stopped --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Runs are working again. The calendar is up to date."
+          done
+      - name: Alert when a run stops
+        if: steps.run.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create calendar-stopped --color B8301C --description "The automatic calendar update stopped" 2>/dev/null || true
+          n=$(gh issue list --label calendar-stopped --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file run-report.txt
+          else
+            gh issue create --label calendar-stopped --title "The calendar stopped updating" --body-file run-report.txt
+          fi
+          exit 1

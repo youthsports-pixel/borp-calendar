@@ -1,0 +1,449 @@
+<!-- BORP programs calendar (loader version).
+  Paste this whole block into the Elementor HTML widget ONCE. Event updates come from the data file below, not from WordPress.
+  Data file: https://youthsports-pixel.github.io/borp-calendar/calendar-data.json
+  It is rebuilt from the event sheet and the public Neon calendar, and only replaced when every test passes.
+  No API key. The only outside request is that one data file. Nothing is sent anywhere.
+  The script has no ampersand or backslash characters on purpose. Do not edit it by hand in WordPress. -->
+<div id="borp-cal" class="borp-cal">
+<style>
+#borp-cal{--blue:#3B52A5;--blue-dk:#2A3C7E;--blue-lt:#EEF1FA;--orange:#F1503A;--orange-dk:#B8301C;--ink:#1F2329;--muted:#4F5968;--line:#8A94A6;--bg:#fff;--focus:#1F2329;--r:11px;
+  font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);max-width:1100px;margin:0 auto;line-height:1.5;font-size:1rem;background:var(--bg)}
+#borp-cal *{box-sizing:border-box}
+#borp-cal button,#borp-cal summary{font-family:inherit;font-size:1rem;text-transform:none;letter-spacing:normal;line-height:1.3}
+#borp-cal h2,#borp-cal h3,#borp-cal h4{font-weight:700;text-transform:none;letter-spacing:normal}
+#borp-cal .bc-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#borp-cal [hidden]{display:none!important}
+#borp-cal :focus-visible{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+#borp-cal .bc-chip input:focus-visible + label{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+#borp-cal .bc-skip{position:absolute;left:-9999px}
+#borp-cal .bc-skip:focus{position:static;display:inline-block;margin:0 0 .5rem;padding:.5rem .9rem;background:var(--ink);color:#fff;border-radius:8px;font-weight:700}
+
+/* Header */
+#borp-cal .bc-hero{background:var(--blue);color:#fff;border-radius:var(--r) var(--r) 0 0;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border-bottom:6px solid var(--orange)}
+#borp-cal .bc-logo{background:#fff;border-radius:10px;padding:.35rem .6rem;display:inline-flex;align-items:center;min-height:44px}
+#borp-cal .bc-logo img{display:block;height:46px;width:auto}
+#borp-cal .bc-hero h2{margin:0;font-size:1.6rem;line-height:1.2;color:#fff;font-weight:700}
+#borp-cal .bc-hero p{margin:.15rem 0 0;color:#fff;font-size:1rem}
+#borp-cal .bc-panel{border:2px solid var(--blue);border-top:0;border-radius:0 0 var(--r) var(--r);padding:1rem 1.25rem 1.25rem}
+#borp-cal .bc-note{background:#FFF4D6;border:2px solid #8A6100;border-radius:8px;padding:.6rem .85rem;margin:0 0 1rem;font-size:1rem}
+#borp-cal .bc-how{margin:0 0 1rem;color:var(--ink)}
+
+/* Filters */
+#borp-cal fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
+#borp-cal legend{font-weight:700;margin:0 0 .5rem;padding:0;font-size:1.05rem;color:var(--blue-dk)}
+#borp-cal .bc-chips{display:flex;flex-wrap:wrap;gap:.6rem}
+#borp-cal .bc-chip{position:relative}
+#borp-cal .bc-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#borp-cal .bc-chip label{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;min-width:48px;padding:.35rem 1rem .35rem .45rem;border:2px solid #6B7486;border-radius:999px;background:#fff;cursor:pointer;font-weight:600;font-size:1rem;color:var(--ink)}
+#borp-cal .bc-chip label:hover{border-color:var(--blue);background:var(--blue-lt)}
+#borp-cal .bc-chip.bc-plain label{padding:.35rem 1.1rem}
+#borp-cal .bc-ico{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;line-height:1;background:#fff;border:3px solid var(--c,#6B7486);flex:0 0 auto}
+#borp-cal .bc-chip input:checked + label{background:var(--blue);border-color:var(--blue);color:#fff}
+#borp-cal .bc-chip input:checked + label .bc-ico{background:#fff}
+#borp-cal .bc-tick{display:none;font-weight:800;margin-left:.1rem}
+#borp-cal .bc-chip input:checked + label .bc-tick{display:inline}
+#borp-cal .bc-row{display:flex;flex-wrap:wrap;gap:0 2rem}
+#borp-cal .bc-bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.25rem 0 1rem;padding-top:.85rem;border-top:2px solid var(--line)}
+#borp-cal .bc-btn{min-height:48px;padding:.5rem 1.1rem;border-radius:var(--r);border:2px solid var(--blue);background:#fff;color:var(--blue-dk);font-weight:700;font-size:1rem;cursor:pointer}
+#borp-cal .bc-btn:hover{background:var(--blue-lt)}
+#borp-cal .bc-btn[hidden]{display:none}
+#borp-cal .bc-status{margin:0;font-weight:700;color:var(--blue-dk)}
+
+/* Month grid */
+#borp-cal .bc-cal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+#borp-cal .bc-month{font-size:1.25rem;font-weight:700;margin:0 0 .25rem;color:var(--blue-dk)}
+#borp-cal .bc-hint{margin:0 0 .6rem;color:var(--muted);font-size:1rem}
+#borp-cal table.bc-grid{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed}
+#borp-cal .bc-grid th{font-size:1rem;font-weight:700;color:var(--ink);padding:.2rem 0;text-align:center}
+#borp-cal .bc-grid th abbr{text-decoration:none;border:0}
+#borp-cal .bc-grid td{padding:0;vertical-align:top}
+#borp-cal table.bc-grid,#borp-cal .bc-grid th,#borp-cal .bc-grid td{border:0;background:transparent}
+#borp-cal table.bc-grid{margin:0}
+#borp-cal .bc-day{width:100%;min-height:64px;border:2px solid #6B7486;border-radius:10px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.3rem;padding:.4rem .2rem;color:var(--ink)}
+#borp-cal .bc-day:hover{border-color:var(--blue);background:var(--blue-lt)}
+#borp-cal .bc-day .bc-n{font-weight:700;font-size:1.05rem;line-height:1.2}
+#borp-cal .bc-day.bc-none{background:#F3F4F7;border-color:#B9C0CE;border-style:dashed}
+#borp-cal .bc-day.bc-today{border-color:var(--orange-dk);border-width:3px}
+#borp-cal .bc-day.bc-today .bc-n{background:var(--orange-dk);color:#fff;border-radius:999px;padding:.1rem .5rem}
+#borp-cal .bc-day[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#borp-cal .bc-day[aria-pressed="true"] .bc-n{color:#fff}
+#borp-cal .bc-cnt{font-size:.9rem;font-weight:600;line-height:1.1}
+#borp-cal .bc-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:100%}
+#borp-cal .bc-dot{width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid #fff}
+#borp-cal .bc-pad{min-height:64px}
+
+/* Day panel + list */
+#borp-cal .bc-dayhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem;margin:0 0 .6rem;font-size:1.2rem;color:var(--blue-dk)}
+#borp-cal .bc-dayhead .bc-big{font-size:2rem;font-weight:800;color:var(--blue);line-height:1}
+#borp-cal .bc-tag-today{display:inline-block;background:var(--orange-dk);color:#fff;font-size:.9rem;font-weight:700;border-radius:999px;padding:.1rem .6rem;vertical-align:middle}
+#borp-cal .bc-tag-tmr{background:var(--blue-dk)}
+#borp-cal ul.bc-cards{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+#borp-cal .bc-card{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:start;background:#fff;border:2px solid var(--line);border-left:8px solid var(--c);border-radius:var(--r);padding:.8rem .9rem}
+#borp-cal .bc-card .bc-ico{width:44px;height:44px;font-size:1.4rem;margin-top:.1rem}
+#borp-cal .bc-card h4{margin:-.4rem 0;font-size:1.1rem;line-height:1.35}
+#borp-cal .bc-card h4 a{display:inline-block;padding:.65rem 0;color:var(--blue-dk);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#borp-cal .bc-card h4 a:hover{color:var(--blue)}
+#borp-cal .bc-info{margin:.35rem 0 0;padding:0;list-style:none;display:grid;gap:.15rem;font-size:1rem;color:var(--ink)}
+#borp-cal .bc-info b{font-weight:700}
+#borp-cal .bc-lbl{color:var(--muted);margin-right:.25rem}
+#borp-cal .bc-pill{display:inline-block;margin-top:.45rem;font-size:.95rem;font-weight:700;color:var(--blue-dk);background:var(--blue-lt);border:1px solid var(--blue);border-radius:999px;padding:.15rem .7rem}
+#borp-cal .bc-who{background:var(--blue-lt);color:var(--blue-dk);border-color:var(--blue)}
+#borp-cal .bc-closed{display:inline-block;background:#7A1414;color:#fff;font-size:.9rem;font-weight:700;border-radius:6px;padding:.05rem .5rem;margin-right:.4rem;vertical-align:middle}
+#borp-cal .bc-card.bc-is-closed{background:#F3F4F7}
+#borp-cal details.bc-add{margin-top:.6rem}
+#borp-cal details.bc-add summary{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.3rem .9rem;border:2px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue-dk);font-weight:700;cursor:pointer;list-style:none}
+#borp-cal details.bc-add summary::-webkit-details-marker{display:none}
+#borp-cal details.bc-add summary::before{content:"+";font-weight:800;font-size:1.2rem;line-height:1}
+#borp-cal details.bc-add[open] summary::before{content:"-"}
+#borp-cal details.bc-add summary:hover{background:var(--blue-lt)}
+#borp-cal .bc-addlist{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+#borp-cal .bc-addbtn{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .9rem;border:2px solid #6B7486;border-radius:8px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer;font-size:1rem}
+#borp-cal .bc-addbtn:hover{border-color:var(--blue);background:var(--blue-lt)}
+#borp-cal .bc-empty{padding:1rem;background:var(--blue-lt);border:2px solid var(--line);border-radius:var(--r);margin:0}
+#borp-cal .bc-dirs{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-top:.1rem;color:var(--blue-dk);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#borp-cal .bc-dirs::before{content:"";width:.7rem;height:.7rem;border:2px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:inline-block;margin-right:.15rem}
+#borp-cal .bc-help{margin:1.25rem 0 0;padding-top:.85rem;border-top:2px solid var(--line);font-size:1rem}
+#borp-cal .bc-help a{color:var(--blue-dk);font-weight:700;text-underline-offset:3px}
+#borp-cal .bc-day,#borp-cal .bc-card,#borp-cal .bc-dayhead,#borp-cal .bc-group h3,#borp-cal .bc-chip label{scroll-margin-top:6rem}
+#borp-cal .bc-group{margin:0 0 1.5rem}
+#borp-cal .bc-group h3{margin:0 0 .6rem;font-size:1.15rem;color:var(--blue-dk);display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding-bottom:.35rem;border-bottom:2px solid var(--line)}
+
+/* Phone and zoom (reflow down to 320px) */
+@media (max-width:760px){
+  #borp-cal .bc-cal{grid-template-columns:1fr}
+  #borp-cal .bc-hero{padding:.9rem 1rem}
+  #borp-cal .bc-hero h2{font-size:1.35rem}
+  #borp-cal .bc-logo img{height:38px}
+  #borp-cal .bc-panel{padding:.85rem .75rem 1rem}
+  #borp-cal table.bc-grid{border-spacing:3px}
+  #borp-cal .bc-day{min-height:56px;padding:.3rem .1rem;border-radius:8px}
+  #borp-cal .bc-pad{min-height:56px}
+  #borp-cal .bc-dot{width:8px;height:8px}
+  #borp-cal .bc-cnt{font-size:.85rem}
+  #borp-cal .bc-card{padding:.7rem .7rem;gap:.6rem}
+  #borp-cal .bc-card .bc-ico{width:40px;height:40px}
+}
+@media (max-width:380px){
+  #borp-cal .bc-card{grid-template-columns:1fr}
+  #borp-cal .bc-card .bc-ico{display:none}
+}
+@media (prefers-reduced-motion:reduce){#borp-cal *{transition:none!important;scroll-behavior:auto!important}}
+/* Windows High Contrast / forced colors: keep every state visible with borders and system colors */
+@media (forced-colors:active){
+  #borp-cal .bc-hero{border-bottom:6px solid CanvasText}
+  #borp-cal .bc-chip input:checked + label{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:HighlightText}
+  #borp-cal .bc-chip input:checked + label .bc-ico{background:Canvas;color:CanvasText;border-color:HighlightText}
+  #borp-cal .bc-day[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:HighlightText}
+  #borp-cal .bc-day.bc-today{border-width:4px;border-style:double}
+  #borp-cal .bc-dot{forced-color-adjust:none;background:CanvasText;border-color:Canvas}
+  #borp-cal .bc-card{border-left-width:8px}
+  #borp-cal .bc-tag-today,#borp-cal .bc-closed,#borp-cal .bc-pill{border:2px solid CanvasText}
+  #borp-cal :focus-visible,#borp-cal .bc-chip input:focus-visible + label{outline:3px solid Highlight;box-shadow:none}
+}
+</style>
+
+  <a class="bc-skip" href="#bc-out">Skip to the events</a>
+  <div class="bc-hero">
+    <a class="bc-logo" href="https://www.borp.org/"><img src="https://www.borp.org/wp-content/uploads/2026/01/logo_no_background-768x277.png" alt="BORP Adaptive Sports and Recreation, go to home page"></a>
+    <div>
+      <h2 id="bc-title" aria-level="1">Programs calendar</h2>
+      <p>Fun, fitness and community. Find your next session.</p>
+    </div>
+  </div>
+
+  <div class="bc-panel">
+    
+    <p class="bc-how" id="bc-how">Pick one or more sports to see only those events. Open an event for details and sign-up.</p>
+
+    <form class="bc-filters" aria-labelledby="bc-title" aria-describedby="bc-how" onsubmit="return false">
+      <fieldset id="bc-monthset">
+        <legend>Month</legend>
+        <div class="bc-chips" id="bc-months"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Sport or program <span style="font-weight:400">(pick one or more)</span></legend>
+        <div class="bc-chips" id="bc-cats"></div>
+      </fieldset>
+      <div class="bc-row">
+        <fieldset>
+          <legend>Where</legend>
+          <div class="bc-chips" id="bc-where"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Show as</legend>
+          <div class="bc-chips" id="bc-view"></div>
+        </fieldset>
+      </div>
+      <div class="bc-bar">
+        <button type="button" class="bc-btn" id="bc-clear" hidden>Clear filters</button>
+        <p class="bc-status" id="bc-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div id="bc-out" tabindex="-1"></div>
+    <p class="bc-help">Questions or need help signing up? Email <a href="mailto:info@borp.org">info@borp.org</a>.</p>
+  </div>
+
+<script>
+(function(){
+  var DATA_URL='https://youthsports-pixel.github.io/borp-calendar/calendar-data.json';
+  var root=document.getElementById('borp-cal'); if(!root) return;
+  var outEl=root.querySelector('#bc-out'), stEl=root.querySelector('#bc-status'), formEl=root.querySelector('.bc-filters'), done=false;
+  formEl.style.display='none'; outEl.innerHTML='<p class="bc-note">Loading events...</p>';
+  function fail(){
+    if(done) return; done=true;
+    formEl.style.display='none';
+    outEl.innerHTML='<p class="bc-note">The calendar could not load right now. <a href="https://borp.app.neoncrm.com/nx/portal/event-calendar">See all BORP events on the Neon event calendar</a>.</p>';
+    stEl.textContent='The calendar could not load.';
+  }
+  var timer=setTimeout(fail,15000);
+  function ok(D){
+    if(done) return;
+    if(!D) return fail(); if(!D.P) return fail(); if(!D.M) return fail(); if(!D.M.length) return fail();
+    done=true; clearTimeout(timer); formEl.style.display=''; outEl.innerHTML='';
+    start(D.P,D.M);
+  }
+  if(!window.fetch){ fail(); return; }
+  fetch(DATA_URL+'?t='+Math.floor(Date.now()/300000),{credentials:'omit'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(ok).catch(fail);
+  function start(P,MONTHS){
+  var AMP=String.fromCharCode(38), NL=String.fromCharCode(13,10);
+  var LINK='https://borp.app.neoncrm.com/nx/portal/event-detail?event=';
+  var YEAR, MONTH, MON, EVENTS, TODAY, OVER, DAYS, FIRST, MI=0; /* set by setMonth */
+
+  /* Program groups (based on BORP's Neon event categories): key, label, color, decorative icon */
+  function IC(n){return String.fromCodePoint(n);}
+  var TICK=IC(10003);
+  var CATS=[
+    ['wcbb','Wheelchair Basketball','#E8590C',IC(127936)],
+    ['cycling','Cycling','#2F9E44',IC(128690)],
+    ['fitness','In-Person Fitness','#7950F2',IC(128170)],
+    ['virtual','Virtual Fitness','#0C8599',IC(128187)],
+    ['goalball','Goalball','#E03131',IC(129349)],
+    ['pickleball','Pickleball','#5C940D',IC(127955)],
+    ['powersoccer','Power Soccer','#1C7ED6',IC(9917)],
+    ['rugby','Wheelchair Rugby','#8D5524',IC(127945)],
+    ['climbing','Rock Climbing','#D6336C',IC(129495)],
+    ['events','Clinics and Special Events','#495057',IC(11088)]
+  ];
+  var CAT={}; CATS.forEach(function(c){CAT[c[0]]={label:c[1],color:c[2],icon:c[3]};});
+  var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var WDS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function mins(t){if(!t) return 0;var p=t.split(' '),hm=p[0].split(':');var h=(+hm[0])%12+(p[1]==='PM'?12:0);return h*60+(+hm[1]);}
+  function esc(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML.split('"').join(AMP+'quot;');}
+  function pad(n){return (n<10?'0':'')+n;}
+  function tidy(t){return t?t.replace(':00',''):'';} /* 9:00 AM becomes 9 AM (simpler to read and hear) */
+
+  function setMonth(i){
+    MI=i; var M=MONTHS[i]; YEAR=M.y; MONTH=M.m; MON=M.n;
+    EVENTS=M.s.map(function(s){var p=P[s[1]];return {day:s[0],name:p[0],id:s[2],cat:p[1],start:s[4]||p[2],end:s[5]||p[3],place:p[4],addr:p[5],online:p[6]===1,who:p[7],closed:s[3]===1,canceled:s[3]===2};});
+    EVENTS.sort(function(a,b){return a.day-b.day||mins(a.start)-mins(b.start);});
+    TODAY=(now.getFullYear()===YEAR?(now.getMonth()===MONTH?now.getDate():null):null);
+    OVER=(now.getFullYear()*12+now.getMonth())>(YEAR*12+MONTH);
+    DAYS=new Date(YEAR,MONTH+1,0).getDate(); FIRST=new Date(YEAR,MONTH,1).getDay();
+  }
+
+  var now=new Date();
+  var startI=0; MONTHS.forEach(function(M,i){ if((now.getFullYear()*12+now.getMonth())>=(M.y*12+M.m)) startI=i; });
+  setMonth(startI);
+  var state={cats:[],where:'all',view:'list',sel:null,showPast:false};
+  var uid=0;
+  var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)').matches:false;
+
+  function chip(box,name,value,label,cat,checked,plain,type){
+    var id='bc-'+name+'-'+(uid++);
+    var w=document.createElement('div'); w.className='bc-chip'+(plain?' bc-plain':'');
+    var ico=cat?'<span class="bc-ico" style="--c:'+cat.color+'" aria-hidden="true">'+cat.icon+'</span>':'';
+    w.innerHTML='<input type="'+(type||'radio')+'" id="'+id+'" name="bc-'+name+'" value="'+esc(value)+'"'+(checked?' checked':'')+'><label for="'+id+'">'+ico+esc(label)+'<span class="bc-tick" aria-hidden="true">'+TICK+'</span></label>';
+    box.appendChild(w);
+  }
+  var catBox=root.querySelector('#bc-cats'), whereBox=root.querySelector('#bc-where'), viewBox=root.querySelector('#bc-view');
+  chip(catBox,'cat','all','All programs',null,true,true,'checkbox');
+  CATS.forEach(function(c){chip(catBox,'cat',c[0],c[1],CAT[c[0]],false,false,'checkbox');});
+  var allBox=catBox.querySelector('input[value="all"]');
+  function syncAll(changed){
+    var picked=[].slice.call(catBox.querySelectorAll('input:not([value="all"]):checked'));
+    if(changed===allBox){ if(allBox.checked){ picked.forEach(function(i){i.checked=false;}); } else if(!picked.length){ allBox.checked=true; } }
+    else { allBox.checked=!picked.length; }
+  }
+  [['all','In person and online'],['inperson','In person only'],['online','Online only']].forEach(function(o,i){chip(whereBox,'where',o[0],o[1],null,i===0,true);});
+  [['list','A list'],['cal','A month calendar']].forEach(function(o,i){chip(viewBox,'view',o[0],o[1],null,i===0,true);});
+  var monthBox=root.querySelector('#bc-months');
+  MONTHS.forEach(function(M,i){chip(monthBox,'month',String(i),M.n+' '+M.y,null,i===MI,true);});
+  if(MONTHS.length<2){ root.querySelector('#bc-monthset').style.display='none'; }
+
+  function readState(){
+    state.cats=[].slice.call(catBox.querySelectorAll('input:not([value="all"]):checked')).map(function(i){return i.value;});
+    state.where=(whereBox.querySelector('input:checked')||{}).value||'all';
+    state.view=(viewBox.querySelector('input:checked')||{}).value||'list';
+  }
+  function match(e){
+    if(state.cats.length){ if(state.cats.indexOf(e.cat)<0) return false; }
+    if(state.where==='online'){ if(!e.online) return false; }
+    if(state.where==='inperson'){ if(e.online) return false; }
+    return true;
+  }
+  function dateLabel(d){return WD[new Date(YEAR,MONTH,d).getDay()]+', '+MON+' '+d;}
+  function dayTag(d){if(d===TODAY) return '<span class="bc-tag-today">Today</span>'; if(TODAY){ if(d===TODAY+1) return '<span class="bc-tag-today bc-tag-tmr">Tomorrow</span>'; } return '';}
+
+  /* Add to calendar links (use the event's times) */
+  function stamp(d,t){var m=mins(t);return YEAR+pad(MONTH+1)+pad(d)+'T'+pad(Math.floor(m/60))+pad(m%60)+'00';}
+  function gcal(e){
+    var q=['action=TEMPLATE','text='+encodeURIComponent('BORP: '+e.name),'dates='+stamp(e.day,e.start)+'/'+stamp(e.day,e.end),'ctz=America/Los_Angeles','details='+encodeURIComponent('Details and sign-up: '+LINK+e.id),'location='+encodeURIComponent(e.addr||e.place)];
+    return 'https://calendar.google.com/calendar/render?'+q.join(AMP);
+  }
+  var BS=String.fromCharCode(92);
+  function icsText(t){return String(t).split(BS).join(BS+BS).split(';').join(BS+';').split(',').join(BS+',').split(NL).join(' ');}
+  function fold(l){var out='';while(l.length>70){out+=l.slice(0,70)+NL+' ';l=l.slice(70);}return out+l;}
+  function ics(e){
+    var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BORP//Programs calendar//EN','METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:STANDARD','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','END:STANDARD',
+      'BEGIN:DAYLIGHT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','END:DAYLIGHT','END:VTIMEZONE',
+      'BEGIN:VEVENT','UID:borp-'+e.id+'-'+e.day+'@borp.org','DTSTAMP:'+stamp(e.day,e.start)+'Z',
+      'DTSTART;TZID=America/Los_Angeles:'+stamp(e.day,e.start),'DTEND;TZID=America/Los_Angeles:'+stamp(e.day,e.end),
+      'SUMMARY:'+icsText('BORP: '+e.name),'LOCATION:'+icsText(e.addr||e.place),'DESCRIPTION:'+icsText('Details and sign-up: '+LINK+e.id),'URL:'+LINK+e.id,'END:VEVENT','END:VCALENDAR'];
+    return lines.map(fold).join(NL)+NL;
+  }
+
+  function card(e,i){
+    var c=CAT[e.cat];
+    var off=e.closed||e.canceled;
+    var where=e.online?'Online':(e.place?esc(e.place):'See the event page');
+    var who=e.who==='m'?'Members only':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));
+    var dirs=(off||e.online||!e.addr)?'':'<li><a class="bc-dirs" href="https://www.google.com/maps/dir/?api=1'+AMP+'destination='+encodeURIComponent(e.addr)+'">Get directions<span class="bc-sr"> to '+esc(e.addr)+'</span></a></li>';
+    var add=(off||!e.start||!e.end)?'':
+      '<details class="bc-add"><summary>Add to my calendar</summary><ul class="bc-addlist">'+
+      '<li><a class="bc-addbtn" href="'+gcal(e)+'">Google Calendar</a></li>'+
+      '<li><button type="button" class="bc-addbtn" data-ics="'+EVENTS.indexOf(e)+'">Apple or Outlook calendar</button></li>'+
+      '</ul></details>';
+    return '<li class="bc-card'+(off?' bc-is-closed':'')+'" style="--c:'+c.color+'">'+
+      '<span class="bc-ico" style="--c:'+c.color+'" aria-hidden="true">'+c.icon+'</span>'+
+      '<div class="bc-body">'+
+        '<h4 aria-level="3"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span>':'')+esc(e.name)+'</a></h4>'+
+        '<ul class="bc-info">'+
+          '<li><span class="bc-lbl">'+((e.start||e.place||e.online)?'Time:':'Details:')+'</span><b>'+(e.start?esc(tidy(e.start))+(e.end?' to '+esc(tidy(e.end)):''):'See the event page')+'</b></li>'+
+          ((e.start||e.place||e.online)?'<li><span class="bc-lbl">Where:</span><b>'+where+'</b></li>':'')+dirs+
+        '</ul>'+
+        '<span class="bc-pill">'+esc(c.label)+'</span>'+(who?' <span class="bc-pill bc-who">'+who+'</span>':'')+add+
+      '</div></li>';
+  }
+  function cards(list){return '<ul class="bc-cards">'+list.map(card).join('')+'</ul>';}
+  function byDay(list){var o={};list.forEach(function(e){(o[e.day]=o[e.day]||[]).push(e);});return o;}
+
+  function pickDefault(by){
+    if(state.sel){ return state.sel; }
+    var start=TODAY||1;
+    for(var d=start;d<=DAYS;d++){ if(by[d]) return d; }
+    for(var k=1;k<=DAYS;k++){ if(by[k]) return k; }
+    return start;
+  }
+
+  function renderCal(list){
+    var by=byDay(list), sel=pickDefault(by); state.sel=sel;
+    var h='<div class="bc-cal"><div><p class="bc-month" id="bc-month">'+MON+' '+YEAR+'</p>'+
+      '<p class="bc-hint" id="bc-hint">Choose a day to see its events. With a keyboard, use the arrow keys to move between days.</p>'+
+      '<table class="bc-grid" aria-labelledby="bc-month" aria-describedby="bc-hint"><thead><tr>';
+    WD.forEach(function(w,i){h+='<th scope="col"><abbr title="'+w+'">'+WDS[i]+'</abbr></th>';});
+    h+='</tr></thead><tbody><tr>';
+    for(var i=0;i<FIRST;i++) h+='<td><div class="bc-pad" aria-hidden="true"></div></td>';
+    for(var d=1;d<=DAYS;d++){
+      var col=(FIRST+d-1)%7, evs=by[d]||[];
+      if(col===0){ if(d!==1) h+='</tr><tr>'; }
+      var cls='bc-day'+(evs.length?'':' bc-none')+(d===TODAY?' bc-today':'');
+      var extra=', '+WD[col]+(d===TODAY?', today':'')+', '+(evs.length?evs.length+' event'+(evs.length===1?'':'s'):'no events');
+      var dots='', seen={};
+      evs.forEach(function(e){ if(!seen[e.cat]){ seen[e.cat]=1; dots+='<span class="bc-dot" style="--c:'+CAT[e.cat].color+'"></span>'; } });
+      h+='<td><button type="button" class="'+cls+'" data-day="'+d+'" aria-pressed="'+(d===sel?'true':'false')+'" tabindex="'+(d===sel?'0':'-1')+'"'+(d===TODAY?' aria-current="date"':'')+'>'+
+        '<span class="bc-n">'+d+'</span><span class="bc-sr">'+extra+'</span>'+
+        '<span class="bc-dots" aria-hidden="true">'+dots+'</span></button></td>';
+    }
+    var end=(FIRST+DAYS)%7; if(end){ for(var j=end;j<7;j++) h+='<td><div class="bc-pad" aria-hidden="true"></div></td>'; }
+    h+='</tr></tbody></table></div>';
+    var evs2=by[sel]||[];
+    h+='<section class="bc-daypanel" aria-labelledby="bc-dayhead"><h3 class="bc-dayhead" aria-level="2" id="bc-dayhead"><span class="bc-big" aria-hidden="true">'+sel+'</span><span>'+dateLabel(sel)+'</span>'+dayTag(sel)+'</h3>'+
+      (evs2.length?cards(evs2):'<p class="bc-empty">No events on this day. Choose another day, or pick All programs.</p>')+'</section></div>';
+    return h;
+  }
+
+  function renderList(list){
+    var from=(TODAY?(state.showPast?1:TODAY):1);
+    var shown=list.filter(function(e){return e.day>=from;});
+    var h='';
+    if(TODAY){ if(TODAY>1){ h+='<p><button type="button" class="bc-btn" id="bc-past">'+(state.showPast?'Hide earlier dates':'Show earlier dates this month')+'</button></p>'; } }
+    if(!shown.length) return h+'<p class="bc-empty">No upcoming events match. Try another sport, or pick All programs.</p>';
+    var by=byDay(shown);
+    Object.keys(by).map(Number).sort(function(a,b){return a-b;}).forEach(function(d){
+      h+='<section class="bc-group" aria-labelledby="bc-g'+d+'"><h3 aria-level="2" id="bc-g'+d+'">'+dateLabel(d)+' '+dayTag(d)+'</h3>'+cards(by[d])+'</section>';
+    });
+    return h;
+  }
+
+  var out=root.querySelector('#bc-out'), statusEl=root.querySelector('#bc-status'), statusTimer=null;
+  var status={set textContent(v){ if(statusTimer) clearTimeout(statusTimer); statusTimer=setTimeout(function(){statusEl.textContent=v;},400); }};
+  function remember(){ try{ localStorage.setItem('borp-cal', JSON.stringify({cats:state.cats,where:state.where,view:state.view})); }catch(e){} }
+  function recall(){ try{ var v=JSON.parse(localStorage.getItem('borp-cal')||'null'); if(!v) return; var w=whereBox.querySelector('input[value="'+v.where+'"]'), vv=viewBox.querySelector('input[value="'+v.view+'"]'); if(v.cats){ if(v.cats.length){ v.cats.forEach(function(k){var c=catBox.querySelector('input[value="'+k+'"]'); if(c) c.checked=true;}); allBox.checked=false; } } if(w) w.checked=true; if(vv) vv.checked=true; }catch(e){} }
+  recall(); syncAll();
+  function summary(list){
+    var parts=[];
+    if(state.cats.length) parts.push(state.cats.map(function(k){return CAT[k].label;}).join(', '));
+    if(state.where!=='all') parts.push(state.where==='online'?'online only':'in person only');
+    var n=list.length, up='';
+    if(state.view==='list'){ if(TODAY){ if(!state.showPast){ n=list.filter(function(e){return e.day>=TODAY;}).length; if(n!==list.length) up='upcoming '; } } }
+    return n+' '+up+'event'+(n===1?'':'s')+' in '+MON+(parts.length?': '+parts.join('; '):', all programs');
+  }
+  function render(msg){
+    readState(); remember();
+    var list=EVENTS.filter(match);
+    out.innerHTML=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):renderList(list));
+    status.textContent=msg||('Showing '+summary(list)+'.');
+    clearBtn.hidden=!(state.cats.length || state.where!=='all');
+  }
+
+  root.querySelector('.bc-filters').addEventListener('change',function(ev){ if(ev.target){ if(ev.target.name==='bc-cat') syncAll(ev.target); if(ev.target.name==='bc-month'){ setMonth(+ev.target.value); state.sel=null; state.showPast=false; } } render(); });
+  var clearBtn=root.querySelector('#bc-clear');
+  clearBtn.addEventListener('click',function(){
+    [].forEach.call(catBox.querySelectorAll('input'),function(i){i.checked=false;}); allBox.checked=true;
+    whereBox.querySelector('input').checked=true;
+    render();
+    status.textContent='Filters cleared. Showing '+summary(EVENTS.filter(match))+'.';
+    allBox.focus();
+  });
+  function focusDay(d){var b=out.querySelector('[data-day="'+d+'"]'); if(b){ b.focus(); } return b;}
+  function selectDay(d){
+    state.sel=d; render();
+    var n=EVENTS.filter(match).filter(function(e){return e.day===d;}).length;
+    status.textContent=dateLabel(d)+': '+n+' event'+(n===1?'':'s')+'.';
+    var hd=out.querySelector('#bc-dayhead'); if(hd){ hd.setAttribute('tabindex','-1'); hd.focus({preventScroll:true}); if(hd.scrollIntoView) hd.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+  }
+  out.addEventListener('click',function(ev){
+    var t=ev.target.closest('button'); if(!t) return;
+    if(t.hasAttribute('data-day')){ selectDay(+t.getAttribute('data-day')); }
+    else if(t.hasAttribute('data-ics')){
+      var e=EVENTS[+t.getAttribute('data-ics')];
+      var blob=new Blob([ics(e)],{type:'text/calendar;charset=utf-8'});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='borp-'+e.id+'-'+e.day+'.ics'; a.rel='noopener';
+      document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},2000);
+      status.textContent='Calendar file ready for '+e.name+'. Open it to add the event.';
+    }
+    else if(t.id==='bc-past'){
+      if(state.showPast){ state.showPast=false; render('Earlier dates hidden. Showing today and later.'); var pb=out.querySelector('#bc-past'); if(pb){ pb.focus(); } }
+      else { state.showPast=true; render('Showing earlier dates too.'); var f=out.querySelector('h3'); if(f){ f.setAttribute('tabindex','-1'); f.focus(); } }
+    }
+  });
+  /* Arrow keys inside the month grid (WAI-ARIA grid pattern, roving tabindex) */
+  out.addEventListener('keydown',function(ev){
+    var t=ev.target.closest('button[data-day]'); if(!t) return;
+    var d=+t.getAttribute('data-day'), n=null, k=ev.key;
+    if(k==='ArrowRight') n=d+1; else if(k==='ArrowLeft') n=d-1; else if(k==='ArrowDown') n=d+7; else if(k==='ArrowUp') n=d-7;
+    else if(k==='Home') n=d-((FIRST+d-1)%7); else if(k==='End') n=d+(6-((FIRST+d-1)%7)); else if(k==='PageUp') n=1; else if(k==='PageDown') n=DAYS;
+    if(n===null) return;
+    ev.preventDefault();
+    if(n<1) n=1; if(n>DAYS) n=DAYS;
+    [].forEach.call(out.querySelectorAll('button[data-day]'),function(b){b.setAttribute('tabindex',b.getAttribute('data-day')===String(n)?'0':'-1');});
+    focusDay(n);
+  });
+  render();
+  }
+})();
+</script>
+</div>
