@@ -283,7 +283,7 @@ out = out[:a] + data_js + out[b:]
 out = sub_once(out, "var where=e.online?'Online':esc(e.addr||e.place);", "var off=e.closed||e.canceled;\n    var where=e.online?'Online':(e.place?esc(e.place):'See the event page');\n    var who=e.who==='m'?'Members only':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));")
 out = sub_once(out, "var add=(e.closed||!e.start)?'':", "var add=(off||!e.start||!e.end)?'':")
 out = sub_once(out, "'<li class=\"bc-card'+(e.closed?' bc-is-closed':'')+'\"", "'<li class=\"bc-card'+(off?' bc-is-closed':'')+'\"")
-out = sub_once(out, "(e.closed?'<span class=\"bc-closed\">Closed</span>':'')+esc(e.name)", "(off?'<span class=\"bc-closed\">'+(e.closed?'Closed':'Canceled')+'</span>':'')+esc(e.name)")
+out = sub_once(out, "(e.closed?'<span class=\"bc-closed\">Closed</span>':'')+esc(e.name)", "(off?'<span class=\"bc-closed\">'+(e.closed?'Closed':'Canceled')+'</span><span class=\"bc-sr\"> </span>':'')+esc(e.name)")
 out = sub_once(out, "(e.start?esc(tidy(e.start))+' to '+esc(tidy(e.end)):'to be announced')", "(e.start?esc(tidy(e.start))+(e.end?' to '+esc(tidy(e.end)):''):'See the event page')")
 out = sub_once(out, "'<span class=\"bc-pill\">'+esc(c.label)+'</span>'+add+", "'<span class=\"bc-pill\">'+esc(c.label)+'</span>'+(who?' <span class=\"bc-pill bc-who\">'+who+'</span>':'')+add+")
 out = sub_once(out, "#borp-cal .bc-closed{", "#borp-cal .bc-who{background:var(--blue-lt);color:var(--blue-dk);border-color:var(--blue)}\n#borp-cal .bc-closed{")

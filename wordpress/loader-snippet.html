@@ -319,7 +319,7 @@
     return '<li class="bc-card'+(off?' bc-is-closed':'')+'" style="--c:'+c.color+'">'+
       '<span class="bc-ico" style="--c:'+c.color+'" aria-hidden="true">'+c.icon+'</span>'+
       '<div class="bc-body">'+
-        '<h4 aria-level="3"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span>':'')+esc(e.name)+'</a></h4>'+
+        '<h4 aria-level="3"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span><span class="bc-sr"> </span>':'')+esc(e.name)+'</a></h4>'+
         '<ul class="bc-info">'+
           '<li><span class="bc-lbl">'+((e.start||e.place||e.online)?'Time:':'Details:')+'</span><b>'+(e.start?esc(tidy(e.start))+(e.end?' to '+esc(tidy(e.end)):''):'See the event page')+'</b></li>'+
           ((e.start||e.place||e.online)?'<li><span class="bc-lbl">Where:</span><b>'+where+'</b></li>':'')+dirs+

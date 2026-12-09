@@ -59,6 +59,9 @@ async def run():
                 # closed and canceled: no directions, no add to calendar
                 bad = await page.locator('#bc-out .bc-is-closed a.bc-addbtn, #bc-out .bc-is-closed details.bc-add, #bc-out .bc-is-closed a[href*="maps"]').count()
                 if bad: problems.append(tag + ' closed/canceled card has directions or add-to-calendar (%d)' % bad)
+                # closed and canceled: a real space after the badge, so screen readers (Safari VoiceOver) do not run the words together
+                joined = await page.evaluate(r"Array.from(document.querySelectorAll('#bc-out .bc-is-closed h4')).map(function(h){return h.textContent;}).filter(function(t){return !/^(Closed|Canceled) \S/.test(t);})")
+                if joined: problems.append(tag + ' badge and event name run together: ' + joined[0][:60])
                 # month view
                 await page.click('label:has-text("A month calendar")'); await page.wait_for_timeout(500)
                 days = await page.locator('#bc-out button[data-day]').count()
