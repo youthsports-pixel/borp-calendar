@@ -1,0 +1,8 @@
+{
+ "status": "ok",
+ "changed": false,
+ "problem": "",
+ "fix": "",
+ "key": "",
+ "api_fallback": "GET /events/search/outputFields answered HTTP 403"
+}
