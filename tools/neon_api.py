@@ -129,9 +129,30 @@ def main():
     auth = auth_header()
     if not auth:
         print(json.dumps({'api': 'no-secrets'})); sys.exit(2)
+    # Standard Neon event search fields, used when the field lists cannot be read (some API users
+    # may not have permission for them). Checked against the real answer below.
+    STANDARD = ['Event ID', 'Event Name', 'Event Start Date', 'Event Start Time', 'Event End Date', 'Event End Time',
+                'Event Category Name', 'Event Web Publish', 'Event Archive']
+    def try_list(path):
+        try: return field_names(call('GET', path, auth=auth)), ''
+        except ApiError as ex: return None, str(ex)
+    out_names, out_err = try_list('/events/search/outputFields')
+    search_names, search_err = try_list('/events/search/searchFields')
+    if fields_out:
+        probe = {'outputFields': out_err or 'ok', 'searchFields': search_err or 'ok'}
+        for label, method, path, body in (
+                ('search (2 fields)', 'POST', '/events/search', {'searchFields': [{'field': 'Event Start Date', 'operator': 'GREATER_AND_EQUAL', 'value': '%04d-%02d-01' % months[0]}],
+                                                              'outputFields': ['Event ID', 'Event Name'], 'pagination': {'currentPage': 0, 'pageSize': 1}}),
+                ('one event', 'GET', '/events/%s' % (os.environ.get('NEON_PROBE_EVENT') or '160884'), None),
+                ('event categories', 'GET', '/events/categories', None)):
+            try:
+                ans = call(method, path, body, auth=auth); probe[label] = 'ok' + (' (keys: %s)' % ', '.join(sorted(ans)[:30]) if isinstance(ans, dict) else '')
+            except ApiError as ex:
+                probe[label] = str(ex)
+        open(fields_out + '.probe.json', 'w').write(json.dumps(probe, indent=1))
+    if out_names is None: out_names = STANDARD
+    if search_names is None: search_names = ['Event Start Date']
     try:
-        out_names = field_names(call('GET', '/events/search/outputFields', auth=auth))
-        search_names = field_names(call('GET', '/events/search/searchFields', auth=auth))
         fmap = dict((k, pick(out_names, c)) for k, c in WANT.items())
         start_search = pick(search_names, ['Event Start Date'])
         if fields_out:
