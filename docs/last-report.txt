@@ -1,0 +1,84 @@
+BORP calendar run, Dec 08, 2026 06:36 PM (Pacific time)
+Months: December 2026, January 2027
+Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
+Neon 2026-12: 108 sessions, 39 titles
+Neon 2027-01: 48 sessions, 15 titles
+
+BORP calendar build report: December and January 2026-2027
+Built: Dec 08, 2026 06:36 PM
+
+Sessions in Neon: December 108, January 48
+Sessions on the calendar: December 107, January 48
+Left off (not public): 1
+Programs shown: 35
+Snippet size: 40232 characters
+Script check: no ampersand, no backslash, ASCII only: PASS
+
+LEFT OFF
+  December 13: Power Soccer Explore More Clinic (sheet says not on the public calendar)
+
+NO SHEET ROW
+  December 2: Power Soccer Open Gym (ID 209262). Shown from Neon only; Molly has not confirmed it
+  December 12: December Cycling El Cerrito (ID 209263). Shown from Neon only; Molly has not confirmed it
+  December 19: 3v3 Wheelchair Basketball Tournament (ID 209252). Shown from Neon only; Molly has not confirmed it
+  December 19: December Cycling El Cerrito (ID 209263). Shown from Neon only; Molly has not confirmed it
+  January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276). Shown from Neon only; Molly has not confirmed it
+
+CANCELED
+  December 7: Sit Fit
+  December 24: Adapt & Strengthen with Nikki
+
+CLOSED
+  December 3: Cycling Center Thursday Open Hours
+  December 5: Berkeley Cycling Center Saturday Open Hours
+  December 10: Cycling Center Thursday Open Hours
+  December 12: Berkeley Cycling Center Saturday Open Hours
+  December 17: Cycling Center Thursday Open Hours
+  December 19: Berkeley Cycling Center Saturday Open Hours
+  December 24: Cycling Center Thursday Open Hours
+  December 26: Berkeley Cycling Center Saturday Open Hours
+  December 31: Cycling Center Thursday Open Hours
+
+OVERRIDE
+  December 31: time 6:30 PM to 8:00 PM taken from the Neon title "Adaptive Pickleball Thursdays at Ocean View - 6:30-8!"
+
+CLEANUP
+  Tai Chi and Internal Chinese Martial Arts Practice: sheet end "11L00AM" read as 11:00 AM
+  Monthly Community Goalball Practice at Cal: sheet times "11:30" and "1:30" read as 11:30 AM to 1:30 PM
+
+FILLED
+  Youth Varsity Wheelchair Basketball Practice: Santa Rosa: venue "Santa Rosa Bible Church" (sheet has "?"; Raph decided Nov 19, matches the Neon fix)
+
+MISSING
+  none
+
+TESTS
+LIVE PROBLEMS: 0
+
+WHAT CHANGED
+  Months no longer shown: November 2026
+  Months added: January 2027
+  NEW      December 2: Power Soccer Open Gym, 12:30 PM to 2:30 PM, no place
+  NEW      December 4: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  CHANGED  December 7: Sit Fit, 4:00 PM to 4:30 PM, Online
+        now December 7: Sit Fit, 4:00 PM to 4:30 PM, Online (CANCELED)
+  NEW      December 7: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 9: Open Gym, 11:00 AM to 12:00 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 10: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 11: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 12: December Cycling El Cerrito, 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  NEW      December 14: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  REMOVED  December 15: BORP 50 Years of Power, Play, and Progress: Free Community Screening, 6:00 PM to 7:30 PM, Ed Roberts Campus, 3075 Adeline St., Berkeley
+  NEW      December 15: BORP 50 Years of Power, Play, and Progress: Free Community Screening, 6:00 PM to 7:30 PM, Ed Roberts Campus, 3075 Adeline St., Berkeley
+  NEW      December 16: Open Gym, 11:00 AM to 12:00 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 17: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 18: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 19: December Cycling El Cerrito, 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  NEW      December 21: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 23: Open Gym, 11:00 AM to 12:00 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 24: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 25: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 28: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 30: Open Gym, 11:00 AM to 12:00 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 31: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
+  NEW      December 31: Adapt & Strengthen with Nikki, 5:30 PM to 6:30 PM, Online
