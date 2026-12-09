@@ -21,10 +21,10 @@ The next update (every 2 hours, 6 AM to 10 PM) reads the change, tests the calen
 | Detail | From |
 | --- | --- |
 | Date, Canceled, Closed | Neon public calendar |
-| Start and end time | A one-day time in the Neon title, else the Neon event page, else the event sheet |
+| Start and end time | A one-day time in the Neon title, else Neon (API search, or the event page), else the event sheet |
 | Sport group (filter) | The Neon Category, mapped in `config.json` (`category_groups`). Unknown goes to Clinics and Special Events |
-| Street, city, ZIP | The Neon event page, else the event sheet |
-| Place name (like "Berkeley Adult School Gym") | The event sheet, when its street matches Neon's. Neon hides place names on public pages (see below) |
+| Street, city, ZIP | Neon (API search, or the event page), else the event sheet |
+| Place name (like "Berkeley Adult School Gym") | The event sheet, when its street matches Neon's. Else the Neon API location name |
 | Online | Neon Category "Virtual Fitness", "virtual" in the title, or the sheet |
 | Who can come | The event sheet for programs it knows. New programs get no label. See `who_source` |
 | Hidden | Event sheet "Show on public calendar?" = No |
@@ -36,12 +36,16 @@ The event sheet is now an override list. It is not needed for new events.
 ## How a run works
 
 1. Read Neon's public calendar for this month and next.
-2. Read each session's public Neon event page (no login). Results are kept in `cache/neon-details.json` by event ID. Only new event IDs, or events whose title changed, are read again, with a pause between pages.
+2. Older (legacy) events: one Neon API v2 search (`POST /events/search`) for the months shown. It reads name, date, time, category, location, publish and archive fields. Only events on the public calendar are kept, so unpublished events never appear or get saved.
+   - The API user has Read Event plus Reports > View Report and Include Event Reports (needed for search).
+   - Secrets `NEON_ORG_ID` and `NEON_API_KEY` reach the run as environment variables only. The key is never printed, logged or saved.
+   - If the API fails or the secrets are missing, the run reads the event pages instead, says so in the report, and keeps going.
+3. Newer (next-gen) events, and any event the API did not cover: read the public Neon event page (no login). Results are kept in `cache/neon-details.json` by event ID. Each event is read again at least once a day, or right away if its title changes, with a pause between pages.
    - Older Neon events hold their details in the page.
    - Newer events open in the Neon Events app. Those are opened in Chrome (Playwright) and read from the page.
    - The reader never keeps the summary, the description, the Virtual Meeting URL, or any link.
-3. Build the calendar data and run every test: every month, month tabs, list and month view, keyboard, phone widths 380 and 320, axe accessibility scan (0 issues allowed), tap targets at least 44 pixels.
-4. Only if every test passes and something changed, replace `docs/calendar-data.json`. borp.org loads that file.
+4. Build the calendar data and run every test: every month, month tabs, list and month view, keyboard, phone widths 380 and 320, axe accessibility scan (0 issues allowed), tap targets at least 44 pixels.
+5. Only if every test passes and something changed, replace `docs/calendar-data.json`. borp.org loads that file.
 
 ## Safety stops
 
@@ -89,7 +93,9 @@ Preview without WordPress: https://youthsports-pixel.github.io/borp-calendar/
 
 - `run.py`: one automatic run
 - `tools/neon_to_json.py`: reads Neon's public calendar page
-- `tools/neon_details.py`: reads each Neon event page, with the cache
+- `tools/neon_api.py`: Neon API v2 search for legacy events
+- `tools/neon_details.py`: reads Neon event pages (next-gen events, and the fallback), with the cache
+- `tools/compare_api_pages.py`: branch test check, API values vs page values
 - `tools/build_from_neon.py`: builds the calendar data from Neon plus the sheet overrides
 - `tools/sheet_to_programs.py`: reads the Events tab
 - `tools/send_alert.py`: the email alert (one per problem)
