@@ -17,7 +17,7 @@ Two page styles:
   new  the same address redirects to the Neon Events app (app.neononeevents.com). That page is drawn
        by JavaScript, so it is opened in Chrome (Playwright) and read from the rendered page.
 """
-import datetime, json, re, sys, time, urllib.parse, urllib.request
+import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 
 BASE = 'https://borp.app.neoncrm.com/nx/portal/event-detail?event='
 UA = {'User-Agent': 'borp-calendar-builder (public event calendar rebuild)'}
@@ -108,7 +108,12 @@ def fetch_new(eid, browser_ctx):
         for f in page.frames:
             try: texts.append(f.evaluate('() => document.body ? document.body.innerText : ""'))
             except Exception: pass
-        return parse_new_text('\n'.join(texts))
+        text = '\n'.join(texts)
+        dbg = os.environ.get('BORP_DEBUG_DIR')
+        if dbg:  # branch tests only: the rendered page text, links removed, to check the reader
+            os.makedirs(dbg, exist_ok=True)
+            open(os.path.join(dbg, 'newstyle-%s.txt' % eid), 'w').write(LINK.sub('[link removed]', re.sub(r'\S*(zoom|https?://|www\.)\S*', '[link removed]', text, flags=re.I)))
+        return parse_new_text(text)
     finally:
         page.close()
 

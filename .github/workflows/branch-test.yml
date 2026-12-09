@@ -32,7 +32,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p branch-test
-          python3 -I run.py --out branch-test/calendar-data.json
+          BORP_DEBUG_DIR=branch-test python3 -I run.py --out branch-test/calendar-data.json
       - name: Save the report and cache to this branch
         if: always()
         run: |
