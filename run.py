@@ -151,7 +151,11 @@ def diff(old, new):
                 r[(M['y'], M['m'], s[0], s[2])] = '%s %d: %s, %s to %s, %s%s' % (M['n'], s[0], p[0], s[4] or p[2] or '?', s[5] or p[3] or '?', p[4] or 'no place', st)
         return r
     a, b = rows(old), rows(new)
-    out = []
+    both = set((M['y'], M['m']) for M in old['M']) & set((M['y'], M['m']) for M in new['M'])
+    out = ['  Months no longer shown: ' + ', '.join('%s %d' % (M['n'], M['y']) for M in old['M'] if (M['y'], M['m']) not in both) if any((M['y'], M['m']) not in both for M in old['M']) else '',
+           '  Months added: ' + ', '.join('%s %d' % (M['n'], M['y']) for M in new['M'] if (M['y'], M['m']) not in both) if any((M['y'], M['m']) not in both for M in new['M']) else '']
+    out = [x for x in out if x]
+    a = dict((k, v) for k, v in a.items() if k[:2] in both); b = dict((k, v) for k, v in b.items() if k[:2] in both)
     for k in sorted(set(a) | set(b)):
         if k not in a: out.append('  NEW      ' + b[k])
         elif k not in b: out.append('  REMOVED  ' + a[k])

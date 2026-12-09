@@ -53,6 +53,8 @@ ALIAS = {
  'Adapt & Strengthen with Nikki-virtual class':'Adapt & Strengthen with Nikki',
  'Adaptive Pickleball Thursdays at Ocean View!':'Adaptive Pickleball Thursdays at Ocean View',
  'Adaptive Pickleball Saturdays at Ocean View!':'Adaptive Pickleball Saturdays at Ocean View',
+ # Dec 2026 (Raph): Neon copied the event and kept "(Copied)" in the title. Remove once the title is fixed in Neon.
+ 'BORP 50 Years of Power, Play, and Progress: Free Community Screening(Copied)':'BORP 50 Years of Power, Play, and Progress: Free Community Screening',
 }
 
 VENUE_FILL = {'Youth Varsity Wheelchair Basketball Practice: Santa Rosa': 'Santa Rosa Bible Church'}
@@ -127,9 +129,11 @@ def oneoff_entry(name):
     key = 'oneoff:' + name
     if key in P_index:
         return P_index[key]
-    cat, s, e, venue, street, city, w = oneoffs[name]
+    cat, s, e, venue, street, city, w = oneoffs[name][:7]
     place = ', '.join([x for x in [venue, street, city] if x])
     addr = (street + ', ' + city + ', CA') if street else ''
+    if len(oneoffs[name]) > 7:  # optional 8th field (Dec 2026): what "Get directions" searches for, when it is not a street address
+        addr = oneoffs[name][7]
     P.append([name, cat, s, e, place, addr, 0, w])
     P_index[key] = len(P) - 1
     return P_index[key]
