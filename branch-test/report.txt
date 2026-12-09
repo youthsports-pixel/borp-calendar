@@ -1,10 +1,10 @@
-BORP calendar run, Dec 09, 2026 10:02 AM (Pacific time). Source: Neon event pages
+BORP calendar run, Dec 09, 2026 10:06 AM (Pacific time). Source: Neon event pages
 Months: December 2026, January 2027
 Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
 Neon 2026-12: 108 sessions, 39 titles
 Neon 2027-01: 48 sessions, 15 titles
 Neon API: 151 legacy events read by search (0 event lookups for fields the search does not offer).
-Neon event pages: {"fetched": 1, "cached": 154, "sessions_ids": 154, "unreadable": ["209264"]}
+Neon event pages: {"fetched": 0, "cached": 154, "sessions_ids": 154, "unreadable": ["209264"]}
 
 Neon build: December 2026, January 2027
 Sessions: December 108, January 48
