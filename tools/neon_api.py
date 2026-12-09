@@ -197,14 +197,16 @@ def main():
         for r in rows:
             g = lambda k: r.get(fmap[k]) if fmap[k] else None
             eid = str(g('id') or '').strip()
-            if not eid: continue
+            # Only events on the public calendar are kept, so unpublished events never reach the
+            # cache (it is saved in a public repo). Next-gen events keep their page read.
+            if not eid or eid not in on_calendar or (cache.get(eid) or {}).get('style') == 'new': continue
             rec = {'title': text(g('name')), 'date': clean_date(g('start_date')), 'end_date': clean_date(g('end_date')),
                    'start': clean_time(g('start_time')), 'end': clean_time(g('end_time')),
                    'category': text(g('category')), 'venue': text(g('venue')), 'street': text(g('street')),
                    'city': text(g('city')), 'zip': text(g('zip'))[:5],
                    'publish': truthy(g('publish')) if fmap['publish'] else None,
                    'archived': truthy(g('archived')) if fmap['archived'] else None}
-            if need_get and eid in on_calendar:
+            if need_get:
                 # fields the search does not offer: GET /events/{id}, cached one day
                 e = extra.get(eid)
                 if not e or e.get('checked') != today:
