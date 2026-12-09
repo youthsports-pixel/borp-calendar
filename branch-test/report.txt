@@ -1,0 +1,75 @@
+BORP calendar run, Dec 08, 2026 07:47 PM (Pacific time). Source: Neon event pages
+Months: December 2026, January 2027
+Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
+Neon 2026-12: 108 sessions, 39 titles
+Neon 2027-01: 48 sessions, 15 titles
+Neon event pages: {"fetched": 3, "cached": 154, "sessions_ids": 154, "unreadable": ["209263", "209264", "215276"]}
+
+Neon build: December 2026, January 2027
+Sessions: December 108, January 48
+Read from Neon: 152 of 156 (3% could not be read)
+
+LEFT OFF
+  none
+
+NEW IN NEON (not on the sheet)
+  December 2: Power Soccer Open Gym (ID 209262): 12:30 PM to 2:30 PM, 1720 8th St., Berkeley
+  December 12: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  December 19: 3v3 Wheelchair Basketball Tournament (ID 209252): 9:30 AM to 4:00 PM, Gene Friend Recreation Center, 77 Harriet St, San Francisco
+  December 19: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276): 12:00 PM to 3:00 PM, GOAT, behind the Bookmark Bookstore, 469 10th Street, Oakland
+
+NEON DIFFERS FROM THE SHEET
+  December 2: Move to the Beats! (ID 201260): time 2:30 PM to 3:30 PM (sheet: 5:30 PM to 6:30 PM)
+  December 5: 29th Annual BORP Goalball Invitational Tournament (ID 207105): time 10:00 AM to 5:00 PM (sheet: 10:00 AM to 4:00 PM)
+  December 6: 29th Annual BORP Goalball Invitational Tournament (ID 207105): time 10:00 AM to 5:00 PM (sheet: 10:00 AM to 4:00 PM)
+  December 12: Berkeley Cycling Center Saturday Open Hours (ID 160884): time 8:00 PM to 10:00 PM (sheet: 10:00 AM to 2:00 PM)
+  December 19: Berkeley Cycling Center Saturday Open Hours (ID 160934): time 8:00 PM to 9:00 PM (sheet: 10:00 AM to 2:00 PM)
+
+CATEGORY NOT IN THE MAP
+  none
+
+COULD NOT READ FROM NEON
+  December 12: December Cycling El Cerrito (ID 209263), missing date, category
+  December 13: Power Soccer Explore More Clinic (ID 209264), missing date, start, end, category
+  December 19: December Cycling El Cerrito (ID 209263), missing date, category
+  January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276), missing category
+
+DATE MISMATCH
+  none
+
+CANCELED
+  December 7: Sit Fit (ID 200560)
+  December 24: Adapt & Strengthen with Nikki (ID 202310)
+
+CLOSED
+  December 3: Cycling Center Thursday Open Hours (ID 162939)
+  December 5: Berkeley Cycling Center Saturday Open Hours (ID 160834)
+  December 10: Cycling Center Thursday Open Hours (ID 162989)
+  December 12: Berkeley Cycling Center Saturday Open Hours (ID 160884)
+  December 17: Cycling Center Thursday Open Hours (ID 163039)
+  December 19: Berkeley Cycling Center Saturday Open Hours (ID 160934)
+  December 24: Cycling Center Thursday Open Hours (ID 163089)
+  December 26: Berkeley Cycling Center Saturday Open Hours (ID 160984)
+  December 31: Cycling Center Thursday Open Hours (ID 163139)
+
+ONE-DAY TIME FROM THE TITLE
+  December 31: Adaptive Pickleball Thursdays at Ocean View (ID 194241): 6:30 PM to 8:00 PM
+
+TESTS
+LIVE PROBLEMS: 0
+
+WHAT CHANGED
+  CHANGED  December 2: Move to the Beats!, 5:30 PM to 6:30 PM, Online
+        now December 2: Move to the Beats!, 2:30 PM to 3:30 PM, Online
+  CHANGED  December 2: Power Soccer Open Gym, 12:30 PM to 2:30 PM, no place
+        now December 2: Power Soccer Open Gym, 12:30 PM to 2:30 PM, 1720 8th St., Berkeley
+  CHANGED  December 5: 29th Annual BORP Goalball Invitational Tournament, 10:00 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+        now December 5: 29th Annual BORP Goalball Invitational Tournament, 10:00 AM to 5:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  CHANGED  December 6: 29th Annual BORP Goalball Invitational Tournament, 10:00 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+        now December 6: 29th Annual BORP Goalball Invitational Tournament, 10:00 AM to 5:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  CHANGED  December 12: Berkeley Cycling Center Saturday Open Hours, 10:00 AM to 2:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+        now December 12: Berkeley Cycling Center Saturday Open Hours, 8:00 PM to 10:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  CHANGED  December 19: Berkeley Cycling Center Saturday Open Hours, 10:00 AM to 2:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+        now December 19: Berkeley Cycling Center Saturday Open Hours, 8:00 PM to 9:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+DRY RUN: not replacing the live data file.
