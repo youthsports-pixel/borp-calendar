@@ -4,7 +4,7 @@ name: Branch test (no live changes)
 # Saves the Neon cache and the report back to the same branch for review.
 on:
   push:
-    branches: [neon-details, neon-api]
+    branches: [neon-details, neon-api, "claude/**"]
     paths-ignore: ["branch-test/**", "cache/**"]
 
 permissions:

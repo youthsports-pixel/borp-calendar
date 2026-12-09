@@ -1,11 +1,10 @@
 name: Rebuild calendar
 
-# Runs every 2 hours from 6 AM to 10 PM Pacific (cron is in UTC), and on demand:
-# Actions tab > Rebuild calendar > Run workflow.
+# Runs every 30 minutes, around the clock, at :17 and :47 past the hour (GitHub runs
+# on-the-hour jobs late), and on demand: Actions tab > Rebuild calendar > Run workflow.
 on:
   schedule:
-    - cron: "0 14-22/2 * * *"
-    - cron: "0 0-6/2 * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:

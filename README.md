@@ -8,7 +8,7 @@ Public event information only. No member names, no Zoom links, no keys or passwo
 
 Edit the event in Neon and save. That's it. Editing Neon is the sign-off.
 
-The next update (every 2 hours, 6 AM to 10 PM) reads the change, tests the calendar, and borp.org shows it within about 10 minutes.
+The next update (every 30 minutes, around the clock) reads the change, tests the calendar, and borp.org shows it within about 10 minutes.
 
 - **New event:** create it in Neon with a Category, date, start and end time, and address. It shows up on its own.
 - **Canceled or closed for one day:** use the SOP 4 title formats (`Canceled! ` or `**CLOSED** ` at the start).
@@ -40,7 +40,7 @@ The event sheet is now an override list. It is not needed for new events.
    - The API user has Read Event plus Reports > View Report and Include Event Reports (needed for search).
    - Secrets `NEON_ORG_ID` and `NEON_API_KEY` reach the run as environment variables only. The key is never printed, logged or saved.
    - If the API fails or the secrets are missing, the run reads the event pages instead, says so in the report, and keeps going.
-3. Any event on the public calendar that this run's API search did not return (next-gen events, new ones too, or all of them if the API failed): read the public Neon event page (no login). There is no fixed list of IDs. Results are kept in `cache/neon-details.json` by event ID. Each page is read again at least once a day, or right away if its title changes, with a pause between pages.
+3. Any event on the public calendar that this run's API search did not return (next-gen events, new ones too, or all of them if the API failed): read the public Neon event page (no login). There is no fixed list of IDs. Results are kept in `cache/neon-details.json` by event ID. Each page is read again at least once a day, or right away if its title changes, with a pause between pages. A page that could not be read is tried again every 3 hours, not every run.
    - Older Neon events hold their details in the page.
    - Newer events open in the Neon Events app. Those are opened in Chrome (Playwright) and read from the page.
    - The reader never keeps the summary, the description, the Virtual Meeting URL, or any link.
@@ -59,7 +59,7 @@ If any of these happen, nothing is replaced. borp.org keeps the last good versio
 
 ## Alerts
 
-When a run stops, Molly gets one plain-text email: what broke, that the website still shows the last good calendar, and the one fix. Same problem on the next runs: no new email. When runs work again: one "back to normal" email. A GitHub issue is opened and closed too.
+When a run stops, Molly gets one plain-text email: what broke, that the website still shows the last good calendar, and the one fix. Same problem on the next runs: no new email. A stop between 10 PM and 7 AM Pacific is held: the first run at or after 7 AM sends it if the calendar is still stopped. When runs work again: one "back to normal" email. A GitHub issue is opened and closed too.
 
 Emails go through a small Google Apps Script web app in the youthsports@borp.org account (`alerts/apps-script.gs`). Setup steps: `alerts/SETUP.md`.
 
