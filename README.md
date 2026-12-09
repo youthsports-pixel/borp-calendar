@@ -59,7 +59,7 @@ If any of these happen, nothing is replaced. borp.org keeps the last good versio
 
 ## Alerts
 
-When a run stops, Molly gets one plain-text email: what broke, that the website still shows the last good calendar, and the one fix. Same problem on the next runs: no new email. A stop between 10 PM and 7 AM Pacific is held: the first run at or after 7 AM sends it if the calendar is still stopped. When runs work again: one "back to normal" email. A GitHub issue is opened and closed too.
+When a run stops, Molly gets one plain-text email: what broke, that the website still shows the last good calendar, and the one fix. Same problem on the next runs: no new email. Quiet hours, 10 PM to 7 AM Pacific: a stop email is held, and the first run at or after 7 AM sends it only if the calendar is still stopped. A "back to normal" email is held until 7 AM too. When runs work again: one "back to normal" email. A GitHub issue is opened and closed too.
 
 Emails go through a small Google Apps Script web app in the youthsports@borp.org account (`alerts/apps-script.gs`). Setup steps: `alerts/SETUP.md`.
 
