@@ -4,5 +4,5 @@
  "problem": "",
  "fix": "",
  "key": "",
- "api_fallback": "GET /events/search/outputFields answered HTTP 403"
+ "api_fallback": "POST /events/search answered HTTP 403"
 }

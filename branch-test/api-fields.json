@@ -1,0 +1,32 @@
+{
+ "output_fields": [
+  "Event ID",
+  "Event Name",
+  "Event Start Date",
+  "Event Start Time",
+  "Event End Date",
+  "Event End Time",
+  "Event Category Name",
+  "Event Web Publish",
+  "Event Archive"
+ ],
+ "search_fields": [
+  "Event Start Date"
+ ],
+ "chosen_output": {
+  "id": "Event ID",
+  "name": "Event Name",
+  "start_date": "Event Start Date",
+  "start_time": "Event Start Time",
+  "end_date": "Event End Date",
+  "end_time": "Event End Time",
+  "category": "Event Category Name",
+  "venue": null,
+  "street": null,
+  "city": null,
+  "zip": null,
+  "publish": "Event Web Publish",
+  "archived": "Event Archive"
+ },
+ "chosen_search": "Event Start Date"
+}
