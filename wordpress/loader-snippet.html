@@ -233,6 +233,7 @@
     ['powersoccer','Power Soccer','#1C7ED6',IC(9917)],
     ['rugby','Wheelchair Rugby','#8D5524',IC(127945)],
     ['climbing','Rock Climbing','#D6336C',IC(129495)],
+    ['kayaking','Kayaking','#087F5B',IC(128758)],
     ['events','Clinics and Special Events','#495057',IC(11088)]
   ];
   var CAT={}; CATS.forEach(function(c){CAT[c[0]]={label:c[1],color:c[2],icon:c[3]};});
@@ -246,7 +247,7 @@
 
   function setMonth(i){
     MI=i; var M=MONTHS[i]; YEAR=M.y; MONTH=M.m; MON=M.n;
-    EVENTS=M.s.map(function(s){var p=P[s[1]];return {day:s[0],name:p[0],id:s[2],cat:p[1],start:s[4]||p[2],end:s[5]||p[3],place:p[4],addr:p[5],online:p[6]===1,who:p[7],closed:s[3]===1,canceled:s[3]===2};});
+    EVENTS=M.s.map(function(s){var p=P[s[1]];return {day:s[0],name:p[0],id:s[2],cat:(CAT[p[1]]?p[1]:'events'),start:s[4]||p[2],end:s[5]||p[3],place:p[4],addr:p[5],online:p[6]===1,who:p[7],closed:s[3]===1,canceled:s[3]===2};});
     EVENTS.sort(function(a,b){return a.day-b.day||mins(a.start)-mins(b.start);});
     TODAY=(now.getFullYear()===YEAR?(now.getMonth()===MONTH?now.getDate():null):null);
     OVER=(now.getFullYear()*12+now.getMonth())>(YEAR*12+MONTH);
