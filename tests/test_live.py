@@ -76,6 +76,15 @@ async def run():
                     await page.wait_for_timeout(500)
                     st = await page.inner_text('#bc-status'); other = names[i + 1] if i < len(D['M']) - 1 else names[i - 1]
                     if other not in st: problems.append(tag + ' keyboard month switch: ' + st)
+                # Previous / Next month button at the bottom of the events (Molly, Dec 10 2026)
+                if len(D['M']) > 1:
+                    pb = page.locator('#bc-out .bc-pager button')
+                    if not await pb.count(): problems.append(tag + ' no month button at the bottom')
+                    else:
+                        was = await page.evaluate("(function(){var x=document.querySelector('#bc-months input:checked');return x?x.value:''})()")
+                        await pb.first.click(); await page.wait_for_timeout(500)
+                        now_m = await page.evaluate("(function(){var x=document.querySelector('#bc-months input:checked');return x?x.value:''})()")
+                        if now_m == was: problems.append(tag + ' month button at the bottom did not change the month')
                 t = await page.evaluate("(function(){var t=document.getElementById('borp-cal').innerText;var m=t.match(/undefined|NaN|[[]object/g);return m?m.join(','):''})()")
                 if t: problems.append(tag + ' bad text ' + t)
                 if await page.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"): problems.append(tag + ' sideways scroll')

@@ -280,7 +280,7 @@ out = out[:a] + out[c:]
 a = out.index("  var EVENTS=[];"); b = out.index("\n", out.index("  EVENTS.sort(")) + 1
 out = out[:a] + data_js + out[b:]
 # 6. card
-out = sub_once(out, "var where=e.online?'Online':esc(e.addr||e.place);", "var off=e.closed||e.canceled;\n    var where=e.online?'Online':(e.place?esc(e.place):'See the event page');\n    var who=e.who==='m'?'Members only':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));")
+out = sub_once(out, "var where=e.online?'Online':esc(e.addr||e.place);", "var off=e.closed||e.canceled;\n    var where=e.online?'Online':(e.place?esc(e.place):'See the event page');\n    var who=e.who==='m'?'BORP membership required':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));")
 out = sub_once(out, "var add=(e.closed||!e.start)?'':", "var add=(off||!e.start||!e.end)?'':")
 out = sub_once(out, "'<li class=\"bc-card'+(e.closed?' bc-is-closed':'')+'\"", "'<li class=\"bc-card'+(off?' bc-is-closed':'')+'\"")
 out = sub_once(out, "<span>'+dateLabel(sel)+'</span>'+dayTag(sel)+'</h3>'+", '<span>\'+dateLabel(sel)+\'</span>\'+(dayTag(sel)?\'<span class="bc-sr"> </span>\'+dayTag(sel):\'\')+\'</h3>\'+')  # month view: real space before Today/Tomorrow for screen readers (Dec 9)
