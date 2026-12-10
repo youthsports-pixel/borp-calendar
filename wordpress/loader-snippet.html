@@ -447,7 +447,8 @@
       setMonth(mi); state.sel=null; state.showPast=false;
       var mc=monthBox.querySelector('input[value="'+mi+'"]'); if(mc){ mc.checked=true; }
       render();
-      out.focus({preventScroll:true});
+      var fh=out.querySelector('h3, .bc-empty');
+      if(fh){ fh.setAttribute('tabindex','-1'); fh.focus({preventScroll:true}); } else { out.focus({preventScroll:true}); }
       if(out.scrollIntoView) out.scrollIntoView({block:'start'});
     }
     else if(t.id==='bc-past'){
