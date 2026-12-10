@@ -27,6 +27,13 @@
 #borp-cal .bc-panel{border:2px solid var(--blue);border-top:0;border-radius:0 0 var(--r) var(--r);padding:1rem 1.25rem 1.25rem}
 #borp-cal .bc-note{background:#FFF4D6;border:2px solid #8A6100;border-radius:8px;padding:.6rem .85rem;margin:0 0 1rem;font-size:1rem}
 #borp-cal .bc-how{margin:0 0 1rem;color:var(--ink)}
+#borp-cal .bc-top{display:grid;gap:.5rem;margin:0 0 1rem}
+#borp-cal .bc-top p{margin:0;font-size:1rem;line-height:1.5}
+#borp-cal .bc-join{background:var(--blue-lt);border:2px solid var(--blue);border-radius:8px;padding:.6rem .85rem}
+#borp-cal .bc-top a{color:var(--blue-dk);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#borp-cal .bc-pager{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:1.25rem 0 0;padding-top:1rem;border-top:2px solid var(--line)}
+#borp-cal .bc-pager .bc-next{margin-left:auto}
+#borp-cal #bc-out{scroll-margin-top:6rem}
 
 /* Filters */
 #borp-cal fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
@@ -152,7 +159,10 @@
   </div>
 
   <div class="bc-panel">
-    
+    <div class="bc-top">
+      <p class="bc-join"><strong>New to BORP?</strong> Some programs need a BORP membership. <a href="https://www.borp.org/membership/">How to become a member</a></p>
+      <p class="bc-old">Looking for later months, or every event in one place? <a href="https://borp.app.neoncrm.com/nx/portal/event-calendar">See the full event calendar on BORP's registration site</a></p>
+    </div>
     <p class="bc-how" id="bc-how">Pick one or more sports to see only those events. Open an event for details and sign-up.</p>
 
     <form class="bc-filters" aria-labelledby="bc-title" aria-describedby="bc-how" onsubmit="return false">
@@ -309,7 +319,7 @@
     var c=CAT[e.cat];
     var off=e.closed||e.canceled;
     var where=e.online?'Online':(e.place?esc(e.place):'See the event page');
-    var who=e.who==='m'?'Members only':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));
+    var who=e.who==='m'?'BORP membership required':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));
     var dirs=(off||e.online||!e.addr)?'':'<li><a class="bc-dirs" href="https://www.google.com/maps/dir/?api=1'+AMP+'destination='+encodeURIComponent(e.addr)+'">Get directions<span class="bc-sr"> to '+esc(e.addr)+'</span></a></li>';
     var add=(off||!e.start||!e.end)?'':
       '<details class="bc-add"><summary>Add to my calendar</summary><ul class="bc-addlist">'+
@@ -391,10 +401,17 @@
     if(state.view==='list'){ if(TODAY){ if(!state.showPast){ n=list.filter(function(e){return e.day>=TODAY;}).length; if(n!==list.length) up='upcoming '; } } }
     return n+' '+up+'event'+(n===1?'':'s')+' in '+MON+(parts.length?': '+parts.join('; '):', all programs');
   }
+  function pager(){
+    if(MONTHS.length<2) return '';
+    var h='';
+    if(MI>0){ var pm=MONTHS[MI-1]; h+='<button type="button" class="bc-btn" data-month="'+(MI-1)+'"><span aria-hidden="true">'+IC(8592)+' </span>Previous month: '+esc(pm.n+' '+pm.y)+'</button>'; }
+    if(MI<MONTHS.length-1){ var nm=MONTHS[MI+1]; h+='<button type="button" class="bc-btn bc-next" data-month="'+(MI+1)+'">Next month: '+esc(nm.n+' '+nm.y)+'<span aria-hidden="true"> '+IC(8594)+'</span></button>'; }
+    return '<div class="bc-pager">'+h+'</div>';
+  }
   function render(msg){
     readState(); remember();
     var list=EVENTS.filter(match);
-    out.innerHTML=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):renderList(list));
+    out.innerHTML=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):renderList(list))+pager();
     status.textContent=msg||('Showing '+summary(list)+'.');
     clearBtn.hidden=!(state.cats.length || state.where!=='all');
   }
@@ -424,6 +441,14 @@
       var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='borp-'+e.id+'-'+e.day+'.ics'; a.rel='noopener';
       document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},2000);
       status.textContent='Calendar file ready for '+e.name+'. Open it to add the event.';
+    }
+    else if(t.hasAttribute('data-month')){
+      var mi=+t.getAttribute('data-month');
+      setMonth(mi); state.sel=null; state.showPast=false;
+      var mc=monthBox.querySelector('input[value="'+mi+'"]'); if(mc){ mc.checked=true; }
+      render();
+      out.focus({preventScroll:true});
+      if(out.scrollIntoView) out.scrollIntoView({block:'start'});
     }
     else if(t.id==='bc-past'){
       if(state.showPast){ state.showPast=false; render('Earlier dates hidden. Showing today and later.'); var pb=out.querySelector('#bc-past'); if(pb){ pb.focus(); } }
