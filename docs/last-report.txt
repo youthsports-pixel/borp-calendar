@@ -1,14 +1,14 @@
-BORP calendar run, Dec 09, 2026 12:32 PM (Pacific time). Source: Neon event pages
+BORP calendar run, Dec 10, 2026 11:36 AM (Pacific time). Source: Neon event pages
 Months: December 2026, January 2027
 Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
-Neon 2026-12: 108 sessions, 40 titles
-Neon 2027-01: 48 sessions, 15 titles
-Neon API: 151 legacy events read by search (0 event lookups for fields the search does not offer).
-Neon event pages: {"fetched": 0, "cached": 154, "sessions_ids": 154, "unreadable": ["209264"]}
+Neon 2026-12: 101 sessions, 38 titles
+Neon 2027-01: 50 sessions, 16 titles
+Neon API: 145 legacy events read by search (0 event lookups for fields the search does not offer).
+Neon event pages: {"fetched": 0, "cached": 148, "sessions_ids": 148, "unreadable": ["209264"]}
 
 Neon build: December 2026, January 2027
-Sessions: December 108, January 48
-Read from Neon: 155 of 156 (1% could not be read)
+Sessions: December 101, January 50
+Read from Neon: 150 of 151 (1% could not be read)
 
 LEFT OFF
   none
@@ -18,6 +18,8 @@ NEW IN NEON (not on the sheet)
   December 12: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
   December 19: 3v3 Wheelchair Basketball Tournament (ID 209252): 9:30 AM to 4:00 PM, Gene Friend Recreation Center, 77 Harriet St, San Francisco
   December 19: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  January 23: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  January 24: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
   January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276): 12:00 PM to 3:00 PM, GOAT, behind the Bookmark Bookstore, 469 10th Street, Oakland
 
 NEON DIFFERS FROM THE SHEET
@@ -42,13 +44,6 @@ CANCELED
 CLOSED
   December 3: Cycling Center Thursday Open Hours (ID 162939)
   December 5: Berkeley Cycling Center Saturday Open Hours (ID 160834)
-  December 10: Cycling Center Thursday Open Hours (ID 162989)
-  December 12: Berkeley Cycling Center Saturday Open Hours (ID 160884)
-  December 17: Cycling Center Thursday Open Hours (ID 163039)
-  December 19: Berkeley Cycling Center Saturday Open Hours (ID 160934)
-  December 24: Cycling Center Thursday Open Hours (ID 163089)
-  December 26: Berkeley Cycling Center Saturday Open Hours (ID 160984)
-  December 31: Cycling Center Thursday Open Hours (ID 163139)
 
 ONE-DAY TIME FROM THE TITLE
   December 31: Adaptive Pickleball Thursdays at Ocean View (ID 194241): 6:30 PM to 8:00 PM
@@ -57,5 +52,12 @@ TESTS
 LIVE PROBLEMS: 0
 
 WHAT CHANGED
-  CHANGED  December 14: Sit Fit, 4:00 PM to 4:30 PM, Online
-        now December 14: Sit Fit, 4:00 PM to 4:30 PM, Online (CANCELED)
+  REMOVED  December 10: Cycling Center Thursday Open Hours, 12:00 PM to 4:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  REMOVED  December 12: Berkeley Cycling Center Saturday Open Hours, 10:00 AM to 2:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  REMOVED  December 17: Cycling Center Thursday Open Hours, 12:00 PM to 4:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  REMOVED  December 19: Berkeley Cycling Center Saturday Open Hours, 10:00 AM to 2:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  REMOVED  December 24: Cycling Center Thursday Open Hours, 12:00 PM to 4:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  REMOVED  December 26: Berkeley Cycling Center Saturday Open Hours, 10:00 AM to 2:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  REMOVED  December 31: Cycling Center Thursday Open Hours, 12:00 PM to 4:00 PM, BORP Adaptive Cycling Center, 80 Bolivar Dr, Berkeley (CLOSED)
+  NEW      January 23: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament, 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  NEW      January 24: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament, 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
