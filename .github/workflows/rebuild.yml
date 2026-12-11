@@ -51,7 +51,18 @@ jobs:
           git config user.name "borp-calendar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Calendar update $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          # If main moved during the run (for example a merge), put this update on top of the new main and try again.
+          for try in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push rejected: main moved during the run. Putting this update on top of the new main (try $try of 3)."
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "::error::This update clashes with a change on main, so it was not saved. The next run will build it again."
+              exit 1
+            fi
+          done
+          echo "::error::Push still rejected after 3 tries. The next run will build it again."
+          exit 1
       - name: Close the GitHub issue when runs work again
         if: steps.run.outcome == 'success'
         env:
