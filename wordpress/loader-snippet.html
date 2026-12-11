@@ -466,7 +466,7 @@
     if(state.where!=='all') parts.push(state.where==='online'?'online only':'in person only');
     var n=list.length, up='';
     n=upcoming(list).length; if(n!==list.length) up='upcoming ';
-    return n+' '+up+'event'+(n===1?'':'s')+' in '+MON+(parts.length?': '+parts.join('; '):', all programs');
+    return n+' '+up+'event'+(n===1?'':'s')+(pastShown(list)?', including past days,':'')+' in '+MON+(parts.length?': '+parts.join('; '):', all programs');
   }
   function pager(){
     if(MONTHS.length<2) return '';
@@ -493,6 +493,7 @@
     return parts.length?': '+parts.join('; '):', all programs';
   }
   function skipsPast(){ if(!TODAY) return false; if(state.view==='list') return !state.showPast; if(state.view==='full') return NARROW; return false; }
+  function pastShown(list){ if(state.view!=='full') return false; if(NARROW) return false; return list.some(function(e){return TODAY?e.day<TODAY:OVER;}); }
   function upcoming(list){ if(skipsPast()) return list.filter(function(e){return e.day>=TODAY;}); return list; }
   function render(msg){
     readState(); remember(); REG=[]; NARROW=isNarrow();
@@ -504,13 +505,13 @@
       h+=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):(state.view==='full'?renderFull(list):renderList(list)))+pager();
       st='Showing '+summary(list)+'.';
     } else {
-      DEEP=true; var n=0, up='';
+      DEEP=true; var n=0, up='', inc='';
       ms.forEach(function(i){
-        setMonth(i); var list=EVENTS.filter(match), u=upcoming(list).length; n+=u; if(u!==list.length) up='upcoming ';
+        setMonth(i); var list=EVENTS.filter(match), u=upcoming(list).length; n+=u; if(u!==list.length) up='upcoming '; if(pastShown(list)) inc=', including past days,';
         h+='<section class="bc-msec" aria-labelledby="bc-mh'+i+'"><h3 class="bc-mhead" aria-level="2" id="bc-mh'+i+'">'+MON+' '+YEAR+'</h3>'+(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='full'?renderFull(list):renderList(list))+'</section>';
       });
       setMonth(keep); DEEP=false;
-      st='Showing '+n+' '+up+'event'+(n===1?'':'s')+' from '+monthsLabel(ms)+filtersLabel()+'.';
+      st='Showing '+n+' '+up+'event'+(n===1?'':'s')+inc+' from '+monthsLabel(ms)+filtersLabel()+'.';
     }
     out.innerHTML=h;
     status.textContent=msg||(state.pre+st); state.pre='';

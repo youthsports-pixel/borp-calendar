@@ -130,6 +130,8 @@ async def run():
                     await axe(page, tag + ' all months list')
                     await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
                     await full_checks(page, tag + ' full calendar, all months:', D['M'], width)
+                    st = await page.inner_text('#bc-status')
+                    if width >= 1000 and i > 0 and 'including past days' not in st: problems.append(tag + ' full calendar status does not say it includes past days: ' + st)
                     await axe(page, tag + ' full calendar, all months')
                     await page_checks(page, tag + ' full calendar')
                     # the month calendar shows one month: picking it while All months is on goes back to one month
