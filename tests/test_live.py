@@ -9,13 +9,15 @@ F, DJ, AXE = sys.argv[1], sys.argv[2], open(sys.argv[3]).read()
 DATA = open(DJ).read(); D = json.loads(DATA)
 OPTS = "{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}}"
 problems = []
+# Warnings never stop the update (Raph, Dec 11 2026): they show in the run log and as GitHub warning notes.
+warnings = []
 # borp.org's real font (Poppins 400 and 700, SIL Open Font License, see tests/fonts/OFL.txt).
 # The grid checks need it: a fallback font has different word widths.
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 FONT_CSS = ''.join("@font-face{font-family:Poppins;font-style:normal;font-weight:%d;src:url(https://test.local/fonts/poppins-%d.woff2) format('woff2')}" % (w, w) for w in (400, 700))
 for w in (400, 700):
     if not os.path.isfile(os.path.join(FONTS, 'poppins-%d.woff2' % w)):
-        problems.append('test font missing: tests/fonts/poppins-%d.woff2 (grid word checks need borp.org\'s Poppins)' % w)
+        warnings.append('test font missing: tests/fonts/poppins-%d.woff2 (grid word checks need borp.org\'s Poppins)' % w)
 POPPINS_JS = "document.fonts.ready.then(function(){var n=0;document.fonts.forEach(function(f){if(f.family.replace(/[\"']/g,'')==='Poppins'){if(f.status==='loaded')n++;}});return n})"
 
 async def axe(page, label):
@@ -61,9 +63,9 @@ async def full_checks(page, tag, months, width):
     if r['small']: problems.append(tag + ' %d event links under 16px text' % r['small'])
     if width >= 1000:
         if r['tables'] != len(months):
-            if r['mob']: problems.append(tag + ' grid switched to the day list: a word in an event title is too long to fit whole in a day cell (shorten it in Neon or add a title alias)')
+            if r['mob']: warnings.append(tag + ' grid switched to the day list: a word in an event title is too long to fit whole in a day cell (shorten it in Neon or add a title alias)')
             else: problems.append(tag + ' %d tables' % r['tables'])
-        if r['broken']: problems.append(tag + ' words split inside a day: %s' % r['broken'][:3])
+        if r['broken']: warnings.append(tag + ' words split inside a day: %s' % r['broken'][:3])
     else:
         if r['tables']: problems.append(tag + ' phone view still has %d tables' % r['tables'])
         if r['mob'] != len(months): problems.append(tag + ' phone view: %d day lists' % r['mob'])
@@ -146,18 +148,18 @@ async def run():
                     if width == 1280:
                         # The grid at its narrowest (960px) with the real font: every word must fit whole.
                         # If one does not, the page falls back to the day list, so this also catches the fallback.
-                        if await page.evaluate(POPPINS_JS) < 2: problems.append(tag + ' Poppins did not load, grid word check not valid')
+                        if await page.evaluate(POPPINS_JS) < 2: warnings.append(tag + ' Poppins did not load, grid word check not valid')
                         vw = 960
                         for _ in range(3):
                             await page.set_viewport_size({'width': vw, 'height': 900}); await page.wait_for_timeout(700)
                             cw = await page.evaluate("document.getElementById('borp-cal').offsetWidth")
                             if cw == 960: break
                             vw += 960 - cw
-                        if cw != 960: problems.append(tag + ' could not size the calendar to 960px (%d)' % cw)
+                        if cw != 960: warnings.append(tag + ' could not size the calendar to 960px (%d)' % cw)
                         await full_checks(page, tag + ' full calendar at 960px (Poppins):', D['M'], 1000)
                         await page.set_viewport_size({'width': width, 'height': 900}); await page.wait_for_timeout(700)
                     st = await page.inner_text('#bc-status')
-                    if width >= 1000 and i > 0 and 'including past days' not in st: problems.append(tag + ' full calendar status does not say it includes past days: ' + st)
+                    if width >= 1000 and i > 0 and await page.locator('#bc-out table.bc-full').count() and 'including past days' not in st: problems.append(tag + ' full calendar status does not say it includes past days: ' + st)
                     await axe(page, tag + ' full calendar, all months')
                     await page_checks(page, tag + ' full calendar')
                     # the month calendar shows one month: picking it while All months is on goes back to one month
@@ -197,6 +199,11 @@ async def run():
         await b.close()
     print('LIVE PROBLEMS: %d' % len(problems))
     for x in problems[:30]: print(' -', x)
+    if warnings:
+        print('LIVE WARNINGS: %d (these do not stop the update)' % len(warnings))
+        for x in warnings[:30]:
+            print(' -', x)
+            print('::warning title=Calendar warning::' + x)
     sys.exit(1 if problems else 0)
 
 asyncio.run(run())
