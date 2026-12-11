@@ -168,6 +168,10 @@ def main():
     loader = os.path.join(HERE, 'wordpress/loader-snippet.html')
     code, txt = run(PY + ['tests/test_live.py', loader, newdata, CFG['axe_path']])
     say(''); say('TESTS'); say(txt)
+    # warnings never stop the update; they are collected for the weekly email (tools/send_alert.py)
+    lines = txt.splitlines()
+    result['long_titles'] = [l.split('::', 2)[2] for l in lines if l.startswith('::warning title=Event title too long::')]
+    result['warnings'] = [l.split('::', 2)[2] for l in lines if l.startswith('::warning title=Calendar warning::')]
     if code:
         stop('tests', 'A calendar test failed, so the update was not published.', 'Tell Raph. The report lists which test failed.')
 

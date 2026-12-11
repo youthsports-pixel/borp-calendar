@@ -8,6 +8,8 @@
  *   never in this code. GitHub keeps its copy in a GitHub Secret.
  * - The recipients are fixed below. A request can only ask for test mode
  *   (youthsports@borp.org instead of Molly). It cannot choose any other address.
+ * - The weekly warnings email ("kind": "weekly") also goes to the address in the
+ *   Script Property WEEKLY_CC, if set. That address is kept out of this code on purpose.
  * - At most 10 emails a day, in case something goes wrong.
  * - Plain text email, so it reads well with a screen reader.
  */
@@ -35,7 +37,11 @@ function doPost(e) {
   if (!underDailyLimit_()) {
     return reply_('daily limit');
   }
-  const to = data.test === true ? TEST_TO : TO;
+  let to = data.test === true ? TEST_TO : TO;
+  if (data.test !== true && data.kind === 'weekly') {
+    const cc = PropertiesService.getScriptProperties().getProperty('WEEKLY_CC');
+    if (cc) to = TO + ',' + cc;
+  }
   MailApp.sendEmail({ to: to, subject: (data.test === true ? '[TEST] ' : '') + subject, body: body, name: 'BORP website calendar' });
   return reply_('sent');
 }

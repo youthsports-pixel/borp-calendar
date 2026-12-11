@@ -49,4 +49,6 @@ Real alerts go to Molly only after this works. Nothing else changes when you sen
 - Real alerts go only to molly@borp.org. Test alerts go only to youthsports@borp.org. To change either, edit `TO` or `TEST_TO` at the top of the script and deploy a new version.
 - At most 10 emails a day.
 - To turn alerts off: delete the `ALERT_URL` secret. Runs keep working, and the GitHub issue still opens.
+- Weekly warnings email (Monday 9 AM Pacific, only when there were warnings): goes to Molly, plus the address in the Script Property `WEEKLY_CC` if you add one (Project Settings, Script Properties). That address is not in this repo on purpose.
+- To test the weekly email without emailing Molly: Actions tab, **Send test alert**, **Run workflow**, pick **weekly**.
 - If you change the script, use **Deploy**, **Manage deployments**, edit, **New version**, so the URL stays the same.

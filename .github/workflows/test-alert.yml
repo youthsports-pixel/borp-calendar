@@ -4,6 +4,12 @@ name: Send test alert
 # Actions tab > Send test alert > Run workflow.
 on:
   workflow_dispatch:
+    inputs:
+      which:
+        description: "basic = alert test, weekly = weekly warnings email test (made-up week)"
+        type: choice
+        options: [basic, weekly]
+        default: basic
 
 permissions:
   contents: read
@@ -19,4 +25,6 @@ jobs:
           ALERT_URL: ${{ secrets.ALERT_URL }}
           ALERT_TOKEN: ${{ secrets.ALERT_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 -I tools/send_alert.py --test "$RUN_URL"
+          WHICH: ${{ inputs.which }}
+        run: |
+          if [ "$WHICH" = "weekly" ]; then python3 -I tools/send_alert.py --test-weekly "$RUN_URL"; else python3 -I tools/send_alert.py --test "$RUN_URL"; fi
