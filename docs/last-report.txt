@@ -1,14 +1,16 @@
-BORP calendar run, Dec 10, 2026 05:44 PM (Pacific time). Source: Neon event pages
-Months: December 2026, January 2027
+BORP calendar run, Dec 10, 2026 11:57 PM (Pacific time). Source: Neon event pages
+Months: December 2026, January 2027, February 2027, March 2027
 Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
 Neon 2026-12: 101 sessions, 38 titles
 Neon 2027-01: 65 sessions, 21 titles
-Neon API: 159 legacy events read by search (0 event lookups for fields the search does not offer).
-Neon event pages: {"fetched": 3, "cached": 162, "sessions_ids": 162, "unreadable": ["209264"]}
+Neon 2027-02: 47 sessions, 16 titles
+Neon 2027-03: 32 sessions, 11 titles
+Neon API: 238 legacy events read by search (0 event lookups for fields the search does not offer).
+Neon event pages: {"fetched": 1, "cached": 241, "sessions_ids": 241, "unreadable": ["209264"]}
 
-Neon build: December 2026, January 2027
-Sessions: December 101, January 65
-Read from Neon: 165 of 166 (1% could not be read)
+Neon build: December 2026, January 2027, February 2027, March 2027
+Sessions: December 101, January 65, February 47, March 32
+Read from Neon: 244 of 245 (0% could not be read)
 
 LEFT OFF
   none
@@ -23,6 +25,7 @@ NEW IN NEON (not on the sheet)
   January 23: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
   January 24: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
   January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276): 12:00 PM to 3:00 PM, GOAT, behind the Bookmark Bookstore, 469 10th Street, Oakland
+  February 5: Chris Finn Memorial Poker Slam 2027 (ID 215270): 6:00 PM to 10:00 PM, Ed Roberts Campus, 3075 Adeline St., Berkeley
 
 NEON DIFFERS FROM THE SHEET
   December 2: Move to the Beats! (ID 201260): time 2:30 PM to 3:30 PM (sheet: 5:30 PM to 6:30 PM)
@@ -54,24 +57,4 @@ TESTS
 LIVE PROBLEMS: 0
 
 WHAT CHANGED
-  NEW      December 12: Women's Wheelchair Basketball Practice: Berkeley, 1:00 PM to 3:00 PM, James Kenney Community Center, 1720 Eighth St, Berkeley
-  REMOVED  December 19: San Francisco Wheelchair Basketball, 3:00 PM to 6:00 PM, Glen Park Rec Center, 70 Elk St, San Francisco
-  REMOVED  December 19: Women's Wheelchair Basketball Practice: Berkeley, 1:00 PM to 3:00 PM, James Kenney Community Center, 1720 Eighth St, Berkeley
-  NEW      December 23: Adult Wheelchair Basketball: San Jose, 7:00 PM to 9:00 PM, Bascom Community Center, 1000 S Bascom Ave, San Jose
-  REMOVED  December 28: DIII Wheelchair Basketball Practice: Hayward, 7:30 PM to 9:30 PM, Chabot College Practice Gym (Bldgs 2600 and 2700), 25555 Hesperian Blvd, Hayward
-  NEW      December 30: Adult Wheelchair Basketball: San Jose, 7:00 PM to 9:00 PM, Bascom Community Center, 1000 S Bascom Ave, San Jose
-  NEW      January 4: DIII Wheelchair Basketball Practice: Hayward, 7:30 PM to 9:30 PM, Chabot College Practice Gym (Bldgs 2600 and 2700), 25555 Hesperian Blvd, Hayward
-  NEW      January 6: Adult Wheelchair Basketball: San Jose, 7:00 PM to 9:00 PM, Bascom Community Center, 1000 S Bascom Ave, San Jose
-  NEW      January 7: Adult Wheelchair Basketball: Berkeley, 6:00 PM to 8:45 PM, Berkeley Adult School Gym, 2100 Browning St, Berkeley
-  NEW      January 9: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament, 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
-  NEW      January 9: San Francisco Wheelchair Basketball, 3:00 PM to 6:00 PM, Glen Park Rec Center, 70 Elk St, San Francisco
-  NEW      January 10: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament, 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
-  NEW      January 11: DIII Wheelchair Basketball Practice: Hayward, 7:30 PM to 9:30 PM, Chabot College Practice Gym (Bldgs 2600 and 2700), 25555 Hesperian Blvd, Hayward
-  NEW      January 13: Adult Wheelchair Basketball: San Jose, 7:00 PM to 9:00 PM, Bascom Community Center, 1000 S Bascom Ave, San Jose
-  NEW      January 14: Adult Wheelchair Basketball: Berkeley, 6:00 PM to 8:45 PM, Berkeley Adult School Gym, 2100 Browning St, Berkeley
-  NEW      January 18: DIII Wheelchair Basketball Practice: Hayward, 7:30 PM to 9:30 PM, Chabot College Practice Gym (Bldgs 2600 and 2700), 25555 Hesperian Blvd, Hayward
-  NEW      January 20: Adult Wheelchair Basketball: San Jose, 7:00 PM to 9:00 PM, Bascom Community Center, 1000 S Bascom Ave, San Jose
-  NEW      January 21: Adult Wheelchair Basketball: Berkeley, 6:00 PM to 8:45 PM, Berkeley Adult School Gym, 2100 Browning St, Berkeley
-  NEW      January 25: DIII Wheelchair Basketball Practice: Hayward, 7:30 PM to 9:30 PM, Chabot College Practice Gym (Bldgs 2600 and 2700), 25555 Hesperian Blvd, Hayward
-  NEW      January 27: Adult Wheelchair Basketball: San Jose, 7:00 PM to 9:00 PM, Bascom Community Center, 1000 S Bascom Ave, San Jose
-  NEW      January 28: Adult Wheelchair Basketball: Berkeley, 6:00 PM to 8:45 PM, Berkeley Adult School Gym, 2100 Browning St, Berkeley
+  Months added: February 2027, March 2027
