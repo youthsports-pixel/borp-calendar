@@ -532,8 +532,9 @@
       setMonth(keep); DEEP=false;
       st='Showing '+n+' '+up+'event'+(n===1?'':'s')+inc+' from '+monthsLabel(ms)+filtersLabel()+'.';
     }
+    /* safety net note: the visible status line above the list says it, and is announced once (polite) */
     out.innerHTML=h;
-    status.textContent=msg||(state.pre+st); state.pre='';
+    status.textContent=msg||(state.pre+st+(retry?' Shown as a list so every event name fits.':'')); state.pre='';
     clearBtn.hidden=!(state.cats.length || state.where!=='all');
     if(state.view==='full'){ if(!NARROW){ if(gridSplits()){ SPLITW=root.offsetWidth; render(msg,true); } } }
   }
