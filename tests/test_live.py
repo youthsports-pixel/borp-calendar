@@ -11,6 +11,7 @@ OPTS = "{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wc
 problems = []
 # Warnings never stop the update (Raph, Dec 11 2026): they show in the run log and as GitHub warning notes.
 warnings = []
+long_titles = []  # event titles with a word too long for a grid day box at 960px (weekly email to Molly)
 # borp.org's real font (Poppins 400 and 700, SIL Open Font License, see tests/fonts/OFL.txt).
 # The grid checks need it: a fallback font has different word widths.
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
@@ -196,9 +197,40 @@ async def run():
         if await page.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"): problems.append('safety net: sideways scroll')
         if errs: problems.append('safety net JS errors ' + '; '.join(errs[:2]))
         await ctx.close()
+        # Name the titles that are too long: the grid at 960px with the safety net off, real font
+        net_off = html.replace('if(gridSplits()){', 'if(false){')
+        if net_off.count('if(false){') != html.count('if(false){') + 1:
+            warnings.append('could not run the long title check (the snippet changed)')
+        else:
+            def route3(r):
+                if r.request.url == 'https://test.local/': return r.fulfill(body=net_off, content_type='text/html')
+                return route(r)
+            M = D['M'][0]
+            ctx = await b.new_context(viewport={'width': 976, 'height': 900}, timezone_id='America/Los_Angeles')
+            page = await ctx.new_page()
+            await page.clock.set_fixed_time(datetime.datetime(M['y'], M['m'] + 1, 1, 9, 0))
+            await page.route('**/*', route3)
+            await page.goto('https://test.local/'); await page.wait_for_timeout(600)
+            if len(D['M']) > 1: await page.click('#bc-months label:has-text("All months")')
+            await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
+            vw = 976
+            for _ in range(3):
+                cw = await page.evaluate("document.getElementById('borp-cal').offsetWidth")
+                if cw == 960: break
+                vw += 960 - cw; await page.set_viewport_size({'width': vw, 'height': 900}); await page.wait_for_timeout(700)
+            # a word that wraps onto two lines inside its event link is split
+            bad = await page.evaluate("(function(){var n=[];document.querySelectorAll('#bc-out table.bc-full .bc-flist a').forEach(function(a){var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),t,hit=false;"
+                                      "while(t=w.nextNode()){var re=/[^ ]+/g,m;while(m=re.exec(t.data)){var q=document.createRange();q.setStart(t,m.index);q.setEnd(t,m.index+m[0].length);if(q.getClientRects().length>1)hit=true;}}if(hit)n.push(a.textContent)});return n})()")
+            for name in sorted(set(p[0] for p in D['P'])):
+                if any(name in t for t in bad): long_titles.append(name)
+            if bad and not long_titles: warnings.append('a word splits in the grid at 960px, but the title could not be named: ' + bad[0][:60])
+            await ctx.close()
         await b.close()
     print('LIVE PROBLEMS: %d' % len(problems))
     for x in problems[:30]: print(' -', x)
+    for t in long_titles:
+        warnings.append('Event title too long for the full calendar grid: "%s"' % t)
+        print('::warning title=Event title too long::' + t)
     if warnings:
         print('LIVE WARNINGS: %d (these do not stop the update)' % len(warnings))
         for x in warnings[:30]:
