@@ -2,13 +2,21 @@
 Works for any months: expectations come from the data file itself.
 Usage: python3 -I tests/test_live.py LOADER_SNIPPET DATA_JSON AXE_JS
 Prints LIVE PROBLEMS: N. Anything above 0 means the data file is NOT published."""
-import sys, asyncio, calendar, datetime, json
+import sys, os, asyncio, calendar, datetime, json
 from playwright.async_api import async_playwright
 
 F, DJ, AXE = sys.argv[1], sys.argv[2], open(sys.argv[3]).read()
 DATA = open(DJ).read(); D = json.loads(DATA)
 OPTS = "{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}}"
 problems = []
+# borp.org's real font (Poppins 400 and 700, SIL Open Font License, see tests/fonts/OFL.txt).
+# The grid checks need it: a fallback font has different word widths.
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+FONT_CSS = ''.join("@font-face{font-family:Poppins;font-style:normal;font-weight:%d;src:url(https://test.local/fonts/poppins-%d.woff2) format('woff2')}" % (w, w) for w in (400, 700))
+for w in (400, 700):
+    if not os.path.isfile(os.path.join(FONTS, 'poppins-%d.woff2' % w)):
+        problems.append('test font missing: tests/fonts/poppins-%d.woff2 (grid word checks need borp.org\'s Poppins)' % w)
+POPPINS_JS = "document.fonts.ready.then(function(){var n=0;document.fonts.forEach(function(f){if(f.family.replace(/[\"']/g,'')==='Poppins'){if(f.status==='loaded')n++;}});return n})"
 
 async def axe(page, label):
     r = await page.evaluate("axe.run(document," + OPTS + ").then(function(r){return r.violations.map(function(v){return v.id+' ('+v.nodes.length+')'})})")
@@ -52,7 +60,9 @@ async def full_checks(page, tag, months, width):
     if r['links'] != want: problems.append(tag + ' links %d != %d sessions' % (r['links'], want))
     if r['small']: problems.append(tag + ' %d event links under 16px text' % r['small'])
     if width >= 1000:
-        if r['tables'] != len(months): problems.append(tag + ' %d tables' % r['tables'])
+        if r['tables'] != len(months):
+            if r['mob']: problems.append(tag + ' grid switched to the day list: a word in an event title is too long to fit whole in a day cell (shorten it in Neon or add a title alias)')
+            else: problems.append(tag + ' %d tables' % r['tables'])
         if r['broken']: problems.append(tag + ' words split inside a day: %s' % r['broken'][:3])
     else:
         if r['tables']: problems.append(tag + ' phone view still has %d tables' % r['tables'])
@@ -61,12 +71,15 @@ async def full_checks(page, tag, months, width):
 
 async def run():
     check_data()
-    html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    html = ('<!doctype html><html lang="en"><head><style>' + FONT_CSS + '</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>t</title></head><body><main>' + open(F).read() + '</main></body></html>')
     def route(r):
         u = r.request.url
         if u == 'https://test.local/': return r.fulfill(body=html, content_type='text/html')
         if u.split('?')[0].endswith('/calendar-data.json'): return r.fulfill(body=DATA, content_type='application/json')
+        if u.startswith('https://test.local/fonts/'):
+            f = os.path.join(FONTS, os.path.basename(u))
+            if os.path.isfile(f): return r.fulfill(body=open(f, 'rb').read(), content_type='font/woff2')
         return r.abort()
     names = [M['n'] for M in D['M']]
     async with async_playwright() as p:
@@ -130,6 +143,19 @@ async def run():
                     await axe(page, tag + ' all months list')
                     await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
                     await full_checks(page, tag + ' full calendar, all months:', D['M'], width)
+                    if width == 1280:
+                        # The grid at its narrowest (960px) with the real font: every word must fit whole.
+                        # If one does not, the page falls back to the day list, so this also catches the fallback.
+                        if await page.evaluate(POPPINS_JS) < 2: problems.append(tag + ' Poppins did not load, grid word check not valid')
+                        vw = 960
+                        for _ in range(3):
+                            await page.set_viewport_size({'width': vw, 'height': 900}); await page.wait_for_timeout(700)
+                            cw = await page.evaluate("document.getElementById('borp-cal').offsetWidth")
+                            if cw == 960: break
+                            vw += 960 - cw
+                        if cw != 960: problems.append(tag + ' could not size the calendar to 960px (%d)' % cw)
+                        await full_checks(page, tag + ' full calendar at 960px (Poppins):', D['M'], 1000)
+                        await page.set_viewport_size({'width': width, 'height': 900}); await page.wait_for_timeout(700)
                     st = await page.inner_text('#bc-status')
                     if width >= 1000 and i > 0 and 'including past days' not in st: problems.append(tag + ' full calendar status does not say it includes past days: ' + st)
                     await axe(page, tag + ' full calendar, all months')
@@ -147,6 +173,27 @@ async def run():
                 await page_checks(page, tag + ' full calendar, one month')
                 if errs: problems.append(tag + ' JS errors ' + '; '.join(errs[:2]))
                 await ctx.close()
+        # Safety net: a title word too long for a grid cell makes the page show the day list, without moving focus
+        LONG = json.loads(DATA); LONG['P'][LONG['M'][0]['s'][0][1]][0] = 'Supercalifragilisticexpialidociousness Practice'
+        LD = json.dumps(LONG)
+        def route2(r):
+            if r.request.url.split('?')[0].endswith('/calendar-data.json'): return r.fulfill(body=LD, content_type='application/json')
+            return route(r)
+        M = D['M'][0]
+        ctx = await b.new_context(viewport={'width': 1280, 'height': 900}, timezone_id='America/Los_Angeles')
+        page = await ctx.new_page(); errs = []
+        page.on('pageerror', lambda e: errs.append(str(e)))
+        await page.clock.set_fixed_time(datetime.datetime(M['y'], M['m'] + 1, 1, 9, 0))
+        await page.route('**/*', route2)
+        await page.goto('https://test.local/'); await page.wait_for_timeout(600)
+        await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
+        r = await page.evaluate(FULL_JS)
+        foc = await page.evaluate("(function(){var a=document.activeElement;return a.name+' '+a.value})()")
+        if r['tables'] or not r['mob']: problems.append('safety net: a too-long word did not switch the grid to the day list (%d tables)' % r['tables'])
+        if foc != 'bc-view full': problems.append('safety net moved focus to ' + foc)
+        if await page.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"): problems.append('safety net: sideways scroll')
+        if errs: problems.append('safety net JS errors ' + '; '.join(errs[:2]))
+        await ctx.close()
         await b.close()
     print('LIVE PROBLEMS: %d' % len(problems))
     for x in problems[:30]: print(' -', x)

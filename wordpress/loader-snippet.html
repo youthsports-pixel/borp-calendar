@@ -48,6 +48,7 @@
 #borp-cal .bc-flong{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #borp-cal .bc-flist{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
 #borp-cal .bc-flist a{display:flex;align-items:center;flex-wrap:wrap;gap:0 .3rem;min-height:44px;padding:.2rem .3rem .2rem .45rem;border-left:5px solid var(--c);background:#fff;border-radius:4px;font-size:1rem;line-height:1.3;color:var(--ink);text-decoration:none;overflow-wrap:break-word;hyphens:manual;box-shadow:0 0 0 1px #C9CED8}
+#borp-cal table.bc-measure .bc-flist a{overflow-wrap:normal}
 #borp-cal .bc-flist a:hover{background:var(--blue-lt);text-decoration:underline}
 #borp-cal .bc-ftime{font-weight:700;white-space:nowrap}
 #borp-cal .bc-fon{font-weight:600;color:var(--muted)}
@@ -282,8 +283,21 @@
   setMonth(startI);
   var state={cats:[],where:'all',view:'list',sel:null,showPast:false,allM:false,pre:''};
   /* FULLW: below this calendar width the full calendar is a day list. Measured Dec 11 2026 with borp.org's Poppins 400/700 at 16px: whole words fit from 944px up. */
-  var REG=[], DEEP=false, NARROW=false, FULLW=960;
-  function isNarrow(){ return root.offsetWidth<FULLW; }
+  var REG=[], DEEP=false, NARROW=false, FULLW=960, SPLITW=0;
+  /* SPLITW: the widest calendar width where a word would not fit whole in a grid cell (safety net for new long titles) */
+  function isNarrow(){ var w=root.offsetWidth; if(w<FULLW) return true; if(w<=SPLITW) return true; return false; }
+  function gridSplits(){
+    var t=out.querySelectorAll('table.bc-full'), bad=false;
+    if(!t.length) return false;
+    [].forEach.call(t,function(x){x.classList.add('bc-measure');});
+    [].forEach.call(out.querySelectorAll('table.bc-full .bc-flist a'),function(a){
+      if(bad) return;
+      var c=a.closest('td').getBoundingClientRect(), q=document.createRange(); q.selectNodeContents(a);
+      if(q.getBoundingClientRect().right>c.right-1) bad=true;
+    });
+    [].forEach.call(t,function(x){x.classList.remove('bc-measure');});
+    return bad;
+  }
   var uid=0;
   var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 
@@ -496,7 +510,8 @@
   function skipsPast(){ if(!TODAY) return false; if(state.view==='list') return !state.showPast; if(state.view==='full') return NARROW; return false; }
   function pastShown(list){ if(state.view!=='full') return false; if(NARROW) return false; return list.some(function(e){return TODAY?e.day<TODAY:OVER;}); }
   function upcoming(list){ if(skipsPast()) return list.filter(function(e){return e.day>=TODAY;}); return list; }
-  function render(msg){
+  function render(msg,retry){
+    if(!retry) SPLITW=0;
     readState(); remember(); REG=[]; NARROW=isNarrow();
     var ms=picked(), keep=MI, h='', st='';
     if(state.view==='cal' || ms.length<2){
@@ -517,6 +532,7 @@
     out.innerHTML=h;
     status.textContent=msg||(state.pre+st); state.pre='';
     clearBtn.hidden=!(state.cats.length || state.where!=='all');
+    if(state.view==='full'){ if(!NARROW){ if(gridSplits()){ SPLITW=root.offsetWidth; render(msg,true); } } }
   }
 
   root.querySelector('.bc-filters').addEventListener('change',function(ev){
@@ -589,7 +605,8 @@
     if(rsz) clearTimeout(rsz);
     rsz=setTimeout(function(){
       if(state.view!=='full') return;
-      if(isNarrow()===NARROW) return;
+      var split=false; if(!NARROW) split=gridSplits();
+      if(!split){ if(isNarrow()===NARROW) return; }
       var inOut=out.contains(document.activeElement);
       render();
       if(inOut){ var fh=out.querySelector('h3, caption, .bc-empty'); if(fh){ fh.setAttribute('tabindex','-1'); fh.focus({preventScroll:true}); } else { out.focus({preventScroll:true}); } }
