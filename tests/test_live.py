@@ -60,7 +60,7 @@ async def full_checks(page, tag, months, width):
     """A full calendar: a real table on wide screens, a day list with day headings on phones (Raph, Dec 11 2026)."""
     r = await page.evaluate(FULL_JS)
     want = sum(len(x['s']) for x in months)  # tests run on the 1st of the month, so no days are skipped
-    have = len([x for x in months if x['s']]); none = await page.locator('#bc-out .bc-none').count()
+    have = len([x for x in months if x['s']]); none = await page.locator('#bc-out .bc-noneyet').count()
     if none != len(months) - have: problems.append(tag + ' %d "No events posted yet" lines for %d empty months' % (none, len(months) - have))
     days = sum(len(set(s[0] for s in x['s'])) for x in months)
     if r['links'] != want: problems.append(tag + ' links %d != %d sessions' % (r['links'], want))
@@ -105,10 +105,12 @@ async def run():
                 if M['n'] not in sel: problems.append(tag + ' opens on ' + sel)
                 tabs = await page.locator('#bc-months input:not([value="all"])').count()
                 if tabs != len(D['M']): problems.append(tag + ' month tabs %d' % tabs)
+                top = await page.inner_text('#borp-cal .bc-old'); L = D['M'][-1]
+                if 'Looking for events after %s %d,' % (L['n'], L['y']) not in top: problems.append(tag + ' top line does not name the last month: ' + top[:80])
                 cards = await page.locator('#bc-out .bc-card').count()
                 if cards != len(M['s']): problems.append(tag + ' list cards %d != %d' % (cards, len(M['s'])))
                 if not M['s']:
-                    if await page.locator('#bc-out .bc-none').count() != 1: problems.append(tag + ' empty month: no plain "No events posted yet" line')
+                    if await page.locator('#bc-out .bc-noneyet').count() != 1: problems.append(tag + ' empty month: no plain "No events posted yet" line')
                 if await page.locator('#borp-cal .bc-change').count() != 1: problems.append(tag + ' the "events can change" note should show once')
                 await page.add_script_tag(content=AXE); await axe(page, tag + ' list')
                 # closed and canceled: no directions, no add to calendar
@@ -120,10 +122,14 @@ async def run():
                 # month view
                 await page.click('label:has-text("A month calendar")'); await page.wait_for_timeout(500)
                 days = await page.locator('#bc-out button[data-day]').count()
+                if not M['s']:
+                    # empty month: no grid, only the plain "No events posted yet" line (Raph, Dec 11 2026)
+                    if days or await page.locator('#bc-out table').count(): problems.append(tag + ' empty month still shows the month grid')
+                    if await page.locator('#bc-out .bc-noneyet').count() != 1 or await page.locator('#bc-out .bc-empty').count() != 1: problems.append(tag + ' empty month calendar: want only the "No events posted yet" line')
                 # month view day heading: a real space before Today / Tomorrow
                 glued = await page.evaluate(r"Array.from(document.querySelectorAll('#bc-out h3')).map(function(h){return h.textContent;}).filter(function(t){return /\S(Today|Tomorrow)$/.test(t);})")
                 if glued: problems.append(tag + ' day heading runs into Today/Tomorrow: ' + glued[0][-40:])
-                if days != calendar.monthrange(M['y'], M['m'] + 1)[1]: problems.append(tag + ' month grid days %d' % days)
+                if M['s'] and days != calendar.monthrange(M['y'], M['m'] + 1)[1]: problems.append(tag + ' month grid days %d' % days)
                 await axe(page, tag + ' month view')
                 # keyboard: arrow key moves to the next month tab
                 if len(D['M']) > 1:
@@ -148,7 +154,7 @@ async def run():
                     if v != 'list': problems.append(tag + ' All months did not switch the month calendar to a list (%s)' % v)
                     heads = await page.locator('#bc-out h3.bc-mhead').count()
                     if heads != len(D['M']): problems.append(tag + ' All months list: %d month headings' % heads)
-                    none = await page.locator('#bc-out .bc-none').count(); empty = len([x for x in D['M'] if not x['s']])
+                    none = await page.locator('#bc-out .bc-noneyet').count(); empty = len([x for x in D['M'] if not x['s']])
                     if none != empty: problems.append(tag + ' All months list: %d "No events posted yet" lines for %d empty months' % (none, empty))
                     st = await page.inner_text('#bc-status')
                     if names[0] not in st or names[-1] not in st: problems.append(tag + ' All months status: ' + st)
