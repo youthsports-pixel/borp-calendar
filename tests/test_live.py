@@ -37,6 +37,28 @@ async def page_checks(page, tag):
     small = await page.evaluate("(function(){var n=[];document.querySelectorAll('#borp-cal button, #borp-cal a, #borp-cal .bc-chip label, #borp-cal summary').forEach(function(e){if(e.classList.contains('bc-skip')) return; if(e.tagName==='A'){if(e.closest('p')) return;} var r=e.getBoundingClientRect();if(r.width>0){if(r.height<44)n.push((e.textContent||'').trim().slice(0,30)+' '+Math.round(r.height));}});return n})()")
     if small: problems.append(tag + ' tap targets under 44px: %d, e.g. %s' % (len(small), small[:3]))
 
+FULL_JS = ("(function(){var o=document.getElementById('bc-out'),r={tables:o.querySelectorAll('table').length,mob:o.querySelectorAll('.bc-fmob').length,"
+           "links:o.querySelectorAll('.bc-flist a').length,heads:o.querySelectorAll('.bc-fdaym h3').length,small:0,broken:[]};"
+           "o.querySelectorAll('.bc-flist a').forEach(function(a){if(parseFloat(getComputedStyle(a).fontSize)<16)r.small++;});"
+           "o.querySelectorAll('table.bc-full a').forEach(function(a){a.style.overflowWrap='normal';});"
+           "o.querySelectorAll('table.bc-full a').forEach(function(a){var c=a.closest('td').getBoundingClientRect(),q=document.createRange();q.selectNodeContents(a);if(q.getBoundingClientRect().right>c.right-2)r.broken.push(a.textContent.slice(0,40));});"
+           "o.querySelectorAll('table.bc-full a').forEach(function(a){a.style.overflowWrap='';});return r})()")
+
+async def full_checks(page, tag, months, width):
+    """A full calendar: a real table on wide screens, a day list with day headings on phones (Raph, Dec 11 2026)."""
+    r = await page.evaluate(FULL_JS)
+    want = sum(len(x['s']) for x in months)  # tests run on the 1st of the month, so no days are skipped
+    days = sum(len(set(s[0] for s in x['s'])) for x in months)
+    if r['links'] != want: problems.append(tag + ' links %d != %d sessions' % (r['links'], want))
+    if r['small']: problems.append(tag + ' %d event links under 16px text' % r['small'])
+    if width >= 1000:
+        if r['tables'] != len(months): problems.append(tag + ' %d tables' % r['tables'])
+        if r['broken']: problems.append(tag + ' words split inside a day: %s' % r['broken'][:3])
+    else:
+        if r['tables']: problems.append(tag + ' phone view still has %d tables' % r['tables'])
+        if r['mob'] != len(months): problems.append(tag + ' phone view: %d day lists' % r['mob'])
+        if r['heads'] != days: problems.append(tag + ' phone view: %d day headings != %d days' % (r['heads'], days))
+
 async def run():
     check_data()
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -107,10 +129,7 @@ async def run():
                     if names[0] not in st or names[-1] not in st: problems.append(tag + ' All months status: ' + st)
                     await axe(page, tag + ' all months list')
                     await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
-                    tables = await page.locator('#bc-out table.bc-full').count()
-                    if tables != len(D['M']): problems.append(tag + ' full calendar, all months: %d tables' % tables)
-                    links = await page.locator('#bc-out table.bc-full a').count(); want = sum(len(x['s']) for x in D['M'])
-                    if links != want: problems.append(tag + ' full calendar links %d != %d sessions' % (links, want))
+                    await full_checks(page, tag + ' full calendar, all months:', D['M'], width)
                     await axe(page, tag + ' full calendar, all months')
                     await page_checks(page, tag + ' full calendar')
                     # the month calendar shows one month: picking it while All months is on goes back to one month
@@ -121,8 +140,7 @@ async def run():
                 # A full calendar, one month
                 if len(D['M']) > 1: await page.click('#bc-months label:has-text("%s %d")' % (M['n'], M['y']))
                 await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
-                tables = await page.locator('#bc-out table.bc-full').count(); links = await page.locator('#bc-out table.bc-full a').count()
-                if tables != 1 or links != len(M['s']): problems.append(tag + ' full calendar, one month: %d tables, %d links != %d' % (tables, links, len(M['s'])))
+                await full_checks(page, tag + ' full calendar, one month:', [M], width)
                 await axe(page, tag + ' full calendar, one month')
                 await page_checks(page, tag + ' full calendar, one month')
                 if errs: problems.append(tag + ' JS errors ' + '; '.join(errs[:2]))

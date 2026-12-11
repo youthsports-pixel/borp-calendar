@@ -47,22 +47,16 @@
 #borp-cal .bc-fpast .bc-fn{color:var(--muted);font-weight:600}
 #borp-cal .bc-flong{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #borp-cal .bc-flist{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
-#borp-cal .bc-flist a{display:flex;align-items:center;flex-wrap:wrap;gap:0 .3rem;min-height:44px;padding:.2rem .3rem .2rem .45rem;border-left:5px solid var(--c);background:#fff;border-radius:4px;font-size:.875rem;line-height:1.3;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;box-shadow:0 0 0 1px #C9CED8}
+#borp-cal .bc-flist a{display:flex;align-items:center;flex-wrap:wrap;gap:0 .3rem;min-height:44px;padding:.2rem .3rem .2rem .45rem;border-left:5px solid var(--c);background:#fff;border-radius:4px;font-size:1rem;line-height:1.3;color:var(--ink);text-decoration:none;overflow-wrap:break-word;hyphens:manual;box-shadow:0 0 0 1px #C9CED8}
 #borp-cal .bc-flist a:hover{background:var(--blue-lt);text-decoration:underline}
 #borp-cal .bc-ftime{font-weight:700;white-space:nowrap}
 #borp-cal .bc-fon{font-weight:600;color:var(--muted)}
-#borp-cal .bc-flist .bc-closed{font-size:.75rem;padding:.05rem .4rem;margin-right:.25rem}
-@media (max-width:760px){
-  #borp-cal table.bc-full,#borp-cal .bc-full tbody,#borp-cal .bc-full tr,#borp-cal .bc-full td{display:block;width:auto;height:auto}
-  #borp-cal .bc-full thead{display:none}
-  #borp-cal .bc-full td{border:0;border-bottom:2px solid var(--line);padding:.7rem 0}
-  #borp-cal .bc-full td.bc-fpad,#borp-cal .bc-full td.bc-fnone,#borp-cal .bc-full td.bc-fgone{display:none}
-  #borp-cal .bc-full caption.bc-month{display:block;width:auto;font-size:1.2rem}
-  #borp-cal .bc-full td.bc-ftoday{outline:0;padding:.7rem .5rem}
-  #borp-cal .bc-fn{display:none}
-  #borp-cal .bc-flong{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;font-size:1.1rem;color:var(--blue-dk)}
-  #borp-cal .bc-flist a{min-height:44px;font-size:1rem;display:flex;align-items:center;flex-wrap:wrap;gap:0 .35rem}
-}
+#borp-cal .bc-flist .bc-closed{font-size:.875rem;padding:.05rem .4rem;margin-right:.25rem}
+/* Narrow screens: the full calendar is a plain day-by-day list (no table) */
+#borp-cal .bc-fcap{margin:0 0 .75rem;font-weight:700;font-size:1.2rem;color:var(--blue-dk)}
+#borp-cal .bc-fdaym{margin:0 0 1rem;padding:0 0 .7rem;border-bottom:2px solid var(--line)}
+#borp-cal .bc-fdaym.bc-ftoday{background:var(--blue-lt);padding:.6rem .5rem;border-radius:6px}
+#borp-cal .bc-fdaym h3{margin:0 0 .5rem;font-size:1.1rem;color:var(--blue-dk);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 
 /* Filters */
 #borp-cal fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
@@ -287,7 +281,8 @@
   var startI=0; MONTHS.forEach(function(M,i){ if((now.getFullYear()*12+now.getMonth())>=(M.y*12+M.m)) startI=i; });
   setMonth(startI);
   var state={cats:[],where:'all',view:'list',sel:null,showPast:false,allM:false,pre:''};
-  var REG=[], DEEP=false;
+  var REG=[], DEEP=false, NARROW=false, FULLW=960;
+  function isNarrow(){ return root.offsetWidth<FULLW; }
   var uid=0;
   var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 
@@ -407,7 +402,24 @@
     return h;
   }
 
+  function flink(e){
+    var c=CAT[e.cat], off=e.closed||e.canceled;
+    return '<li style="--c:'+c.color+'"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span><span class="bc-sr"> </span>':'')+(e.start?'<span class="bc-ftime">'+esc(tidy(e.start))+'</span><span class="bc-sr">,</span> ':'')+esc(e.name)+(e.online?'<span class="bc-sr">,</span> <span class="bc-fon">Online</span>':'')+'</a></li>';
+  }
+  /* Narrow screens: days with events, from today on, each under its own heading */
+  function renderFullList(list){
+    var shown=upcoming(list);
+    if(!shown.length) return '<p class="bc-empty">'+(list.length?'No more events match in '+MON+' '+YEAR+'.':'No events match in '+MON+' '+YEAR+'. Try another sport, or pick All programs.')+'</p>';
+    var by=byDay(shown), h='<div class="bc-fmob">'+(DEEP?'':'<p class="bc-fcap">'+MON+' '+YEAR+': every event by day</p>');
+    Object.keys(by).map(Number).sort(function(a,b){return a-b;}).forEach(function(d){
+      h+='<section class="bc-fdaym'+(d===TODAY?' bc-ftoday':'')+'" aria-labelledby="bc-fd'+MI+'-'+d+'"><h3 aria-level="'+(DEEP?3:2)+'" id="bc-fd'+MI+'-'+d+'">'+dateLabel(d)+' '+dayTag(d)+'</h3><ul class="bc-flist">';
+      by[d].forEach(function(e){ h+=flink(e); });
+      h+='</ul></section>';
+    });
+    return h+'</div>';
+  }
   function renderFull(list){
+    if(NARROW) return renderFullList(list);
     if(!list.length) return '<p class="bc-empty">No events match in '+MON+' '+YEAR+'. Try another sport, or pick All programs.</p>';
     var by=byDay(list);
     var h='<table class="bc-full"><caption class="'+(DEEP?'bc-sr':'bc-month')+'">'+MON+' '+YEAR+': every event by day</caption><thead><tr>';
@@ -417,14 +429,11 @@
     for(var d=1;d<=DAYS;d++){
       var col=(FIRST+d-1)%7, evs=by[d]||[];
       if(col===0){ if(d!==1) h+='</tr><tr>'; }
-      var past=TODAY?(d<TODAY):OVER, gone=TODAY?(d<TODAY):false;
-      h+='<td class="bc-fday'+(evs.length?'':' bc-fnone')+(d===TODAY?' bc-ftoday':'')+(past?' bc-fpast':'')+(gone?' bc-fgone':'')+'"><p class="bc-fnum"><span class="bc-fn" aria-hidden="true">'+d+'</span><span class="bc-flong">'+dateLabel(d)+'</span>'+(d===TODAY?'<span class="bc-sr"> </span><span class="bc-tag-today">Today</span>':'')+'</p>';
+      var past=TODAY?(d<TODAY):OVER;
+      h+='<td class="bc-fday'+(d===TODAY?' bc-ftoday':'')+(past?' bc-fpast':'')+'"><p class="bc-fnum"><span class="bc-fn" aria-hidden="true">'+d+'</span><span class="bc-flong">'+dateLabel(d)+'</span>'+(d===TODAY?'<span class="bc-sr"> </span><span class="bc-tag-today">Today</span>':'')+'</p>';
       if(evs.length){
         h+='<ul class="bc-flist">';
-        evs.forEach(function(e){
-          var c=CAT[e.cat], off=e.closed||e.canceled;
-          h+='<li style="--c:'+c.color+'"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span><span class="bc-sr"> </span>':'')+(e.start?'<span class="bc-ftime">'+esc(tidy(e.start))+'</span><span class="bc-sr">,</span> ':'')+esc(e.name)+(e.online?'<span class="bc-sr">,</span> <span class="bc-fon">Online</span>':'')+'</a></li>';
-        });
+        evs.forEach(function(e){ h+=flink(e); });
         h+='</ul>';
       }
       h+='</td>';
@@ -456,7 +465,7 @@
     if(state.cats.length) parts.push(state.cats.map(function(k){return CAT[k].label;}).join(', '));
     if(state.where!=='all') parts.push(state.where==='online'?'online only':'in person only');
     var n=list.length, up='';
-    if(state.view==='list'){ if(TODAY){ if(!state.showPast){ n=list.filter(function(e){return e.day>=TODAY;}).length; if(n!==list.length) up='upcoming '; } } }
+    n=upcoming(list).length; if(n!==list.length) up='upcoming ';
     return n+' '+up+'event'+(n===1?'':'s')+' in '+MON+(parts.length?': '+parts.join('; '):', all programs');
   }
   function pager(){
@@ -483,9 +492,10 @@
     if(state.where!=='all') parts.push(state.where==='online'?'online only':'in person only');
     return parts.length?': '+parts.join('; '):', all programs';
   }
-  function upcoming(list){ if(state.view==='list'){ if(TODAY){ if(!state.showPast) return list.filter(function(e){return e.day>=TODAY;}); } } return list; }
+  function skipsPast(){ if(!TODAY) return false; if(state.view==='list') return !state.showPast; if(state.view==='full') return NARROW; return false; }
+  function upcoming(list){ if(skipsPast()) return list.filter(function(e){return e.day>=TODAY;}); return list; }
   function render(msg){
-    readState(); remember(); REG=[];
+    readState(); remember(); REG=[]; NARROW=isNarrow();
     var ms=picked(), keep=MI, h='', st='';
     if(state.view==='cal' || ms.length<2){
       if(state.view==='cal'){ if(ms.length>1){ setMonth(ms[0]); h+='<p class="bc-note">The month calendar shows one month at a time: '+MON+' '+YEAR+'. To see '+monthsLabel(ms)+' together, pick A list or A full calendar.</p>'; } }
@@ -494,13 +504,13 @@
       h+=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):(state.view==='full'?renderFull(list):renderList(list)))+pager();
       st='Showing '+summary(list)+'.';
     } else {
-      DEEP=true; var n=0;
+      DEEP=true; var n=0, up='';
       ms.forEach(function(i){
-        setMonth(i); var list=EVENTS.filter(match); n+=(state.view==='full'?list.length:upcoming(list).length);
+        setMonth(i); var list=EVENTS.filter(match), u=upcoming(list).length; n+=u; if(u!==list.length) up='upcoming ';
         h+='<section class="bc-msec" aria-labelledby="bc-mh'+i+'"><h3 class="bc-mhead" aria-level="2" id="bc-mh'+i+'">'+MON+' '+YEAR+'</h3>'+(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='full'?renderFull(list):renderList(list))+'</section>';
       });
       setMonth(keep); DEEP=false;
-      st='Showing '+n+' event'+(n===1?'':'s')+' from '+monthsLabel(ms)+filtersLabel()+'.';
+      st='Showing '+n+' '+up+'event'+(n===1?'':'s')+' from '+monthsLabel(ms)+filtersLabel()+'.';
     }
     out.innerHTML=h;
     status.textContent=msg||(state.pre+st); state.pre='';
@@ -571,6 +581,17 @@
     if(n<1) n=1; if(n>DAYS) n=DAYS;
     [].forEach.call(out.querySelectorAll('button[data-day]'),function(b){b.setAttribute('tabindex',b.getAttribute('data-day')===String(n)?'0':'-1');});
     focusDay(n);
+  });
+  var rsz=null;
+  window.addEventListener('resize',function(){
+    if(rsz) clearTimeout(rsz);
+    rsz=setTimeout(function(){
+      if(state.view!=='full') return;
+      if(isNarrow()===NARROW) return;
+      var inOut=out.contains(document.activeElement);
+      render();
+      if(inOut){ var fh=out.querySelector('h3, caption, .bc-empty'); if(fh){ fh.setAttribute('tabindex','-1'); fh.focus({preventScroll:true}); } else { out.focus({preventScroll:true}); } }
+    },250);
   });
   render();
   }
