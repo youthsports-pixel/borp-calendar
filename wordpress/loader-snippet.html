@@ -27,6 +27,7 @@
 #borp-cal .bc-panel{border:2px solid var(--blue);border-top:0;border-radius:0 0 var(--r) var(--r);padding:1rem 1.25rem 1.25rem}
 #borp-cal .bc-note{background:#FFF4D6;border:2px solid #8A6100;border-radius:8px;padding:.6rem .85rem;margin:0 0 1rem;font-size:1rem}
 #borp-cal .bc-how{margin:0 0 1rem;color:var(--ink)}
+#borp-cal .bc-change{margin:-.5rem 0 1rem;color:var(--ink)}
 #borp-cal .bc-top{display:grid;gap:.5rem;margin:0 0 1rem}
 #borp-cal .bc-top p{margin:0;font-size:1rem;line-height:1.5}
 #borp-cal .bc-join{background:var(--blue-lt);border:2px solid var(--blue);border-radius:8px;padding:.6rem .85rem}
@@ -186,9 +187,10 @@
   <div class="bc-panel">
     <div class="bc-top">
       <p class="bc-join"><strong>New to BORP?</strong> Some programs need a BORP membership. <a href="https://www.borp.org/membership/">How to become a member</a></p>
-      <p class="bc-old">Looking for later months, or every event in one place? <a href="https://borp.app.neoncrm.com/nx/portal/event-calendar">See the full event calendar on BORP's registration site</a></p>
+      <p class="bc-old">Looking for <span id="bc-after">later months</span>, or every event in one place? <a href="https://borp.app.neoncrm.com/nx/portal/event-calendar">See the full event calendar on BORP's registration site</a></p>
     </div>
     <p class="bc-how" id="bc-how">Pick one or more sports to see only those events. Open an event for details and sign-up.</p>
+    <p class="bc-change">Events can change, and some may be added or removed, especially in later months. Open an event to check the latest details before you go.</p>
 
     <form class="bc-filters" aria-labelledby="bc-title" aria-describedby="bc-how" onsubmit="return false">
       <fieldset id="bc-monthset">
@@ -324,6 +326,8 @@
   [['list','A list'],['cal','A month calendar'],['full','A full calendar']].forEach(function(o,i){chip(viewBox,'view',o[0],o[1],null,i===0,true);});
   var monthBox=root.querySelector('#bc-months');
   MONTHS.forEach(function(M,i){chip(monthBox,'month',String(i),M.n+' '+M.y,null,i===MI,true);});
+  /* Top line names the last month shown (Raph, Dec 11 2026) */
+  var afterEl=root.querySelector('#bc-after'), LASTM=MONTHS[MONTHS.length-1]; if(afterEl) afterEl.textContent='events after '+LASTM.n+' '+LASTM.y;
   if(MONTHS.length>1){ chip(monthBox,'month','all','All months',null,false,true); }
   if(MONTHS.length<2){ root.querySelector('#bc-monthset').style.display='none'; }
 
@@ -425,7 +429,10 @@
     return '<li style="--c:'+c.color+'"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span><span class="bc-sr"> </span>':'')+(e.start?'<span class="bc-ftime">'+esc(tidy(e.start))+'</span><span class="bc-sr">,</span> ':'')+esc(e.name)+(e.online?'<span class="bc-sr">,</span> <span class="bc-fon">Online</span>':'')+'</a></li>';
   }
   /* Narrow screens: days with events, from today on, each under its own heading */
+  /* A month with nothing posted yet (6 months ahead, Dec 2026): a plain line, not a blank month */
+  function noneYet(){ return '<p class="bc-empty bc-noneyet">No events posted yet for '+MON+' '+YEAR+'. Check back later.</p>'; }
   function renderFullList(list){
+    if(!EVENTS.length) return noneYet();
     var shown=upcoming(list);
     if(!shown.length) return '<p class="bc-empty">'+(list.length?'No more events match in '+MON+' '+YEAR+'.':'No events match in '+MON+' '+YEAR+'. Try another sport, or pick All programs.')+'</p>';
     var by=byDay(shown), h='<div class="bc-fmob">'+(DEEP?'':'<p class="bc-fcap">'+MON+' '+YEAR+': every event by day</p>');
@@ -437,6 +444,7 @@
     return h+'</div>';
   }
   function renderFull(list){
+    if(!EVENTS.length) return noneYet();
     if(NARROW) return renderFullList(list);
     if(!list.length) return '<p class="bc-empty">No events match in '+MON+' '+YEAR+'. Try another sport, or pick All programs.</p>';
     var by=byDay(list);
@@ -461,6 +469,7 @@
   }
 
   function renderList(list){
+    if(!EVENTS.length) return noneYet();
     var from=(TODAY?(state.showPast?1:TODAY):1);
     var shown=list.filter(function(e){return e.day>=from;});
     var h='';
@@ -521,7 +530,7 @@
       if(state.view==='cal'){ if(ms.length>1){ setMonth(ms[0]); h+='<p class="bc-note">The month calendar shows one month at a time: '+MON+' '+YEAR+'. To see '+monthsLabel(ms)+' together, pick A list or A full calendar.</p>'; } }
       DEEP=false;
       var list=EVENTS.filter(match);
-      h+=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):(state.view==='full'?renderFull(list):renderList(list)))+pager();
+      h+=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?(EVENTS.length?renderCal(list):noneYet()):(state.view==='full'?renderFull(list):renderList(list)))+pager();
       st='Showing '+summary(list)+'.';
     } else {
       DEEP=true; var n=0, up='', inc='';

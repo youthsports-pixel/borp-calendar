@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One automatic calendar run. GitHub Actions runs this on a schedule (see .github/workflows/rebuild.yml).
 
-1. Read Neon's public calendar (this month and next) and the event sheet (override list).
+1. Read Neon's public calendar (this month and the next config "months_ahead" months) and the event sheet (override list).
 2. config "source": "neon" (Dec 2026): read each session's details from its public Neon event page
    (cached by event ID), and build from Neon. "sheet": the Nov 2026 builder (sheet is the master).
 3. Test the result with the loader snippet: every month, keyboard, phone widths, axe accessibility scan.
@@ -159,7 +159,7 @@ def main():
         before = dict(((M['y'], M['m']), len(M['s'])) for M in old['M'])
         for M in new['M']:
             b = before.get((M['y'], M['m']))
-            if b and len(M['s']) < b * CFG['max_drop_ratio']:
+            if b and b >= CFG.get('drop_check_min_sessions', 0) and len(M['s']) < b * CFG['max_drop_ratio']:
                 stop('drop-%d-%d' % (M['y'], M['m']), '%s %d dropped from %d to %d sessions. That looks like a reading problem, not a real change.' % (M['n'], M['y'], b, len(M['s'])),
                      'Check that %s\'s sessions are still on the Neon public calendar. If they are, tell Raph.' % M['n'])
 
