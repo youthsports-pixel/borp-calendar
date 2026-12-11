@@ -4,6 +4,9 @@
 Usage: python3 -I tools/send_alert.py run-result.json state/alert-state.json RUN_URL
        python3 -I tools/send_alert.py --test RUN_URL
   --test sends one test email to youthsports@borp.org (not Molly) and changes nothing else.
+  python3 -I tools/send_alert.py --test-weekly RUN_URL
+  --test-weekly sends one test of the weekly warnings email (a made-up week with one long title)
+  to the test address only (not Molly). Changes nothing else.
 Reads ALERT_URL and ALERT_TOKEN from the environment (GitHub Secrets). Never prints them.
 One email per problem: the same problem on the next runs sends nothing more.
 Quiet hours, 10 PM to 7 AM Pacific: a stop email is held, and the first run at or after 7 AM sends it
@@ -28,14 +31,14 @@ def quiet_hours(now=None):
     h = now.astimezone(ZoneInfo('America/Los_Angeles')).hour
     return h >= QUIET_FROM or h < QUIET_TO
 
-TEST = sys.argv[1] == '--test'
+TEST = sys.argv[1] in ('--test', '--test-weekly')
 url, token = os.environ.get('ALERT_URL', ''), os.environ.get('ALERT_TOKEN', '')
 
-def send(subject, body):
+def send(subject, body, kind='alert'):
     if not url or not token:
         print('Email alerts are not set up yet (no ALERT_URL or ALERT_TOKEN secret). Skipped. This email would have been:')
         print('Subject: ' + subject); print(body); return False
-    payload = json.dumps({'token': token, 'subject': subject, 'body': body, 'test': TEST}).encode()
+    payload = json.dumps({'token': token, 'subject': subject, 'body': body, 'test': TEST, 'kind': kind}).encode()
     req = urllib.request.Request(url, data=payload, headers={'Content-Type': 'application/json'})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -44,6 +47,26 @@ def send(subject, body):
         print('Email alert could not be sent (%s).' % type(ex).__name__); return False
     print('Email alert answer: %s' % answer)
     return answer == 'sent'
+
+def weekly_body(titles, notes, run_url):
+    """titles: list of (title, last seen date). notes: list of text for Raph."""
+    body = ['Hi,', '', 'The borp.org programs calendar kept updating this week. Nothing is broken, and members can see every event.', '']
+    if titles:
+        body += ['These event titles have a word too long to fit in a day box of the full calendar grid:']
+        body += ['- %s (last seen %s)' % (t, d.strftime('%a %b %d')) for t, d in titles]
+        body += ['', 'What to do: in Neon, shorten the long word or split it into two words. The next update picks it up.',
+                 'Until then, some browsers show the full calendar as a day-by-day list instead of the grid.', '']
+    if notes:
+        body += ['Notes for Raph (nothing for Molly to do):'] + ['- ' + n for n in notes] + ['']
+    body += ['Details for Raph: ' + run_url]
+    return '\n'.join(body)
+
+WEEKLY_SUBJECT = 'Website calendar: titles to check this week'
+
+if sys.argv[1] == '--test-weekly':
+    fake = [('MicroMobilityXYZ Demo (Oakland) at Grassroots Open Assistive Tech (GOAT)', datetime.date(2026, 12, 12))]
+    ok = send(WEEKLY_SUBJECT, 'This is a test with a made-up week. Nothing needs fixing.\n\n' + weekly_body(fake, [], sys.argv[2]), 'weekly')
+    sys.exit(0 if ok else 1)
 
 if TEST:
     body = '\n'.join(['Hi,', '', 'This is a test of the borp.org programs calendar alerts.',
@@ -105,16 +128,8 @@ if now.weekday() == WEEKLY_DAY and now.hour >= WEEKLY_HOUR and not quiet_hours(n
         state['weekly_sent'] = today.isoformat()
         print('Weekly warnings email: nothing to report this week. No email.')
     else:
-        body = ['Hi Molly,', '', 'The borp.org programs calendar kept updating this week. Nothing is broken, and members can see every event.', '']
-        if titles:
-            body += ['These event titles have a word too long to fit in a day box of the full calendar grid:']
-            body += ['- ' + t + ' (last seen ' + datetime.date.fromisoformat(seen['title:' + t]).strftime('%a %b %d') + ')' for t in titles]
-            body += ['', 'What to do: in Neon, shorten the long word or split it into two words. The next update picks it up.',
-                     'Until then, some browsers show the full calendar as a day-by-day list instead of the grid.', '']
-        if notes:
-            body += ['Notes for Raph (nothing for you to do):'] + ['- ' + n for n in notes] + ['']
-        body += ['Details for Raph: ' + run_url]
-        if send('Website calendar: titles to check this week', '\n'.join(body)):
+        body = weekly_body([(t, datetime.date.fromisoformat(seen['title:' + t])) for t in titles], notes, run_url)
+        if send(WEEKLY_SUBJECT, body, 'weekly'):
             state['weekly_sent'] = today.isoformat()
 old = (today - datetime.timedelta(days=14)).isoformat()
 state['warnings_seen'] = dict((k, d) for k, d in seen.items() if d >= old)
