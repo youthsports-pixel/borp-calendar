@@ -30,6 +30,37 @@
 #borp-cal .bc-panel{border:2px solid var(--blue);border-top:0;border-radius:0 0 var(--r) var(--r);padding:1rem 1.25rem 1.25rem}
 #borp-cal .bc-note{background:#FFF4D6;border:2px solid #8A6100;border-radius:8px;padding:.6rem .85rem;margin:0 0 1rem;font-size:1rem}
 #borp-cal .bc-how{margin:0 0 1rem;color:var(--ink)}
+#borp-cal .bc-top{display:grid;gap:.5rem;margin:0 0 1rem}
+#borp-cal .bc-top p{margin:0;font-size:1rem;line-height:1.5}
+#borp-cal .bc-join{background:var(--blue-lt);border:2px solid var(--blue);border-radius:8px;padding:.6rem .85rem}
+#borp-cal .bc-top a{color:var(--blue-dk);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#borp-cal .bc-pager{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:1.25rem 0 0;padding-top:1rem;border-top:2px solid var(--line)}
+#borp-cal .bc-pager .bc-next{margin-left:auto}
+#borp-cal #bc-out{scroll-margin-top:6rem}
+#borp-cal .bc-msec{margin:0 0 2rem}
+#borp-cal .bc-mhead{margin:0 0 1rem;padding:.45rem .85rem;font-size:1.3rem;color:var(--blue-dk);background:var(--blue-lt);border-left:6px solid var(--blue);border-radius:6px}
+#borp-cal table.bc-full{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 1rem}
+#borp-cal .bc-full caption{text-align:left}
+#borp-cal .bc-full th{padding:.35rem .3rem;font-size:1rem;color:var(--ink);border-bottom:2px solid var(--line);text-align:left}
+#borp-cal .bc-full th abbr{text-decoration:none}
+#borp-cal .bc-full td{vertical-align:top;border:1px solid var(--line);padding:.3rem;height:6.5rem}
+#borp-cal .bc-full td.bc-fpad{background:#F3F4F7}
+#borp-cal .bc-full td.bc-ftoday{background:var(--blue-lt);outline:3px solid var(--blue);outline-offset:-3px}
+#borp-cal .bc-fnum{margin:0 0 .3rem;font-weight:700;font-size:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+#borp-cal .bc-fpast .bc-fn{color:var(--muted);font-weight:600}
+#borp-cal .bc-flong{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#borp-cal .bc-flist{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+#borp-cal .bc-flist a{display:flex;align-items:center;flex-wrap:wrap;gap:0 .3rem;min-height:44px;padding:.2rem .3rem .2rem .45rem;border-left:5px solid var(--c);background:#fff;border-radius:4px;font-size:1rem;line-height:1.3;color:var(--ink);text-decoration:none;overflow-wrap:break-word;hyphens:manual;box-shadow:0 0 0 1px #C9CED8}
+#borp-cal table.bc-measure .bc-flist a{overflow-wrap:normal}
+#borp-cal .bc-flist a:hover{background:var(--blue-lt);text-decoration:underline}
+#borp-cal .bc-ftime{font-weight:700;white-space:nowrap}
+#borp-cal .bc-fon{font-weight:600;color:var(--muted)}
+#borp-cal .bc-flist .bc-closed{font-size:.875rem;padding:.05rem .4rem;margin-right:.25rem}
+/* Narrow screens: the full calendar is a plain day-by-day list (no table) */
+#borp-cal .bc-fcap{margin:0 0 .75rem;font-weight:700;font-size:1.2rem;color:var(--blue-dk)}
+#borp-cal .bc-fdaym{margin:0 0 1rem;padding:0 0 .7rem;border-bottom:2px solid var(--line)}
+#borp-cal .bc-fdaym.bc-ftoday{background:var(--blue-lt);padding:.6rem .5rem;border-radius:6px}
+#borp-cal .bc-fdaym h3{margin:0 0 .5rem;font-size:1.1rem;color:var(--blue-dk);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 
 /* Filters */
 #borp-cal fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
@@ -155,7 +186,10 @@
   </div>
 
   <div class="bc-panel">
-    
+    <div class="bc-top">
+      <p class="bc-join"><strong>New to BORP?</strong> Some programs need a BORP membership. <a href="https://www.borp.org/membership/">How to become a member</a></p>
+      <p class="bc-old">Looking for later months, or every event in one place? <a href="https://borp.app.neoncrm.com/nx/portal/event-calendar">See the full event calendar on BORP's registration site</a></p>
+    </div>
     <p class="bc-how" id="bc-how">Pick one or more sports to see only those events. Open an event for details and sign-up.</p>
 
     <form class="bc-filters" aria-labelledby="bc-title" aria-describedby="bc-how" onsubmit="return false">
@@ -226,6 +260,7 @@
     ['powersoccer','Power Soccer','#1C7ED6',IC(9917)],
     ['rugby','Wheelchair Rugby','#8D5524',IC(127945)],
     ['climbing','Rock Climbing','#D6336C',IC(129495)],
+    ['kayaking','Kayaking','#7C487C',IC(128758)],
     ['events','Clinics and Special Events','#495057',IC(11088)]
   ];
   var CAT={}; CATS.forEach(function(c){CAT[c[0]]={label:c[1],color:c[2],icon:c[3]};});
@@ -239,7 +274,7 @@
 
   function setMonth(i){
     MI=i; var M=MONTHS[i]; YEAR=M.y; MONTH=M.m; MON=M.n;
-    EVENTS=M.s.map(function(s){var p=P[s[1]];return {day:s[0],name:p[0],id:s[2],cat:p[1],start:s[4]||p[2],end:s[5]||p[3],place:p[4],addr:p[5],online:p[6]===1,who:p[7],closed:s[3]===1,canceled:s[3]===2};});
+    EVENTS=M.s.map(function(s){var p=P[s[1]];return {y:YEAR,mo:MONTH,day:s[0],name:p[0],id:s[2],cat:(CAT[p[1]]?p[1]:'events'),start:s[4]||p[2],end:s[5]||p[3],place:p[4],addr:p[5],online:p[6]===1,who:p[7],closed:s[3]===1,canceled:s[3]===2};});
     EVENTS.sort(function(a,b){return a.day-b.day||mins(a.start)-mins(b.start);});
     TODAY=(now.getFullYear()===YEAR?(now.getMonth()===MONTH?now.getDate():null):null);
     OVER=(now.getFullYear()*12+now.getMonth())>(YEAR*12+MONTH);
@@ -249,7 +284,23 @@
   var now=new Date();
   var startI=0; MONTHS.forEach(function(M,i){ if((now.getFullYear()*12+now.getMonth())>=(M.y*12+M.m)) startI=i; });
   setMonth(startI);
-  var state={cats:[],where:'all',view:'list',sel:null,showPast:false};
+  var state={cats:[],where:'all',view:'list',sel:null,showPast:false,allM:false,pre:''};
+  /* FULLW: below this calendar width the full calendar is a day list. Measured Dec 11 2026 with borp.org's Poppins 400/700 at 16px: whole words fit from 944px up. */
+  var REG=[], DEEP=false, NARROW=false, FULLW=960, SPLITW=0;
+  /* SPLITW: the widest calendar width where a word would not fit whole in a grid cell (safety net for new long titles) */
+  function isNarrow(){ var w=root.offsetWidth; if(w<FULLW) return true; if(w<=SPLITW) return true; return false; }
+  function gridSplits(){
+    var t=out.querySelectorAll('table.bc-full'), bad=false;
+    if(!t.length) return false;
+    [].forEach.call(t,function(x){x.classList.add('bc-measure');});
+    [].forEach.call(out.querySelectorAll('table.bc-full .bc-flist a'),function(a){
+      if(bad) return;
+      var c=a.closest('td').getBoundingClientRect(), q=document.createRange(); q.selectNodeContents(a);
+      if(q.getBoundingClientRect().right>c.right-1) bad=true;
+    });
+    [].forEach.call(t,function(x){x.classList.remove('bc-measure');});
+    return bad;
+  }
   var uid=0;
   var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 
@@ -270,9 +321,10 @@
     else { allBox.checked=!picked.length; }
   }
   [['all','In person and online'],['inperson','In person only'],['online','Online only']].forEach(function(o,i){chip(whereBox,'where',o[0],o[1],null,i===0,true);});
-  [['list','A list'],['cal','A month calendar']].forEach(function(o,i){chip(viewBox,'view',o[0],o[1],null,i===0,true);});
+  [['list','A list'],['cal','A month calendar'],['full','A full calendar']].forEach(function(o,i){chip(viewBox,'view',o[0],o[1],null,i===0,true);});
   var monthBox=root.querySelector('#bc-months');
   MONTHS.forEach(function(M,i){chip(monthBox,'month',String(i),M.n+' '+M.y,null,i===MI,true);});
+  if(MONTHS.length>1){ chip(monthBox,'month','all','All months',null,false,true); }
   if(MONTHS.length<2){ root.querySelector('#bc-monthset').style.display='none'; }
 
   function readState(){
@@ -290,9 +342,9 @@
   function dayTag(d){if(d===TODAY) return '<span class="bc-tag-today">Today</span>'; if(TODAY){ if(d===TODAY+1) return '<span class="bc-tag-today bc-tag-tmr">Tomorrow</span>'; } return '';}
 
   /* Add to calendar links (use the event's times) */
-  function stamp(d,t){var m=mins(t);return YEAR+pad(MONTH+1)+pad(d)+'T'+pad(Math.floor(m/60))+pad(m%60)+'00';}
+  function stamp(e,t){var m=mins(t);return e.y+pad(e.mo+1)+pad(e.day)+'T'+pad(Math.floor(m/60))+pad(m%60)+'00';}
   function gcal(e){
-    var q=['action=TEMPLATE','text='+encodeURIComponent('BORP: '+e.name),'dates='+stamp(e.day,e.start)+'/'+stamp(e.day,e.end),'ctz=America/Los_Angeles','details='+encodeURIComponent('Details and sign-up: '+LINK+e.id),'location='+encodeURIComponent(e.addr||e.place)];
+    var q=['action=TEMPLATE','text='+encodeURIComponent('BORP: '+e.name),'dates='+stamp(e,e.start)+'/'+stamp(e,e.end),'ctz=America/Los_Angeles','details='+encodeURIComponent('Details and sign-up: '+LINK+e.id),'location='+encodeURIComponent(e.addr||e.place)];
     return 'https://calendar.google.com/calendar/render?'+q.join(AMP);
   }
   var BS=String.fromCharCode(92);
@@ -302,8 +354,8 @@
     var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BORP//Programs calendar//EN','METHOD:PUBLISH',
       'BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:STANDARD','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','END:STANDARD',
       'BEGIN:DAYLIGHT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','END:DAYLIGHT','END:VTIMEZONE',
-      'BEGIN:VEVENT','UID:borp-'+e.id+'-'+e.day+'@borp.org','DTSTAMP:'+stamp(e.day,e.start)+'Z',
-      'DTSTART;TZID=America/Los_Angeles:'+stamp(e.day,e.start),'DTEND;TZID=America/Los_Angeles:'+stamp(e.day,e.end),
+      'BEGIN:VEVENT','UID:borp-'+e.id+'-'+e.day+'@borp.org','DTSTAMP:'+stamp(e,e.start)+'Z',
+      'DTSTART;TZID=America/Los_Angeles:'+stamp(e,e.start),'DTEND;TZID=America/Los_Angeles:'+stamp(e,e.end),
       'SUMMARY:'+icsText('BORP: '+e.name),'LOCATION:'+icsText(e.addr||e.place),'DESCRIPTION:'+icsText('Details and sign-up: '+LINK+e.id),'URL:'+LINK+e.id,'END:VEVENT','END:VCALENDAR'];
     return lines.map(fold).join(NL)+NL;
   }
@@ -312,17 +364,17 @@
     var c=CAT[e.cat];
     var off=e.closed||e.canceled;
     var where=e.online?'Online':(e.place?esc(e.place):'See the event page');
-    var who=e.who==='m'?'Members only':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));
+    var who=e.who==='m'?'BORP membership required':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));
     var dirs=(off||e.online||!e.addr)?'':'<li><a class="bc-dirs" href="https://www.google.com/maps/dir/?api=1'+AMP+'destination='+encodeURIComponent(e.addr)+'">Get directions<span class="bc-sr"> to '+esc(e.addr)+'</span></a></li>';
     var add=(off||!e.start||!e.end)?'':
       '<details class="bc-add"><summary>Add to my calendar</summary><ul class="bc-addlist">'+
       '<li><a class="bc-addbtn" href="'+gcal(e)+'">Google Calendar</a></li>'+
-      '<li><button type="button" class="bc-addbtn" data-ics="'+EVENTS.indexOf(e)+'">Apple or Outlook calendar</button></li>'+
+      '<li><button type="button" class="bc-addbtn" data-ics="'+(REG.push(e)-1)+'">Apple or Outlook calendar</button></li>'+
       '</ul></details>';
     return '<li class="bc-card'+(off?' bc-is-closed':'')+'" style="--c:'+c.color+'">'+
       '<span class="bc-ico" style="--c:'+c.color+'" aria-hidden="true">'+c.icon+'</span>'+
       '<div class="bc-body">'+
-        '<h4 aria-level="3"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span><span class="bc-sr"> </span>':'')+esc(e.name)+'</a></h4>'+
+        '<h4 aria-level="'+(DEEP?4:3)+'"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span><span class="bc-sr"> </span>':'')+esc(e.name)+'</a></h4>'+
         '<ul class="bc-info">'+
           '<li><span class="bc-lbl">'+((e.start||e.place||e.online)?'Time:':'Details:')+'</span><b>'+(e.start?esc(tidy(e.start))+(e.end?' to '+esc(tidy(e.end)):''):'See the event page')+'</b></li>'+
           ((e.start||e.place||e.online)?'<li><span class="bc-lbl">Where:</span><b>'+where+'</b></li>':'')+dirs+
@@ -368,15 +420,55 @@
     return h;
   }
 
+  function flink(e){
+    var c=CAT[e.cat], off=e.closed||e.canceled;
+    return '<li style="--c:'+c.color+'"><a href="'+LINK+e.id+'">'+(off?'<span class="bc-closed">'+(e.closed?'Closed':'Canceled')+'</span><span class="bc-sr"> </span>':'')+(e.start?'<span class="bc-ftime">'+esc(tidy(e.start))+'</span><span class="bc-sr">,</span> ':'')+esc(e.name)+(e.online?'<span class="bc-sr">,</span> <span class="bc-fon">Online</span>':'')+'</a></li>';
+  }
+  /* Narrow screens: days with events, from today on, each under its own heading */
+  function renderFullList(list){
+    var shown=upcoming(list);
+    if(!shown.length) return '<p class="bc-empty">'+(list.length?'No more events match in '+MON+' '+YEAR+'.':'No events match in '+MON+' '+YEAR+'. Try another sport, or pick All programs.')+'</p>';
+    var by=byDay(shown), h='<div class="bc-fmob">'+(DEEP?'':'<p class="bc-fcap">'+MON+' '+YEAR+': every event by day</p>');
+    Object.keys(by).map(Number).sort(function(a,b){return a-b;}).forEach(function(d){
+      h+='<section class="bc-fdaym'+(d===TODAY?' bc-ftoday':'')+'" aria-labelledby="bc-fd'+MI+'-'+d+'"><h3 aria-level="'+(DEEP?3:2)+'" id="bc-fd'+MI+'-'+d+'">'+dateLabel(d)+' '+dayTag(d)+'</h3><ul class="bc-flist">';
+      by[d].forEach(function(e){ h+=flink(e); });
+      h+='</ul></section>';
+    });
+    return h+'</div>';
+  }
+  function renderFull(list){
+    if(NARROW) return renderFullList(list);
+    if(!list.length) return '<p class="bc-empty">No events match in '+MON+' '+YEAR+'. Try another sport, or pick All programs.</p>';
+    var by=byDay(list);
+    var h='<table class="bc-full"><caption class="'+(DEEP?'bc-sr':'bc-month')+'">'+MON+' '+YEAR+': every event by day</caption><thead><tr>';
+    WD.forEach(function(w,i){h+='<th scope="col"><abbr title="'+w+'">'+WDS[i]+'</abbr></th>';});
+    h+='</tr></thead><tbody><tr>';
+    for(var i=0;i<FIRST;i++) h+='<td class="bc-fpad"></td>';
+    for(var d=1;d<=DAYS;d++){
+      var col=(FIRST+d-1)%7, evs=by[d]||[];
+      if(col===0){ if(d!==1) h+='</tr><tr>'; }
+      var past=TODAY?(d<TODAY):OVER;
+      h+='<td class="bc-fday'+(d===TODAY?' bc-ftoday':'')+(past?' bc-fpast':'')+'"><p class="bc-fnum"><span class="bc-fn" aria-hidden="true">'+d+'</span><span class="bc-flong">'+dateLabel(d)+'</span>'+(d===TODAY?'<span class="bc-sr"> </span><span class="bc-tag-today">Today</span>':'')+'</p>';
+      if(evs.length){
+        h+='<ul class="bc-flist">';
+        evs.forEach(function(e){ h+=flink(e); });
+        h+='</ul>';
+      }
+      h+='</td>';
+    }
+    var end=(FIRST+DAYS)%7; if(end){ for(var j=end;j<7;j++) h+='<td class="bc-fpad"></td>'; }
+    return h+'</tr></tbody></table>';
+  }
+
   function renderList(list){
     var from=(TODAY?(state.showPast?1:TODAY):1);
     var shown=list.filter(function(e){return e.day>=from;});
     var h='';
     if(TODAY){ if(TODAY>1){ h+='<p><button type="button" class="bc-btn" id="bc-past">'+(state.showPast?'Hide earlier dates':'Show earlier dates this month')+'</button></p>'; } }
-    if(!shown.length) return h+'<p class="bc-empty">No upcoming events match. Try another sport, or pick All programs.</p>';
+    if(!shown.length) return h+'<p class="bc-empty">'+(DEEP?'No matching events in '+MON+'.':'No upcoming events match. Try another sport, or pick All programs.')+'</p>';
     var by=byDay(shown);
     Object.keys(by).map(Number).sort(function(a,b){return a-b;}).forEach(function(d){
-      h+='<section class="bc-group" aria-labelledby="bc-g'+d+'"><h3 aria-level="2" id="bc-g'+d+'">'+dateLabel(d)+' '+dayTag(d)+'</h3>'+cards(by[d])+'</section>';
+      h+='<section class="bc-group" aria-labelledby="bc-g'+MI+'-'+d+'"><h3 aria-level="'+(DEEP?3:2)+'" id="bc-g'+MI+'-'+d+'">'+dateLabel(d)+' '+dayTag(d)+'</h3>'+cards(by[d])+'</section>';
     });
     return h;
   }
@@ -391,18 +483,74 @@
     if(state.cats.length) parts.push(state.cats.map(function(k){return CAT[k].label;}).join(', '));
     if(state.where!=='all') parts.push(state.where==='online'?'online only':'in person only');
     var n=list.length, up='';
-    if(state.view==='list'){ if(TODAY){ if(!state.showPast){ n=list.filter(function(e){return e.day>=TODAY;}).length; if(n!==list.length) up='upcoming '; } } }
-    return n+' '+up+'event'+(n===1?'':'s')+' in '+MON+(parts.length?': '+parts.join('; '):', all programs');
+    n=upcoming(list).length; if(n!==list.length) up='upcoming ';
+    return n+' '+up+'event'+(n===1?'':'s')+(pastShown(list)?', including past days,':'')+' in '+MON+(parts.length?': '+parts.join('; '):', all programs');
   }
-  function render(msg){
-    readState(); remember();
-    var list=EVENTS.filter(match);
-    out.innerHTML=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):renderList(list));
-    status.textContent=msg||('Showing '+summary(list)+'.');
+  function pager(){
+    if(MONTHS.length<2) return '';
+    var h='';
+    if(MI>0){ var pm=MONTHS[MI-1]; h+='<button type="button" class="bc-btn" data-month="'+(MI-1)+'"><span aria-hidden="true">'+IC(8592)+' </span>Previous month: '+esc(pm.n+' '+pm.y)+'</button>'; }
+    if(MI<MONTHS.length-1){ var nm=MONTHS[MI+1]; h+='<button type="button" class="bc-btn bc-next" data-month="'+(MI+1)+'">Next month: '+esc(nm.n+' '+nm.y)+'<span aria-hidden="true"> '+IC(8594)+'</span></button>'; }
+    return '<div class="bc-pager">'+h+'</div>';
+  }
+  function picked(){
+    if(state.allM) return MONTHS.map(function(M,i){return i;});
+    return [MI];
+  }
+  function monthsLabel(ms){
+    var n=ms.map(function(i){return MONTHS[i].n+' '+MONTHS[i].y;});
+    if(n.length<2) return n[0];
+    var run=true; ms.forEach(function(v,k){ if(k){ if(v!==ms[k-1]+1) run=false; } });
+    if(run) return n[0]+' to '+n[n.length-1];
+    return n.slice(0,-1).join(', ')+' and '+n[n.length-1];
+  }
+  function filtersLabel(){
+    var parts=[];
+    if(state.cats.length) parts.push(state.cats.map(function(k){return CAT[k].label;}).join(', '));
+    if(state.where!=='all') parts.push(state.where==='online'?'online only':'in person only');
+    return parts.length?': '+parts.join('; '):', all programs';
+  }
+  function skipsPast(){ if(!TODAY) return false; if(state.view==='list') return !state.showPast; if(state.view==='full') return NARROW; return false; }
+  function pastShown(list){ if(state.view!=='full') return false; if(NARROW) return false; return list.some(function(e){return TODAY?e.day<TODAY:OVER;}); }
+  function upcoming(list){ if(skipsPast()) return list.filter(function(e){return e.day>=TODAY;}); return list; }
+  function render(msg,retry){
+    if(!retry) SPLITW=0;
+    readState(); remember(); REG=[]; NARROW=isNarrow();
+    var ms=picked(), keep=MI, h='', st='';
+    if(state.view==='cal' || ms.length<2){
+      if(state.view==='cal'){ if(ms.length>1){ setMonth(ms[0]); h+='<p class="bc-note">The month calendar shows one month at a time: '+MON+' '+YEAR+'. To see '+monthsLabel(ms)+' together, pick A list or A full calendar.</p>'; } }
+      DEEP=false;
+      var list=EVENTS.filter(match);
+      h+=(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='cal'?renderCal(list):(state.view==='full'?renderFull(list):renderList(list)))+pager();
+      st='Showing '+summary(list)+'.';
+    } else {
+      DEEP=true; var n=0, up='', inc='';
+      ms.forEach(function(i){
+        setMonth(i); var list=EVENTS.filter(match), u=upcoming(list).length; n+=u; if(u!==list.length) up='upcoming '; if(pastShown(list)) inc=', including past days,';
+        h+='<section class="bc-msec" aria-labelledby="bc-mh'+i+'"><h3 class="bc-mhead" aria-level="2" id="bc-mh'+i+'">'+MON+' '+YEAR+'</h3>'+(OVER?'<p class="bc-note"><strong>'+MON+' '+YEAR+' has ended.</strong> These events have already happened.</p>':'')+(state.view==='full'?renderFull(list):renderList(list))+'</section>';
+      });
+      setMonth(keep); DEEP=false;
+      st='Showing '+n+' '+up+'event'+(n===1?'':'s')+inc+' from '+monthsLabel(ms)+filtersLabel()+'.';
+    }
+    out.innerHTML=h;
+    status.textContent=msg||(state.pre+st); state.pre='';
     clearBtn.hidden=!(state.cats.length || state.where!=='all');
+    if(state.view==='full'){ if(!NARROW){ if(gridSplits()){ SPLITW=root.offsetWidth; render(msg,true); } } }
   }
 
-  root.querySelector('.bc-filters').addEventListener('change',function(ev){ if(ev.target){ if(ev.target.name==='bc-cat') syncAll(ev.target); if(ev.target.name==='bc-month'){ setMonth(+ev.target.value); state.sel=null; state.showPast=false; } } render(); });
+  root.querySelector('.bc-filters').addEventListener('change',function(ev){
+    var t=ev.target; if(!t) return;
+    if(t.name==='bc-cat') syncAll(t);
+    if(t.name==='bc-month'){
+      state.sel=null; state.showPast=false;
+      if(t.value==='all'){
+        state.allM=true;
+        if(state.view==='cal'){ var lv=viewBox.querySelector('input[value="list"]'); if(lv){ lv.checked=true; } state.pre='The month calendar shows one month at a time, so this is a list. '; }
+      } else { state.allM=false; setMonth(+t.value); }
+    }
+    if(t.name==='bc-view'){ if(t.value==='cal'){ if(state.allM){ state.allM=false; var mc=monthBox.querySelector('input[value="'+MI+'"]'); if(mc){ mc.checked=true; } state.pre='The month calendar shows one month at a time. '; } } }
+    render();
+  });
   var clearBtn=root.querySelector('#bc-clear');
   clearBtn.addEventListener('click',function(){
     [].forEach.call(catBox.querySelectorAll('input'),function(i){i.checked=false;}); allBox.checked=true;
@@ -422,11 +570,21 @@
     var t=ev.target.closest('button'); if(!t) return;
     if(t.hasAttribute('data-day')){ selectDay(+t.getAttribute('data-day')); }
     else if(t.hasAttribute('data-ics')){
-      var e=EVENTS[+t.getAttribute('data-ics')];
+      var e=REG[+t.getAttribute('data-ics')];
       var blob=new Blob([ics(e)],{type:'text/calendar;charset=utf-8'});
       var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='borp-'+e.id+'-'+e.day+'.ics'; a.rel='noopener';
       document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},2000);
       status.textContent='Calendar file ready for '+e.name+'. Open it to add the event.';
+    }
+    else if(t.hasAttribute('data-month')){
+      var mi=+t.getAttribute('data-month');
+      setMonth(mi); state.sel=null; state.showPast=false;
+      state.allM=false;
+      var mc=monthBox.querySelector('input[value="'+mi+'"]'); if(mc){ mc.checked=true; }
+      render();
+      var fh=out.querySelector('h3, .bc-empty');
+      if(fh){ fh.setAttribute('tabindex','-1'); fh.focus({preventScroll:true}); } else { out.focus({preventScroll:true}); }
+      if(out.scrollIntoView) out.scrollIntoView({block:'start'});
     }
     else if(t.id==='bc-past'){
       if(state.showPast){ state.showPast=false; render('Earlier dates hidden. Showing today and later.'); var pb=out.querySelector('#bc-past'); if(pb){ pb.focus(); } }
@@ -444,6 +602,18 @@
     if(n<1) n=1; if(n>DAYS) n=DAYS;
     [].forEach.call(out.querySelectorAll('button[data-day]'),function(b){b.setAttribute('tabindex',b.getAttribute('data-day')===String(n)?'0':'-1');});
     focusDay(n);
+  });
+  var rsz=null;
+  window.addEventListener('resize',function(){
+    if(rsz) clearTimeout(rsz);
+    rsz=setTimeout(function(){
+      if(state.view!=='full') return;
+      var split=false; if(!NARROW) split=gridSplits();
+      if(!split){ if(isNarrow()===NARROW) return; }
+      var inOut=out.contains(document.activeElement);
+      render();
+      if(inOut){ var fh=out.querySelector('h3, caption, .bc-empty'); if(fh){ fh.setAttribute('tabindex','-1'); fh.focus({preventScroll:true}); } else { out.focus({preventScroll:true}); } }
+    },250);
   });
   render();
   }
