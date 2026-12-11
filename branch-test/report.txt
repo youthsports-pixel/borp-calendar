@@ -1,0 +1,56 @@
+BORP calendar run, Dec 10, 2026 05:55 PM (Pacific time). Source: Neon event pages
+Months: December 2026, January 2027
+Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
+Neon 2026-12: 101 sessions, 38 titles
+Neon 2027-01: 65 sessions, 21 titles
+Neon API: 159 legacy events read by search (0 event lookups for fields the search does not offer).
+Neon event pages: {"fetched": 0, "cached": 162, "sessions_ids": 162, "unreadable": ["209264"]}
+
+Neon build: December 2026, January 2027
+Sessions: December 101, January 65
+Read from Neon: 165 of 166 (1% could not be read)
+
+LEFT OFF
+  none
+
+NEW IN NEON (not on the sheet)
+  December 2: Power Soccer Open Gym (ID 209262): 12:30 PM to 2:30 PM, James Kenney Community Center, 1720 8th St., Berkeley
+  December 12: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  December 19: 3v3 Wheelchair Basketball Tournament (ID 209252): 9:30 AM to 4:00 PM, Gene Friend Recreation Center, 77 Harriet St, San Francisco
+  December 19: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  January 9: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament (ID 215289): 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
+  January 10: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament (ID 215289): 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
+  January 23: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  January 24: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276): 12:00 PM to 3:00 PM, GOAT, behind the Bookmark Bookstore, 469 10th Street, Oakland
+
+NEON DIFFERS FROM THE SHEET
+  December 2: Move to the Beats! (ID 201260): time 2:30 PM to 3:30 PM (sheet: 5:30 PM to 6:30 PM)
+  December 5: 29th Annual BORP Goalball Invitational Tournament (ID 207105): time 10:00 AM to 5:00 PM (sheet: 10:00 AM to 4:00 PM)
+  December 6: 29th Annual BORP Goalball Invitational Tournament (ID 207105): time 10:00 AM to 5:00 PM (sheet: 10:00 AM to 4:00 PM)
+
+CATEGORY NOT IN THE MAP
+  none
+
+COULD NOT READ FROM NEON
+  December 13: Power Soccer Explore More Clinic (ID 209264), missing date, start, end
+
+DATE MISMATCH
+  none
+
+CANCELED
+  December 7: Sit Fit (ID 200560)
+  December 14: Sit Fit (ID 200610)
+  December 24: Adapt & Strengthen with Nikki (ID 202310)
+
+CLOSED
+  December 3: Cycling Center Thursday Open Hours (ID 162939)
+  December 5: Berkeley Cycling Center Saturday Open Hours (ID 160834)
+
+ONE-DAY TIME FROM THE TITLE
+  December 31: Adaptive Pickleball Thursdays at Ocean View (ID 194241): 6:30 PM to 8:00 PM
+
+TESTS
+LIVE PROBLEMS: 0
+
+No changes since the last update. Nothing replaced.
