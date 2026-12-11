@@ -281,6 +281,7 @@
   var startI=0; MONTHS.forEach(function(M,i){ if((now.getFullYear()*12+now.getMonth())>=(M.y*12+M.m)) startI=i; });
   setMonth(startI);
   var state={cats:[],where:'all',view:'list',sel:null,showPast:false,allM:false,pre:''};
+  /* FULLW: below this calendar width the full calendar is a day list. Measured Dec 11 2026 with borp.org's Poppins 400/700 at 16px: whole words fit from 944px up. */
   var REG=[], DEEP=false, NARROW=false, FULLW=960;
   function isNarrow(){ return root.offsetWidth<FULLW; }
   var uid=0;
