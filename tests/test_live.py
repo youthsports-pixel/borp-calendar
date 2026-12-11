@@ -27,8 +27,9 @@ async def axe(page, label):
 
 def check_data():
     if not D['M']: problems.append('no months in data')
-    for M in D['M']:
-        if not M['s']: problems.append('%s %d has no sessions' % (M['n'], M['y']))
+    for k, M in enumerate(D['M']):
+        # this month with no sessions = a reading problem. Later months may have nothing posted yet (6 months, Dec 2026).
+        if not M['s'] and k == 0: problems.append('%s %d has no sessions' % (M['n'], M['y']))
         days = calendar.monthrange(M['y'], M['m'] + 1)[1]
         for s in M['s']:
             if not 1 <= s[0] <= days: problems.append('%s bad day %r' % (M['n'], s))
@@ -59,18 +60,20 @@ async def full_checks(page, tag, months, width):
     """A full calendar: a real table on wide screens, a day list with day headings on phones (Raph, Dec 11 2026)."""
     r = await page.evaluate(FULL_JS)
     want = sum(len(x['s']) for x in months)  # tests run on the 1st of the month, so no days are skipped
+    have = len([x for x in months if x['s']]); none = await page.locator('#bc-out .bc-none').count()
+    if none != len(months) - have: problems.append(tag + ' %d "No events posted yet" lines for %d empty months' % (none, len(months) - have))
     days = sum(len(set(s[0] for s in x['s'])) for x in months)
     if r['links'] != want: problems.append(tag + ' links %d != %d sessions' % (r['links'], want))
     if r['small']: problems.append(tag + ' %d event links under 16px text' % r['small'])
     if width >= 1000:
-        if r['tables'] != len(months):
+        if r['tables'] != have:
             if r['mob']: warnings.append(tag + ' grid switched to the day list: a word in an event title is too long to fit whole in a day cell (shorten it in Neon or add a title alias)')
             else: problems.append(tag + ' %d tables' % r['tables'])
         if r['broken']: warnings.append(tag + ' words split inside a day: %s' % r['broken'][:3])
     else:
         if r['tables']: problems.append(tag + ' phone view still has %d tables' % r['tables'])
         if 'every event name fits' in await page.inner_text('#bc-status'): problems.append(tag + ' phone view shows the long-name note')
-        if r['mob'] != len(months): problems.append(tag + ' phone view: %d day lists' % r['mob'])
+        if r['mob'] != have: problems.append(tag + ' phone view: %d day lists' % r['mob'])
         if r['heads'] != days: problems.append(tag + ' phone view: %d day headings != %d days' % (r['heads'], days))
 
 async def run():
@@ -104,6 +107,9 @@ async def run():
                 if tabs != len(D['M']): problems.append(tag + ' month tabs %d' % tabs)
                 cards = await page.locator('#bc-out .bc-card').count()
                 if cards != len(M['s']): problems.append(tag + ' list cards %d != %d' % (cards, len(M['s'])))
+                if not M['s']:
+                    if await page.locator('#bc-out .bc-none').count() != 1: problems.append(tag + ' empty month: no plain "No events posted yet" line')
+                if await page.locator('#borp-cal .bc-change').count() != 1: problems.append(tag + ' the "events can change" note should show once')
                 await page.add_script_tag(content=AXE); await axe(page, tag + ' list')
                 # closed and canceled: no directions, no add to calendar
                 bad = await page.locator('#bc-out .bc-is-closed a.bc-addbtn, #bc-out .bc-is-closed details.bc-add, #bc-out .bc-is-closed a[href*="maps"]').count()
@@ -142,6 +148,8 @@ async def run():
                     if v != 'list': problems.append(tag + ' All months did not switch the month calendar to a list (%s)' % v)
                     heads = await page.locator('#bc-out h3.bc-mhead').count()
                     if heads != len(D['M']): problems.append(tag + ' All months list: %d month headings' % heads)
+                    none = await page.locator('#bc-out .bc-none').count(); empty = len([x for x in D['M'] if not x['s']])
+                    if none != empty: problems.append(tag + ' All months list: %d "No events posted yet" lines for %d empty months' % (none, empty))
                     st = await page.inner_text('#bc-status')
                     if names[0] not in st or names[-1] not in st: problems.append(tag + ' All months status: ' + st)
                     await axe(page, tag + ' all months list')
