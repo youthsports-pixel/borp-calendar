@@ -218,9 +218,9 @@ async def run():
                 cw = await page.evaluate("document.getElementById('borp-cal').offsetWidth")
                 if cw == 960: break
                 vw += 960 - cw; await page.set_viewport_size({'width': vw, 'height': 900}); await page.wait_for_timeout(700)
-            # a word that wraps onto two lines inside its event link is split
-            bad = await page.evaluate("(function(){var n=[];document.querySelectorAll('#bc-out table.bc-full .bc-flist a').forEach(function(a){var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),t,hit=false;"
-                                      "while(t=w.nextNode()){var re=/[^ ]+/g,m;while(m=re.exec(t.data)){var q=document.createRange();q.setStart(t,m.index);q.setEnd(t,m.index+m[0].length);if(q.getClientRects().length>1)hit=true;}}if(hit)n.push(a.textContent)});return n})()")
+            # same measure as the page's safety net: with normal wrapping, does the title run past its day box?
+            bad = await page.evaluate("(function(){var n=[];document.querySelectorAll('#bc-out table.bc-full').forEach(function(t){t.classList.add('bc-measure')});"
+                                      "document.querySelectorAll('#bc-out table.bc-full .bc-flist a').forEach(function(a){var c=a.closest('td').getBoundingClientRect(),q=document.createRange();q.selectNodeContents(a);if(q.getBoundingClientRect().right>c.right-1)n.push(a.textContent)});return n})()")
             for name in sorted(set(p[0] for p in D['P'])):
                 if any(name in t for t in bad): long_titles.append(name)
             if bad and not long_titles: warnings.append('a word splits in the grid at 960px, but the title could not be named: ' + bad[0][:60])

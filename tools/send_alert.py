@@ -10,6 +10,9 @@ Quiet hours, 10 PM to 7 AM Pacific: a stop email is held, and the first run at o
 if the calendar is still stopped (if it fixed itself by then, no email). A "back to normal" email is
 held the same way and sent by the first good run at or after 7 AM.
 (The site keeps showing the last good calendar either way.)
+Weekly warnings email: warnings never stop an update. Each run remembers them in the state file, and the
+first run on Monday at or after 9 AM Pacific emails Molly a list of what was seen in the last 7 days
+(event titles to shorten in Neon, plus notes for Raph). No warnings that week, no email.
 If the secrets are not set, it does nothing and says so.
 """
 import datetime, json, os, sys, urllib.request
@@ -30,7 +33,8 @@ url, token = os.environ.get('ALERT_URL', ''), os.environ.get('ALERT_TOKEN', '')
 
 def send(subject, body):
     if not url or not token:
-        print('Email alerts are not set up yet (no ALERT_URL or ALERT_TOKEN secret). Skipped.'); return False
+        print('Email alerts are not set up yet (no ALERT_URL or ALERT_TOKEN secret). Skipped. This email would have been:')
+        print('Subject: ' + subject); print(body); return False
     payload = json.dumps({'token': token, 'subject': subject, 'body': body, 'test': TEST}).encode()
     req = urllib.request.Request(url, data=payload, headers={'Content-Type': 'application/json'})
     try:
@@ -80,4 +84,38 @@ elif result.get('status') == 'ok' and state.get('open_problem'):
                       'Details for Raph: ' + run_url])
     if send('Website calendar is back to normal', body):
         state['open_problem'] = ''
+
+# Weekly warnings email
+WEEKLY_DAY, WEEKLY_HOUR = 0, 9  # Monday, 9 AM Pacific
+fake = os.environ.get('BORP_ALERT_NOW')
+now = (datetime.datetime.fromisoformat(fake) if fake else datetime.datetime.now(datetime.timezone.utc)).astimezone(ZoneInfo('America/Los_Angeles'))
+today = now.date()
+seen = state.get('warnings_seen', {})
+for t in result.get('long_titles', []):
+    seen['title:' + t] = today.isoformat()
+for w in result.get('warnings', []):
+    if w.startswith('Event title too long') or 'grid switched to the day list' in w:
+        continue  # covered by the named titles
+    seen['note:' + w] = today.isoformat()
+week_ago = (today - datetime.timedelta(days=7)).isoformat()
+if now.weekday() == WEEKLY_DAY and now.hour >= WEEKLY_HOUR and not quiet_hours(now) and state.get('weekly_sent') != today.isoformat():
+    titles = sorted(k[6:] for k, d in seen.items() if k.startswith('title:') and d >= week_ago)
+    notes = sorted(k[5:] for k, d in seen.items() if k.startswith('note:') and d >= week_ago)
+    if not titles and not notes:
+        state['weekly_sent'] = today.isoformat()
+        print('Weekly warnings email: nothing to report this week. No email.')
+    else:
+        body = ['Hi Molly,', '', 'The borp.org programs calendar kept updating this week. Nothing is broken, and members can see every event.', '']
+        if titles:
+            body += ['These event titles have a word too long to fit in a day box of the full calendar grid:']
+            body += ['- ' + t + ' (last seen ' + datetime.date.fromisoformat(seen['title:' + t]).strftime('%a %b %d') + ')' for t in titles]
+            body += ['', 'What to do: in Neon, shorten the long word or split it into two words. The next update picks it up.',
+                     'Until then, some browsers show the full calendar as a day-by-day list instead of the grid.', '']
+        if notes:
+            body += ['Notes for Raph (nothing for you to do):'] + ['- ' + n for n in notes] + ['']
+        body += ['Details for Raph: ' + run_url]
+        if send('Website calendar: titles to check this week', '\n'.join(body)):
+            state['weekly_sent'] = today.isoformat()
+old = (today - datetime.timedelta(days=14)).isoformat()
+state['warnings_seen'] = dict((k, d) for k, d in seen.items() if d >= old)
 json.dump(state, open(state_path, 'w'), indent=1)
