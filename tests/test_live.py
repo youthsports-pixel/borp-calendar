@@ -119,6 +119,12 @@ async def run():
                 # closed and canceled: a real space after the badge, so screen readers (Safari VoiceOver) do not run the words together
                 joined = await page.evaluate(r"Array.from(document.querySelectorAll('#bc-out .bc-is-closed h4')).map(function(h){return h.textContent;}).filter(function(t){return !/^(Closed|Canceled) \S/.test(t);})")
                 if joined: problems.append(tag + ' badge and event name run together: ' + joined[0][:60])
+                # membership pills: the words always show; colour + icon only back them up (Raph picked B, Dec 11 2026)
+                pills = await page.evaluate("Array.from(document.querySelectorAll('#bc-out .bc-who')).map(function(x){var i=x.querySelector('.bc-wico');return [x.className,i?i.getAttribute('aria-hidden'):'',x.textContent.replace(/[^ -~]/g,'')];})")
+                for code, cls, hid, words in (('m', 'bc-who-m', 'true', 'BORP membership required'), ('a', 'bc-who-a', 'true', 'Open to everyone'), ('s', 'bc-who-s', '', 'Spectator event')):
+                    want = sum(1 for s in M['s'] if D['P'][s[1]][7] == code)
+                    got = len([x for x in pills if x[0].split()[-1] == cls and x[1] == hid and x[2] == words])
+                    if got != want: problems.append(tag + ' "%s" pills %d != %d' % (words, got, want))
                 # month view
                 await page.click('label:has-text("A month calendar")'); await page.wait_for_timeout(500)
                 days = await page.locator('#bc-out button[data-day]').count()

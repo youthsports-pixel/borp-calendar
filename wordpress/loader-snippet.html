@@ -31,6 +31,7 @@
 #borp-cal .bc-top{display:grid;gap:.5rem;margin:0 0 1rem}
 #borp-cal .bc-top p{margin:0;font-size:1rem;line-height:1.5}
 #borp-cal .bc-join{background:var(--blue-lt);border:2px solid var(--blue);border-radius:8px;padding:.6rem .85rem}
+#borp-cal .bc-old{background:#FFF4D6;border:2px solid #8A6100;border-radius:8px;padding:.6rem .85rem}
 #borp-cal .bc-top a{color:var(--blue-dk);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #borp-cal .bc-pager{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:1.25rem 0 0;padding-top:1rem;border-top:2px solid var(--line)}
 #borp-cal .bc-pager .bc-next{margin-left:auto}
@@ -121,6 +122,9 @@
 #borp-cal .bc-lbl{color:var(--muted);margin-right:.25rem}
 #borp-cal .bc-pill{display:inline-block;margin-top:.45rem;font-size:.95rem;font-weight:700;color:var(--blue-dk);background:var(--blue-lt);border:1px solid var(--blue);border-radius:999px;padding:.15rem .7rem}
 #borp-cal .bc-who{background:var(--blue-lt);color:var(--blue-dk);border-color:var(--blue)}
+#borp-cal .bc-who-m{background:#FFF0E3;color:#963B00;border-color:#C2570C}
+#borp-cal .bc-who-a{background:#E8F5EC;color:#1D6B36;border-color:#2E8B4E}
+#borp-cal .bc-wico{margin-right:.35rem}
 #borp-cal .bc-closed{display:inline-block;background:#7A1414;color:#fff;font-size:.9rem;font-weight:700;border-radius:6px;padding:.05rem .5rem;margin-right:.4rem;vertical-align:middle}
 #borp-cal .bc-card.bc-is-closed{background:#F3F4F7}
 #borp-cal details.bc-add{margin-top:.6rem}
@@ -369,6 +373,7 @@
     var off=e.closed||e.canceled;
     var where=e.online?'Online':(e.place?esc(e.place):'See the event page');
     var who=e.who==='m'?'BORP membership required':(e.who==='s'?'Spectator event':(e.who==='a'?'Open to everyone':''));
+    var wico=e.who==='m'?IC(128273):(e.who==='a'?IC(128075):'');
     var dirs=(off||e.online||!e.addr)?'':'<li><a class="bc-dirs" href="https://www.google.com/maps/dir/?api=1'+AMP+'destination='+encodeURIComponent(e.addr)+'">Get directions<span class="bc-sr"> to '+esc(e.addr)+'</span></a></li>';
     var add=(off||!e.start||!e.end)?'':
       '<details class="bc-add"><summary>Add to my calendar</summary><ul class="bc-addlist">'+
@@ -383,7 +388,7 @@
           '<li><span class="bc-lbl">'+((e.start||e.place||e.online)?'Time:':'Details:')+'</span><b>'+(e.start?esc(tidy(e.start))+(e.end?' to '+esc(tidy(e.end)):''):'See the event page')+'</b></li>'+
           ((e.start||e.place||e.online)?'<li><span class="bc-lbl">Where:</span><b>'+where+'</b></li>':'')+dirs+
         '</ul>'+
-        '<span class="bc-pill">'+esc(c.label)+'</span>'+(who?' <span class="bc-pill bc-who">'+who+'</span>':'')+add+
+        '<span class="bc-pill">'+esc(c.label)+'</span>'+(who?' <span class="bc-pill bc-who bc-who-'+e.who+'">'+(wico?'<span class="bc-wico" aria-hidden="true">'+wico+'</span>':'')+who+'</span>':'')+add+
       '</div></li>';
   }
   function cards(list){return '<ul class="bc-cards">'+list.map(card).join('')+'</ul>';}
