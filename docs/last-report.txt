@@ -1,4 +1,4 @@
-BORP calendar run, Dec 10, 2026 11:57 PM (Pacific time). Source: Neon event pages
+BORP calendar run, Dec 11, 2026 02:15 PM (Pacific time). Source: Neon event pages
 Months: December 2026, January 2027, February 2027, March 2027
 Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
 Neon 2026-12: 101 sessions, 38 titles
@@ -44,6 +44,7 @@ DATE MISMATCH
 CANCELED
   December 7: Sit Fit (ID 200560)
   December 14: Sit Fit (ID 200610)
+  December 21: Sit Fit (ID 200660)
   December 24: Adapt & Strengthen with Nikki (ID 202310)
 
 CLOSED
@@ -57,4 +58,5 @@ TESTS
 LIVE PROBLEMS: 0
 
 WHAT CHANGED
-  Months added: February 2027, March 2027
+  CHANGED  December 21: Sit Fit, 4:00 PM to 4:30 PM, Online
+        now December 21: Sit Fit, 4:00 PM to 4:30 PM, Online (CANCELED)
