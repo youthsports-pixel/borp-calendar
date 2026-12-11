@@ -68,6 +68,7 @@ async def full_checks(page, tag, months, width):
         if r['broken']: warnings.append(tag + ' words split inside a day: %s' % r['broken'][:3])
     else:
         if r['tables']: problems.append(tag + ' phone view still has %d tables' % r['tables'])
+        if 'every event name fits' in await page.inner_text('#bc-status'): problems.append(tag + ' phone view shows the long-name note')
         if r['mob'] != len(months): problems.append(tag + ' phone view: %d day lists' % r['mob'])
         if r['heads'] != days: problems.append(tag + ' phone view: %d day headings != %d days' % (r['heads'], days))
 
@@ -193,6 +194,10 @@ async def run():
         foc = await page.evaluate("(function(){var a=document.activeElement;return a.name+' '+a.value})()")
         if r['tables'] or not r['mob']: problems.append('safety net: a too-long word did not switch the grid to the day list (%d tables)' % r['tables'])
         if foc != 'bc-view full': problems.append('safety net moved focus to ' + foc)
+        FIT = 'Shown as a list so every event name fits.'
+        await page.wait_for_timeout(600)
+        st = await page.inner_text('#bc-status')
+        if st.count(FIT) != 1: problems.append('safety net: the status line should say once that it is shown as a list: ' + st)
         if await page.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"): problems.append('safety net: sideways scroll')
         if errs: problems.append('safety net JS errors ' + '; '.join(errs[:2]))
         await ctx.close()
