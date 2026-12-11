@@ -51,7 +51,31 @@ jobs:
           git config user.name "borp-calendar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Calendar update $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          # If main moved during the run (for example a merge), put this update on top of the new main and try again.
+          # Guard: if the new main brought new code (snippet, tests, tools, anything outside docs/ cache/ state/),
+          # this data was tested with the old code, so keep main's data and save only cache/ and state/.
+          # The next run builds and tests the data with the new code.
+          base=$(git rev-parse HEAD~1)
+          for try in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push rejected: main moved during the run. Putting this update on top of the new main (try $try of 3)."
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "::error::This update clashes with a change on main, so it was not saved. The next run will build it again."
+              exit 1
+            fi
+            if ! git diff --quiet "$base" HEAD~1 -- . ':!docs' ':!cache' ':!state'; then
+              echo "::notice::Main got new code during this run. The new data was tested with the old code, so it was not saved. The next run will build and test it again."
+              git reset -q HEAD~1
+              git checkout -- docs/
+              git add cache/ state/
+              if git diff --cached --quiet; then echo "Nothing else to save."; exit 0; fi
+              git commit -m "Calendar state update $(date -u +%Y-%m-%dT%H:%MZ) (data waits for the next run)"
+            fi
+            base=$(git rev-parse HEAD~1)
+          done
+          echo "::error::Push still rejected after 3 tries. The next run will build it again."
+          exit 1
       - name: Close the GitHub issue when runs work again
         if: steps.run.outcome == 'success'
         env:
