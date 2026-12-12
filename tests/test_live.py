@@ -65,8 +65,22 @@ FULL_JS = ("(function(){var o=document.getElementById('bc-out'),r={tables:o.quer
            "o.querySelectorAll('table.bc-full a').forEach(function(a){var c=a.closest('td').getBoundingClientRect(),q=document.createRange();q.selectNodeContents(a);if(q.getBoundingClientRect().right>c.right-2)r.broken.push(a.textContent.slice(0,40));});"
            "o.querySelectorAll('table.bc-full a').forEach(function(a){a.style.overflowWrap='';});return r})()")
 
+SWIPE_JS = ("(function(){var o=document.getElementById('bc-out'),bad=[];"
+            "o.querySelectorAll('table.bc-full').forEach(function(t){var b=t.closest('.bc-fscroll');if(!b){bad.push('table not in a swipe box');return;}"
+            "if(b.getAttribute('role')!=='region'||b.tabIndex!==0)bad.push('box is not a focusable region');"
+            "if((b.getAttribute('aria-label')||'').indexOf('every event by day')<0)bad.push('box has no name');"
+            "var hd=document.getElementById(b.getAttribute('aria-describedby')||'x');if(!hd||hd.textContent.indexOf('Swipe sideways')<0)bad.push('no swipe hint');"
+            "if(b.scrollWidth<=b.clientWidth)bad.push('box does not scroll');"
+            "var w=b.closest('.bc-fwrap'),bs=w?w.querySelectorAll('button[data-fs]'):[],c=b.querySelector('td.bc-ftoday');"
+            "if(bs.length!==(c?3:2))bad.push(bs.length+' day buttons');bs.forEach(function(x){if(x.getAttribute('aria-controls')!==b.id)bad.push('a button does not control its box');});"
+            "if(c){var r=c.getBoundingClientRect(),q=b.getBoundingClientRect();if(r.left<q.left-1||r.right>q.right+1)bad.push('today is not in view');}"
+            "else if(b.scrollLeft>1)bad.push('a month without today does not start on Sunday');"
+            "var hs=t.tHead.rows[0].cells,miss=0;t.querySelectorAll('td.bc-fday').forEach(function(d){var x=d.querySelector('.bc-fwd');if(!x||x.textContent!==hs[d.cellIndex].textContent.trim())miss++;});"
+            "if(miss)bad.push(miss+' days without their weekday name');});"
+            "return bad})()")
+
 async def full_checks(page, tag, months, width):
-    """A full calendar: a real table on wide screens, a day list with day headings on phones (Raph, Dec 11 2026)."""
+    """A full calendar: a real table; on phones the same table in a box that swipes sideways (Raph, Dec 12 2026)."""
     r = await page.evaluate(FULL_JS)
     want = sum(len(x['s']) for x in months)  # tests run on the 1st of the month, so no days are skipped
     have = len([x for x in months if x['s']]); none = await page.locator('#bc-out .bc-noneyet').count()
@@ -80,10 +94,15 @@ async def full_checks(page, tag, months, width):
             else: problems.append(tag + ' %d tables' % r['tables'])
         if r['broken']: warnings.append(tag + ' words split inside a day: %s' % r['broken'][:3])
     else:
-        if r['tables']: problems.append(tag + ' phone view still has %d tables' % r['tables'])
-        if 'every event name fits' in await page.inner_text('#bc-status'): problems.append(tag + ' phone view shows the long-name note')
-        if r['mob'] != have: problems.append(tag + ' phone view: %d day lists' % r['mob'])
-        if r['heads'] != days: problems.append(tag + ' phone view: %d day headings != %d days' % (r['heads'], days))
+        if r['tables'] != have:
+            if not r['mob']: problems.append(tag + ' phone view: %d tables for %d months' % (r['tables'], have))
+            elif 'every event name fits' in await page.inner_text('#bc-status'): warnings.append(tag + ' swipe box switched to the day list: a word in an event title is too long to fit whole in a day cell (shorten it in Neon or add a title alias)')
+            else: problems.append(tag + ' phone view shows the day list, not the swipe box')
+        else:
+            if 'every event name fits' in await page.inner_text('#bc-status'): problems.append(tag + ' phone view shows the long-name note')
+            bad = await page.evaluate(SWIPE_JS)
+            if bad: problems.append(tag + ' swipe box: ' + '; '.join(sorted(set(bad))[:3]))
+        if r['broken']: warnings.append(tag + ' words split inside a day: %s' % r['broken'][:3])
 
 async def run():
     check_groups(); check_data()
@@ -134,6 +153,9 @@ async def run():
                     want = sum(1 for s in M['s'] if D['P'][s[1]][7] == code)
                     got = len([x for x in pills if x[0].split()[-1] == cls and x[1] == hid and x[2] == words])
                     if got != want: problems.append(tag + ' "%s" pills %d != %d' % (words, got, want))
+                # membership pill = a link to the membership form, its name starts with the words people see
+                unlinked = await page.evaluate("Array.from(document.querySelectorAll('#bc-out .bc-who-m')).filter(function(x){return !(x.tagName==='A' && x.getAttribute('href')==='https://borp.app.neoncrm.com/forms/borp-participant-membership-form-' && (x.getAttribute('aria-label')||'').indexOf('BORP membership required')===0);}).length")
+                if unlinked: problems.append(tag + ' %d membership pills are not links to the membership form' % unlinked)
                 # month view
                 await page.click('label:has-text("A month calendar")'); await page.wait_for_timeout(500)
                 days = await page.locator('#bc-out button[data-day]').count()
@@ -202,6 +224,26 @@ async def run():
                 if len(D['M']) > 1: await page.click('#bc-months label:has-text("%s %d")' % (M['n'], M['y']))
                 await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
                 await full_checks(page, tag + ' full calendar, one month:', [M], width)
+                if width < 1000 and await page.locator('#bc-out .bc-fscroll').count():
+                    # the buttons: Earlier days back to Sunday, Later days on to Saturday, Today brings today into view and focuses it
+                    async def pos(): return await page.evaluate("(function(b){return [b.scrollLeft,b.scrollWidth-b.clientWidth]})(document.querySelector('#bc-out .bc-fscroll'))")
+                    for _ in range(8):
+                        if await page.get_attribute('#bc-out button[data-fs="-1"]', 'aria-disabled') == 'true': break
+                        await page.click('#bc-out button[data-fs="-1"]', force=True); await page.wait_for_timeout(600)
+                    p0 = await pos()
+                    if p0[0] > 1: problems.append(tag + ' swipe box: Earlier days did not get back to Sunday')
+                    await page.click('#bc-out button[data-fs="1"]', force=True); await page.wait_for_timeout(600)
+                    p1 = await pos()
+                    if p1[0] <= p0[0]: problems.append(tag + ' swipe box: Later days did not move')
+                    for _ in range(8):
+                        if await page.get_attribute('#bc-out button[data-fs="1"]', 'aria-disabled') == 'true': break
+                        await page.click('#bc-out button[data-fs="1"]', force=True); await page.wait_for_timeout(600)
+                    p2 = await pos()
+                    if p2[0] < p2[1] - 1: problems.append(tag + ' swipe box: Later days stopped before Saturday')
+                    if await page.locator('#bc-out button[data-fs="0"]').count():
+                        await page.click('#bc-out button[data-fs="0"]'); await page.wait_for_timeout(800)
+                        ok = await page.evaluate("(function(){var b=document.querySelector('#bc-out .bc-fscroll'),c=b.querySelector('td.bc-ftoday'),r=c.getBoundingClientRect(),q=b.getBoundingClientRect();return r.left>=q.left-1&&r.right<=q.right+1&&document.activeElement===c.querySelector('.bc-fnum')})()")
+                        if not ok: problems.append(tag + ' swipe box: Today did not bring today into view and focus it')
                 await axe(page, tag + ' full calendar, one month')
                 await page_checks(page, tag + ' full calendar, one month')
                 if errs: problems.append(tag + ' JS errors ' + '; '.join(errs[:2]))
@@ -230,6 +272,19 @@ async def run():
         if st.count(FIT) != 1: problems.append('safety net: the status line should say once that it is shown as a list: ' + st)
         if await page.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"): problems.append('safety net: sideways scroll')
         if errs: problems.append('safety net JS errors ' + '; '.join(errs[:2]))
+        await ctx.close()
+        # Safety net on a phone: a too-long word turns the swipe box into the day list too
+        ctx = await b.new_context(viewport={'width': 390, 'height': 900}, timezone_id='America/Los_Angeles')
+        page = await ctx.new_page(); errs = []
+        page.on('pageerror', lambda e: errs.append(str(e)))
+        await page.clock.set_fixed_time(datetime.datetime(M['y'], M['m'] + 1, 1, 9, 0))
+        await page.route('**/*', route2)
+        await page.goto('https://test.local/'); await page.wait_for_timeout(600)
+        await page.click('label:has-text("A full calendar")'); await page.wait_for_timeout(500)
+        r = await page.evaluate(FULL_JS)
+        if r['tables'] or not r['mob']: problems.append('safety net on a phone: a too-long word did not switch the swipe box to the day list (%d tables)' % r['tables'])
+        if await page.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"): problems.append('safety net on a phone: sideways scroll')
+        if errs: problems.append('safety net on a phone: JS errors ' + '; '.join(errs[:2]))
         await ctx.close()
         # Name the titles that are too long: the grid at 960px with the safety net off, real font
         net_off = html.replace('if(gridSplits()){', 'if(false){')
