@@ -2,7 +2,7 @@
 Works for any months: expectations come from the data file itself.
 Usage: python3 -I tests/test_live.py LOADER_SNIPPET DATA_JSON AXE_JS
 Prints LIVE PROBLEMS: N. Anything above 0 means the data file is NOT published."""
-import sys, os, asyncio, calendar, datetime, json
+import sys, os, re, asyncio, calendar, datetime, json
 from playwright.async_api import async_playwright
 
 F, DJ, AXE = sys.argv[1], sys.argv[2], open(sys.argv[3]).read()
@@ -24,6 +24,15 @@ POPPINS_JS = "document.fonts.ready.then(function(){var n=0;document.fonts.forEac
 async def axe(page, label):
     r = await page.evaluate("axe.run(document," + OPTS + ").then(function(r){return r.violations.map(function(v){return v.id+' ('+v.nodes.length+')'})})")
     if r: problems.append(label + ' axe: ' + str(r))
+
+def check_groups():
+    cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'config.json')
+    if not os.path.isfile(cfg): return
+    C = json.load(open(cfg)); snip = open(F).read()
+    have = set(re.findall(r"\['([a-z]+)','", snip[snip.index('var CATS='):snip.index('];', snip.index('var CATS='))]))
+    for k in ('category_groups', 'sheet_category_groups'):
+        for cat, g in C.get(k, {}).items():
+            if g not in have: problems.append('config %s: "%s" goes to group "%s", which has no chip in the loader' % (k, cat, g))
 
 def check_data():
     if not D['M']: problems.append('no months in data')
@@ -77,7 +86,7 @@ async def full_checks(page, tag, months, width):
         if r['heads'] != days: problems.append(tag + ' phone view: %d day headings != %d days' % (r['heads'], days))
 
 async def run():
-    check_data()
+    check_groups(); check_data()
     html = ('<!doctype html><html lang="en"><head><style>' + FONT_CSS + '</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>t</title></head><body><main>' + open(F).read() + '</main></body></html>')
     def route(r):
