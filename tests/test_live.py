@@ -153,9 +153,9 @@ async def run():
                     want = sum(1 for s in M['s'] if D['P'][s[1]][7] == code)
                     got = len([x for x in pills if x[0].split()[-1] == cls and x[1] == hid and x[2] == words])
                     if got != want: problems.append(tag + ' "%s" pills %d != %d' % (words, got, want))
-                # membership pill = a link to the membership form, its name starts with the words people see
-                unlinked = await page.evaluate("Array.from(document.querySelectorAll('#bc-out .bc-who-m')).filter(function(x){return !(x.tagName==='A' && x.getAttribute('href')==='https://borp.app.neoncrm.com/forms/borp-participant-membership-form-' && (x.getAttribute('aria-label')||'').indexOf('BORP membership required')===0);}).length")
-                if unlinked: problems.append(tag + ' %d membership pills are not links to the membership form' % unlinked)
+                # membership pill = a link to the membership form in a new tab, its name starts with the words people see and says it opens a new tab
+                unlinked = await page.evaluate("Array.from(document.querySelectorAll('#bc-out .bc-who-m')).filter(function(x){return !(x.tagName==='A' && x.getAttribute('href')==='https://borp.app.neoncrm.com/forms/borp-participant-membership-form-' && (x.getAttribute('aria-label')||'').indexOf('BORP membership required')===0 && x.getAttribute('target')==='_blank' && (x.getAttribute('rel')||'').indexOf('noopener')>-1 && (x.getAttribute('aria-label')||'').indexOf('(opens in a new tab)')>-1);}).length")
+                if unlinked: problems.append(tag + ' %d membership pills are not new-tab links to the membership form' % unlinked)
                 # month view
                 await page.click('label:has-text("A month calendar")'); await page.wait_for_timeout(500)
                 days = await page.locator('#bc-out button[data-day]').count()

@@ -141,6 +141,7 @@
 #borp-cal .bc-wico{margin-right:.35rem}
 #borp-cal a.bc-who{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 #borp-cal a.bc-who .bc-wtx{text-decoration:underline;text-underline-offset:3px}
+#borp-cal a.bc-who .bc-wnew{display:inline-block;margin-left:.3rem;text-decoration:none;font-weight:700}
 #borp-cal a.bc-who:hover{background:#FFE2C7}
 #borp-cal a.bc-who:hover .bc-wtx{text-decoration-thickness:2px}
 #borp-cal .bc-closed{display:inline-block;background:#7A1414;color:#fff;font-size:.9rem;font-weight:700;border-radius:6px;padding:.05rem .5rem;margin-right:.4rem;vertical-align:middle}
@@ -426,7 +427,7 @@
           '<li><span class="bc-lbl">'+((e.start||e.place||e.online)?'Time:':'Details:')+'</span><b>'+(e.start?esc(tidy(e.start))+(e.end?' to '+esc(tidy(e.end)):''):'See the event page')+'</b></li>'+
           ((e.start||e.place||e.online)?'<li><span class="bc-lbl">Where:</span><b>'+where+'</b></li>':'')+dirs+
         '</ul>'+
-        '<span class="bc-pill">'+esc(c.label)+'</span>'+(who?(e.who==='m'?' <a class="bc-pill bc-who bc-who-m" href="'+JOIN+'" aria-label="BORP membership required. Become a member">':' <span class="bc-pill bc-who bc-who-'+e.who+'">')+(wico?'<span class="bc-wico" aria-hidden="true">'+wico+'</span>':'')+(e.who==='m'?'<span class="bc-wtx">'+who+'</span></a>':who+'</span>'):'')+add+
+        '<span class="bc-pill">'+esc(c.label)+'</span>'+(who?(e.who==='m'?' <a class="bc-pill bc-who bc-who-m" href="'+JOIN+'" target="_blank" rel="noopener" aria-label="BORP membership required. Become a member (opens in a new tab)">':' <span class="bc-pill bc-who bc-who-'+e.who+'">')+(wico?'<span class="bc-wico" aria-hidden="true">'+wico+'</span>':'')+(e.who==='m'?'<span class="bc-wtx">'+who+'<span class="bc-wnew" aria-hidden="true">'+IC(8599)+IC(65038)+'</span></span></a>':who+'</span>'):'')+add+
       '</div></li>';
   }
   function cards(list){return '<ul class="bc-cards">'+list.map(card).join('')+'</ul>';}
