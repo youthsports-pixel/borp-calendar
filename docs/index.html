@@ -59,11 +59,25 @@
 #borp-cal .bc-ftime{font-weight:700;white-space:nowrap}
 #borp-cal .bc-fon{font-weight:600;color:var(--muted)}
 #borp-cal .bc-flist .bc-closed{font-size:.875rem;padding:.05rem .4rem;margin-right:.25rem}
-/* Narrow screens: the full calendar is a plain day-by-day list (no table) */
+/* Safety net (a word too long for a day box): the full calendar becomes a plain day-by-day list */
 #borp-cal .bc-fcap{margin:0 0 .75rem;font-weight:700;font-size:1.2rem;color:var(--blue-dk)}
 #borp-cal .bc-fdaym{margin:0 0 1rem;padding:0 0 .7rem;border-bottom:2px solid var(--line)}
 #borp-cal .bc-fdaym.bc-ftoday{background:var(--blue-lt);padding:.6rem .5rem;border-radius:6px}
 #borp-cal .bc-fdaym h3{margin:0 0 .5rem;font-size:1.1rem;color:var(--blue-dk);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+/* Phones and narrow windows: the same month table in a box that swipes sideways, starting on today (Raph, Dec 12 2026) */
+#borp-cal .bc-fhint{margin:0 0 .6rem;font-size:1rem;font-weight:600;color:var(--blue-dk)}
+#borp-cal .bc-fbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}
+#borp-cal .bc-fbtns .bc-btn{padding:.5rem .75rem}
+#borp-cal .bc-fbtns .bc-btn[aria-disabled="true"]{opacity:.5;cursor:default;background:#fff}
+#borp-cal .bc-fview{position:relative;margin:0 0 1rem}
+#borp-cal .bc-fview::before,#borp-cal .bc-fview::after{content:"";position:absolute;top:2px;bottom:2px;width:32px;pointer-events:none;z-index:1;transition:opacity .2s}
+#borp-cal .bc-fview::before{left:2px;border-radius:6px 0 0 6px;background:linear-gradient(to right,rgba(31,35,41,.24),rgba(31,35,41,0))}
+#borp-cal .bc-fview::after{right:2px;border-radius:0 6px 6px 0;background:linear-gradient(to left,rgba(31,35,41,.24),rgba(31,35,41,0))}
+#borp-cal .bc-fview.bc-at-start::before,#borp-cal .bc-fview.bc-at-end::after{opacity:0}
+#borp-cal .bc-fscroll{position:relative;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:2px solid var(--line);border-radius:8px}
+#borp-cal .bc-fscroll table.bc-full{min-width:960px;margin:0}
+#borp-cal .bc-fwd{margin-right:.3rem;font-weight:600;color:var(--muted)}
+#borp-cal .bc-fscroll td.bc-ftoday{scroll-margin-top:6rem}
 
 /* Filters */
 #borp-cal fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
@@ -128,6 +142,11 @@
 #borp-cal .bc-who-m{background:#FFF0E3;color:#963B00;border-color:#C2570C}
 #borp-cal .bc-who-a{background:#E8F5EC;color:#1D6B36;border-color:#2E8B4E}
 #borp-cal .bc-wico{margin-right:.35rem}
+#borp-cal a.bc-who{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+#borp-cal a.bc-who .bc-wtx{text-decoration:underline;text-underline-offset:3px}
+#borp-cal a.bc-who .bc-wnew{display:inline-block;margin-left:.3rem;text-decoration:none;font-weight:700}
+#borp-cal a.bc-who:hover{background:#FFE2C7}
+#borp-cal a.bc-who:hover .bc-wtx{text-decoration-thickness:2px}
 #borp-cal .bc-closed{display:inline-block;background:#7A1414;color:#fff;font-size:.9rem;font-weight:700;border-radius:6px;padding:.05rem .5rem;margin-right:.4rem;vertical-align:middle}
 #borp-cal .bc-card.bc-is-closed{background:#F3F4F7}
 #borp-cal details.bc-add{margin-top:.6rem}
@@ -167,7 +186,7 @@
   #borp-cal .bc-card{grid-template-columns:1fr}
   #borp-cal .bc-card .bc-ico{display:none}
 }
-@media (prefers-reduced-motion:reduce){#borp-cal *{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){#borp-cal *{transition:none!important;scroll-behavior:auto!important}#borp-cal .bc-fview::before,#borp-cal .bc-fview::after{transition:none}}
 /* Windows High Contrast / forced colors: keep every state visible with borders and system colors */
 @media (forced-colors:active){
   #borp-cal .bc-hero{border-bottom:6px solid CanvasText}
@@ -179,6 +198,8 @@
   #borp-cal .bc-card{border-left-width:8px}
   #borp-cal .bc-tag-today,#borp-cal .bc-closed,#borp-cal .bc-pill{border:2px solid CanvasText}
   #borp-cal :focus-visible,#borp-cal .bc-chip input:focus-visible + label{outline:3px solid Highlight;box-shadow:none}
+  #borp-cal .bc-fview::before,#borp-cal .bc-fview::after{display:none}
+  #borp-cal .bc-fbtns .bc-btn[aria-disabled="true"]{border-style:dashed}
 }
 </style>
 
@@ -252,6 +273,7 @@
   function start(P,MONTHS){
   var AMP=String.fromCharCode(38), NL=String.fromCharCode(13,10);
   var LINK='https://borp.app.neoncrm.com/nx/portal/event-detail?event=';
+  var JOIN='https://borp.app.neoncrm.com/forms/borp-participant-membership-form-';
   var YEAR, MONTH, MON, EVENTS, TODAY, OVER, DAYS, FIRST, MI=0; /* set by setMonth */
 
   /* Program groups (based on BORP's Neon event categories): key, label, color, decorative icon */
@@ -268,6 +290,8 @@
     ['rugby','Wheelchair Rugby','#8D5524',IC(127945)],
     ['climbing','Rock Climbing','#D6336C',IC(129495)],
     ['kayaking','Kayaking','#7C487C',IC(128758)],
+    ['outings','Adventures '+IC(38)+' Outings','#0F5132',IC(129517)],
+    ['sci','SCI Meetups','#6C00BA',IC(129309)],
     ['events','Clinics and Special Events','#495057',IC(11088)]
   ];
   var CAT={}; CATS.forEach(function(c){CAT[c[0]]={label:c[1],color:c[2],icon:c[3]};});
@@ -292,10 +316,25 @@
   var startI=0; MONTHS.forEach(function(M,i){ if((now.getFullYear()*12+now.getMonth())>=(M.y*12+M.m)) startI=i; });
   setMonth(startI);
   var state={cats:[],where:'all',view:'list',sel:null,showPast:false,allM:false,pre:''};
-  /* FULLW: below this calendar width the full calendar is a day list. Measured Dec 11 2026 with borp.org's Poppins 400/700 at 16px: whole words fit from 944px up. */
-  var REG=[], DEEP=false, NARROW=false, FULLW=960, SPLITW=0;
+  /* FULLW: below this calendar width the full calendar table keeps this width and swipes sideways in its box. Measured Dec 11 2026 with borp.org's Poppins 400/700 at 16px: whole words fit from 944px up. */
+  var REG=[], DEEP=false, NARROW=false, SWIPE=false, FULLW=960, SPLITW=0;
   /* SPLITW: the widest calendar width where a word would not fit whole in a grid cell (safety net for new long titles) */
-  function isNarrow(){ var w=root.offsetWidth; if(w<FULLW) return true; if(w<=SPLITW) return true; return false; }
+  function isNarrow(){ return root.offsetWidth<=SPLITW; }
+  function isSwipe(){ return root.offsetWidth<FULLW; }
+  /* Swipe box: shade the side that has more days, and turn the button for the far end off */
+  function fsync(b){
+    var a=b.scrollLeft<=1, z=b.scrollLeft>=b.scrollWidth-b.clientWidth-1, v=b.parentNode, w=v.parentNode;
+    v.classList.toggle('bc-at-start',a); v.classList.toggle('bc-at-end',z);
+    [].forEach.call(w.querySelectorAll('button[data-fs]'),function(x){ var f=x.getAttribute('data-fs'); if(f!=='0') x.setAttribute('aria-disabled',String(f==='-1'?a:z)); });
+  }
+  /* Start each box on today's column (in the middle), or on Sunday in other months */
+  function fprep(){
+    [].forEach.call(out.querySelectorAll('.bc-fscroll'),function(b){
+      var c=b.querySelector('td.bc-ftoday'), x=0;
+      if(c){ var r=c.getBoundingClientRect(), q=b.getBoundingClientRect(); x=Math.max(0,Math.round(r.left-q.left-b.clientLeft+b.scrollLeft-(b.clientWidth-r.width)/2)); }
+      b.scrollLeft=x; fsync(b);
+    });
+  }
   function gridSplits(){
     /* A word too wide for its day box is hyphenated first (only that event). If it still does not fit, the caller shows the day list. */
     var t=out.querySelectorAll('table.bc-full'), bad=false;
@@ -391,7 +430,7 @@
           '<li><span class="bc-lbl">'+((e.start||e.place||e.online)?'Time:':'Details:')+'</span><b>'+(e.start?esc(tidy(e.start))+(e.end?' to '+esc(tidy(e.end)):''):'See the event page')+'</b></li>'+
           ((e.start||e.place||e.online)?'<li><span class="bc-lbl">Where:</span><b>'+where+'</b></li>':'')+dirs+
         '</ul>'+
-        '<span class="bc-pill">'+esc(c.label)+'</span>'+(who?' <span class="bc-pill bc-who bc-who-'+e.who+'">'+(wico?'<span class="bc-wico" aria-hidden="true">'+wico+'</span>':'')+who+'</span>':'')+add+
+        '<span class="bc-pill">'+esc(c.label)+'</span>'+(who?(e.who==='m'?' <a class="bc-pill bc-who bc-who-m" href="'+JOIN+'" target="_blank" rel="noopener" aria-label="BORP membership required. Become a member (opens in a new tab)">':' <span class="bc-pill bc-who bc-who-'+e.who+'">')+(wico?'<span class="bc-wico" aria-hidden="true">'+wico+'</span>':'')+(e.who==='m'?'<span class="bc-wtx">'+who+'<span class="bc-wnew" aria-hidden="true">'+IC(8599)+IC(65038)+'</span></span></a>':who+'</span>'):'')+add+
       '</div></li>';
   }
   function cards(list){return '<ul class="bc-cards">'+list.map(card).join('')+'</ul>';}
@@ -456,7 +495,7 @@
     if(NARROW) return renderFullList(list);
     if(!list.length) return '<p class="bc-empty">No events match in '+MON+' '+YEAR+'. Try another sport, or pick All programs.</p>';
     var by=byDay(list);
-    var h='<table class="bc-full"><caption class="'+(DEEP?'bc-sr':'bc-month')+'">'+MON+' '+YEAR+': every event by day</caption><thead><tr>';
+    var h='<table class="bc-full"><caption class="'+((DEEP||SWIPE)?'bc-sr':'bc-month')+'">'+MON+' '+YEAR+': every event by day</caption><thead><tr>';
     WD.forEach(function(w,i){h+='<th scope="col"><abbr title="'+w+'">'+WDS[i]+'</abbr></th>';});
     h+='</tr></thead><tbody><tr>';
     for(var i=0;i<FIRST;i++) h+='<td class="bc-fpad"></td>';
@@ -464,7 +503,7 @@
       var col=(FIRST+d-1)%7, evs=by[d]||[];
       if(col===0){ if(d!==1) h+='</tr><tr>'; }
       var past=TODAY?(d<TODAY):OVER;
-      h+='<td class="bc-fday'+(d===TODAY?' bc-ftoday':'')+(past?' bc-fpast':'')+'"><p class="bc-fnum"><span class="bc-fn" aria-hidden="true">'+d+'</span><span class="bc-flong">'+dateLabel(d)+'</span>'+(d===TODAY?'<span class="bc-sr"> </span><span class="bc-tag-today">Today</span>':'')+'</p>';
+      h+='<td class="bc-fday'+(d===TODAY?' bc-ftoday':'')+(past?' bc-fpast':'')+'"><p class="bc-fnum"><span class="bc-fn" aria-hidden="true">'+(SWIPE?'<span class="bc-fwd">'+WDS[col]+'</span>':'')+d+'</span><span class="bc-flong">'+dateLabel(d)+'</span>'+(d===TODAY?'<span class="bc-sr"> </span><span class="bc-tag-today">Today</span>':'')+'</p>';
       if(evs.length){
         h+='<ul class="bc-flist">';
         evs.forEach(function(e){ h+=flink(e); });
@@ -473,7 +512,14 @@
       h+='</td>';
     }
     var end=(FIRST+DAYS)%7; if(end){ for(var j=end;j<7;j++) h+='<td class="bc-fpad"></td>'; }
-    return h+'</tr></tbody></table>';
+    h+='</tr></tbody></table>';
+    if(!SWIPE) return h;
+    return '<div class="bc-fwrap">'+(DEEP?'':'<p class="bc-fcap" aria-hidden="true">'+MON+' '+YEAR+': every event by day</p>')+
+      '<p class="bc-fhint" id="bc-fh'+MI+'">Swipe sideways to see the whole week, or use the buttons.<span class="bc-sr"> A list shows one day at a time, if that is easier.</span></p>'+
+      '<div class="bc-fbtns"><button type="button" class="bc-btn" data-fs="-1" aria-controls="bc-fs'+MI+'"><span aria-hidden="true">'+IC(8249)+' </span>Earlier<span class="bc-sr"> days</span></button>'+
+      (TODAY?'<button type="button" class="bc-btn" data-fs="0" aria-controls="bc-fs'+MI+'">Today</button>':'')+
+      '<button type="button" class="bc-btn" data-fs="1" aria-controls="bc-fs'+MI+'">Later<span class="bc-sr"> days</span><span aria-hidden="true"> '+IC(8250)+'</span></button></div>'+
+      '<div class="bc-fview"><div class="bc-fscroll" id="bc-fs'+MI+'" role="region" tabindex="0" aria-label="'+MON+' '+YEAR+': every event by day" aria-describedby="bc-fh'+MI+'">'+h+'</div></div></div>';
   }
 
   function renderList(list){
@@ -532,7 +578,7 @@
   function upcoming(list){ if(skipsPast()) return list.filter(function(e){return e.day>=TODAY;}); return list; }
   function render(msg,retry){
     if(!retry) SPLITW=0;
-    readState(); remember(); REG=[]; NARROW=isNarrow();
+    readState(); remember(); REG=[]; NARROW=isNarrow(); SWIPE=isSwipe();
     var ms=picked(), keep=MI, h='', st='';
     if(state.view==='cal' || ms.length<2){
       if(state.view==='cal'){ if(ms.length>1){ setMonth(ms[0]); h+='<p class="bc-note">The month calendar shows one month at a time: '+MON+' '+YEAR+'. To see '+monthsLabel(ms)+' together, pick A list or A full calendar.</p>'; } }
@@ -554,6 +600,7 @@
     status.textContent=msg||(state.pre+st+(retry?' Shown as a list so every event name fits.':'')); state.pre='';
     clearBtn.hidden=!(state.cats.length || state.where!=='all');
     if(state.view==='full'){ if(!NARROW){ if(gridSplits()){ SPLITW=root.offsetWidth; render(msg,true); } } }
+    if(state.view==='full'){ if(SWIPE){ if(!NARROW){ fprep(); } } }
   }
 
   root.querySelector('.bc-filters').addEventListener('change',function(ev){
@@ -587,6 +634,13 @@
   out.addEventListener('click',function(ev){
     var t=ev.target.closest('button'); if(!t) return;
     if(t.hasAttribute('data-day')){ selectDay(+t.getAttribute('data-day')); }
+    else if(t.hasAttribute('data-fs')){
+      if(t.getAttribute('aria-disabled')==='true') return;
+      var bx=document.getElementById(t.getAttribute('aria-controls')), th=bx?bx.querySelector('th'):null, dir=+t.getAttribute('data-fs');
+      if(!bx) return;
+      if(dir===0){ var tc=bx.querySelector('td.bc-ftoday'); if(tc){ tc.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start',inline:'center'}); var tp=tc.querySelector('.bc-fnum'); if(tp){ tp.setAttribute('tabindex','-1'); tp.focus({preventScroll:true}); } } return; }
+      var cw=th?th.offsetWidth:120, k=Math.max(1,Math.floor((bx.clientWidth-40)/cw)); bx.scrollBy({left:dir*k*cw,behavior:reduce?'auto':'smooth'});
+    }
     else if(t.hasAttribute('data-ics')){
       var e=REG[+t.getAttribute('data-ics')];
       var blob=new Blob([ics(e)],{type:'text/calendar;charset=utf-8'});
@@ -609,6 +663,7 @@
       else { state.showPast=true; render('Showing earlier dates too.'); var f=out.querySelector('h3'); if(f){ f.setAttribute('tabindex','-1'); f.focus(); } }
     }
   });
+  out.addEventListener('scroll',function(ev){ var t=ev.target; if(t.classList){ if(t.classList.contains('bc-fscroll')) fsync(t); } },true);
   /* Arrow keys inside the month grid (WAI-ARIA grid pattern, roving tabindex) */
   out.addEventListener('keydown',function(ev){
     var t=ev.target.closest('button[data-day]'); if(!t) return;
@@ -627,7 +682,7 @@
     rsz=setTimeout(function(){
       if(state.view!=='full') return;
       var split=false; if(!NARROW) split=gridSplits();
-      if(!split){ if(isNarrow()===NARROW) return; }
+      if(!split){ if(isNarrow()===NARROW){ if(isSwipe()===SWIPE){ [].forEach.call(out.querySelectorAll('.bc-fscroll'),function(b){fsync(b);}); return; } } }
       var inOut=out.contains(document.activeElement);
       render();
       if(inOut){ var fh=out.querySelector('h3, caption, .bc-empty'); if(fh){ fh.setAttribute('tabindex','-1'); fh.focus({preventScroll:true}); } else { out.focus({preventScroll:true}); } }
