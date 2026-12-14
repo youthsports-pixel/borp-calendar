@@ -2,7 +2,7 @@
  "160834": {
   "category": "Cycling",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:49+00:00",
+  "checked_at": "2026-12-14T02:41:27+00:00",
   "city": "Berkeley",
   "date": "2026-12-05",
   "end": "2:00 PM",
@@ -82,7 +82,7 @@
  "162939": {
   "category": "Cycling",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:48+00:00",
+  "checked_at": "2026-12-14T02:40:26+00:00",
   "city": "Berkeley",
   "date": "2026-12-03",
   "end": "4:00 PM",
@@ -182,7 +182,7 @@
  "191726": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:08+00:00",
+  "checked_at": "2026-12-14T02:39:46+00:00",
   "city": "Berkeley",
   "date": "2026-12-02",
   "end": "12:00 PM",
@@ -202,7 +202,7 @@
  "192476": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:02+00:00",
+  "checked_at": "2026-12-14T02:40:40+00:00",
   "city": "Berkeley",
   "date": "2026-12-03",
   "end": "5:30 PM",
@@ -222,7 +222,7 @@
  "193163": {
   "category": "Power Soccer",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:50:03+00:00",
+  "checked_at": "2026-12-14T02:44:43+00:00",
   "city": "Berkeley",
   "date": "2026-12-12",
   "end": "6:30 PM",
@@ -242,7 +242,7 @@
  "193213": {
   "category": "Power Soccer",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:32+00:00",
+  "checked_at": "2026-12-14T02:47:32+00:00",
   "city": "Berkeley",
   "date": "2026-12-19",
   "end": "6:30 PM",
@@ -262,7 +262,7 @@
  "193218": {
   "category": "Power Soccer",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:27+00:00",
+  "checked_at": "2026-12-14T02:50:27+00:00",
   "city": "Berkeley",
   "date": "2027-01-02",
   "end": "6:30 PM",
@@ -282,7 +282,7 @@
  "194041": {
   "category": "Pickleball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:15+00:00",
+  "checked_at": "2026-12-14T02:40:53+00:00",
   "city": "Albany",
   "date": "2026-12-03",
   "end": "8:30 PM",
@@ -302,7 +302,7 @@
  "194091": {
   "category": "Pickleball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:16+00:00",
+  "checked_at": "2026-12-14T02:43:56+00:00",
   "city": "Albany",
   "date": "2026-12-10",
   "end": "8:30 PM",
@@ -322,7 +322,7 @@
  "194141": {
   "category": "Pickleball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:46+00:00",
+  "checked_at": "2026-12-14T02:46:44+00:00",
   "city": "Albany",
   "date": "2026-12-17",
   "end": "8:30 PM",
@@ -342,7 +342,7 @@
  "194241": {
   "category": "Pickleball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:13+00:00",
+  "checked_at": "2026-12-14T02:50:14+00:00",
   "city": "Albany",
   "date": "2026-12-31",
   "end": "8:00 PM",
@@ -362,7 +362,7 @@
  "194591": {
   "category": "Pickleball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:09+00:00",
+  "checked_at": "2026-12-14T02:41:47+00:00",
   "city": "Albany",
   "date": "2026-12-05",
   "end": "4:00 PM",
@@ -382,7 +382,7 @@
  "194641": {
   "category": "Pickleball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:56+00:00",
+  "checked_at": "2026-12-14T02:44:36+00:00",
   "city": "Albany",
   "date": "2026-12-12",
   "end": "4:00 PM",
@@ -402,7 +402,7 @@
  "194691": {
   "category": "Pickleball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:26+00:00",
+  "checked_at": "2026-12-14T02:47:25+00:00",
   "city": "Albany",
   "date": "2026-12-19",
   "end": "4:00 PM",
@@ -422,7 +422,7 @@
  "195592": {
   "category": "Wheelchair Rugby",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:29+00:00",
+  "checked_at": "2026-12-14T02:42:08+00:00",
   "city": "Berkeley",
   "date": "2026-12-06",
   "end": "2:00 PM",
@@ -442,7 +442,7 @@
  "195642": {
   "category": "Wheelchair Rugby",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:50:42+00:00",
+  "checked_at": "2026-12-14T02:44:57+00:00",
   "city": "Berkeley",
   "date": "2026-12-13",
   "end": "2:00 PM",
@@ -462,7 +462,7 @@
  "195692": {
   "category": "Wheelchair Rugby",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:39+00:00",
+  "checked_at": "2026-12-14T02:47:38+00:00",
   "city": "Berkeley",
   "date": "2026-12-20",
   "end": "2:00 PM",
@@ -482,7 +482,7 @@
  "196497": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:49+00:00",
+  "checked_at": "2026-12-14T02:42:28+00:00",
   "city": "Hayward",
   "date": "2026-12-07",
   "end": "9:30 PM",
@@ -502,7 +502,7 @@
  "197558": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:22+00:00",
+  "checked_at": "2026-12-14T02:42:01+00:00",
   "city": "San Francisco",
   "date": "2026-12-05",
   "end": "6:00 PM",
@@ -522,7 +522,7 @@
  "197608": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:50:10+00:00",
+  "checked_at": "2026-12-14T02:44:50+00:00",
   "city": "San Francisco",
   "date": "2026-12-12",
   "end": "6:00 PM",
@@ -562,7 +562,7 @@
  "198308": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:01+00:00",
+  "checked_at": "2026-12-14T02:39:39+00:00",
   "city": "Berkeley",
   "date": "2026-12-02",
   "end": "11:00 AM",
@@ -582,7 +582,7 @@
  "198358": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:16+00:00",
+  "checked_at": "2026-12-14T02:42:55+00:00",
   "city": "Berkeley",
   "date": "2026-12-09",
   "end": "11:00 AM",
@@ -602,7 +602,7 @@
  "198408": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:45+00:00",
+  "checked_at": "2026-12-14T02:45:44+00:00",
   "city": "Berkeley",
   "date": "2026-12-16",
   "end": "11:00 AM",
@@ -622,7 +622,7 @@
  "198979": {
   "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:43+00:00",
+  "checked_at": "2026-12-14T02:44:23+00:00",
   "city": "Berkeley",
   "date": "2026-12-12",
   "end": "1:00 PM",
@@ -642,7 +642,7 @@
  "199029": {
   "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:19+00:00",
+  "checked_at": "2026-12-14T02:47:18+00:00",
   "city": "Berkeley",
   "date": "2026-12-19",
   "end": "1:00 PM",
@@ -662,7 +662,7 @@
  "199249": {
   "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:55+00:00",
+  "checked_at": "2026-12-14T02:41:34+00:00",
   "city": "Berkeley",
   "date": "2026-12-05",
   "end": "1:00 PM",
@@ -682,7 +682,7 @@
  "199274": {
   "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:35+00:00",
+  "checked_at": "2026-12-14T02:41:14+00:00",
   "city": "Santa Rosa",
   "date": "2026-12-05",
   "end": "11:00 AM",
@@ -702,7 +702,7 @@
  "199279": {
   "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:06+00:00",
+  "checked_at": "2026-12-14T02:47:05+00:00",
   "city": "Santa Rosa",
   "date": "2026-12-19",
   "end": "11:00 AM",
@@ -722,7 +722,7 @@
  "199304": {
   "category": "Youth Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:36+00:00",
+  "checked_at": "2026-12-14T02:44:16+00:00",
   "city": "Berkeley",
   "date": "2026-12-12",
   "end": "11:00 AM",
@@ -742,7 +742,7 @@
  "200560": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:42+00:00",
+  "checked_at": "2026-12-14T02:42:21+00:00",
   "city": "",
   "date": "2026-12-07",
   "end": "4:30 PM",
@@ -762,7 +762,7 @@
  "200610": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:12+00:00",
+  "checked_at": "2026-12-14T02:45:10+00:00",
   "city": "",
   "date": "2026-12-14",
   "end": "4:30 PM",
@@ -782,7 +782,7 @@
  "200660": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:53+00:00",
+  "checked_at": "2026-12-14T02:47:52+00:00",
   "city": "",
   "date": "2026-12-21",
   "end": "4:30 PM",
@@ -802,7 +802,7 @@
  "200710": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:13+00:00",
+  "checked_at": "2026-12-14T02:49:13+00:00",
   "city": "",
   "date": "2026-12-28",
   "end": "4:30 PM",
@@ -822,7 +822,7 @@
  "200760": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:40+00:00",
+  "checked_at": "2026-12-14T02:50:41+00:00",
   "city": "",
   "date": "2027-01-04",
   "end": "4:30 PM",
@@ -842,7 +842,7 @@
  "200810": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:58:44+00:00",
+  "checked_at": "2026-12-14T02:52:29+00:00",
   "city": "",
   "date": "2027-01-11",
   "end": "4:30 PM",
@@ -862,7 +862,7 @@
  "201260": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:28+00:00",
+  "checked_at": "2026-12-14T02:40:06+00:00",
   "city": "",
   "date": "2026-12-02",
   "end": "3:30 PM",
@@ -882,7 +882,7 @@
  "201310": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:36+00:00",
+  "checked_at": "2026-12-14T02:43:15+00:00",
   "city": "",
   "date": "2026-12-09",
   "end": "6:30 PM",
@@ -902,7 +902,7 @@
  "201360": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:05+00:00",
+  "checked_at": "2026-12-14T02:46:04+00:00",
   "city": "",
   "date": "2026-12-16",
   "end": "6:30 PM",
@@ -922,7 +922,7 @@
  "201410": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:33+00:00",
+  "checked_at": "2026-12-14T02:48:33+00:00",
   "city": "",
   "date": "2026-12-23",
   "end": "6:30 PM",
@@ -942,7 +942,7 @@
  "201460": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:46+00:00",
+  "checked_at": "2026-12-14T02:49:47+00:00",
   "city": "",
   "date": "2026-12-30",
   "end": "6:30 PM",
@@ -962,7 +962,7 @@
  "201510": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:20+00:00",
+  "checked_at": "2026-12-14T02:51:21+00:00",
   "city": "",
   "date": "2027-01-06",
   "end": "6:30 PM",
@@ -982,7 +982,7 @@
  "201560": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:30+00:00",
+  "checked_at": "2026-12-14T02:53:16+00:00",
   "city": "",
   "date": "2027-01-13",
   "end": "6:30 PM",
@@ -1002,7 +1002,7 @@
  "202160": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:55+00:00",
+  "checked_at": "2026-12-14T02:40:33+00:00",
   "city": "",
   "date": "2026-12-03",
   "end": "2:00 PM",
@@ -1022,7 +1022,7 @@
  "202210": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:56+00:00",
+  "checked_at": "2026-12-14T02:43:35+00:00",
   "city": "",
   "date": "2026-12-10",
   "end": "2:00 PM",
@@ -1042,7 +1042,7 @@
  "202260": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:25+00:00",
+  "checked_at": "2026-12-14T02:46:24+00:00",
   "city": "",
   "date": "2026-12-17",
   "end": "2:00 PM",
@@ -1062,7 +1062,7 @@
  "202310": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:46+00:00",
+  "checked_at": "2026-12-14T02:48:46+00:00",
   "city": "",
   "date": "2026-12-24",
   "end": "2:00 PM",
@@ -1082,7 +1082,7 @@
  "202765": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:44:54+00:00",
+  "checked_at": "2026-12-14T02:39:32+00:00",
   "city": "",
   "date": "2026-12-01",
   "end": "3:00 PM",
@@ -1102,7 +1102,7 @@
  "202815": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:02+00:00",
+  "checked_at": "2026-12-14T02:42:41+00:00",
   "city": "",
   "date": "2026-12-08",
   "end": "3:00 PM",
@@ -1122,7 +1122,7 @@
  "202865": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:32+00:00",
+  "checked_at": "2026-12-14T02:45:30+00:00",
   "city": "",
   "date": "2026-12-15",
   "end": "3:00 PM",
@@ -1142,7 +1142,7 @@
  "202915": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:13+00:00",
+  "checked_at": "2026-12-14T02:48:12+00:00",
   "city": "",
   "date": "2026-12-22",
   "end": "3:00 PM",
@@ -1162,7 +1162,7 @@
  "202965": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:26+00:00",
+  "checked_at": "2026-12-14T02:49:26+00:00",
   "city": "",
   "date": "2026-12-29",
   "end": "3:00 PM",
@@ -1182,7 +1182,7 @@
  "203015": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:00+00:00",
+  "checked_at": "2026-12-14T02:51:01+00:00",
   "city": "",
   "date": "2027-01-05",
   "end": "3:00 PM",
@@ -1202,7 +1202,7 @@
  "203065": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:04+00:00",
+  "checked_at": "2026-12-14T02:52:49+00:00",
   "city": "",
   "date": "2027-01-12",
   "end": "3:00 PM",
@@ -1222,7 +1222,7 @@
  "203515": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:21+00:00",
+  "checked_at": "2026-12-14T02:39:59+00:00",
   "city": "",
   "date": "2026-12-02",
   "end": "2:00 PM",
@@ -1242,7 +1242,7 @@
  "203565": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:29+00:00",
+  "checked_at": "2026-12-14T02:43:08+00:00",
   "city": "",
   "date": "2026-12-09",
   "end": "2:00 PM",
@@ -1262,7 +1262,7 @@
  "203615": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:59+00:00",
+  "checked_at": "2026-12-14T02:45:57+00:00",
   "city": "",
   "date": "2026-12-16",
   "end": "2:00 PM",
@@ -1282,7 +1282,7 @@
  "203665": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:26+00:00",
+  "checked_at": "2026-12-14T02:48:26+00:00",
   "city": "",
   "date": "2026-12-23",
   "end": "2:00 PM",
@@ -1302,7 +1302,7 @@
  "203715": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:40+00:00",
+  "checked_at": "2026-12-14T02:49:40+00:00",
   "city": "",
   "date": "2026-12-30",
   "end": "2:00 PM",
@@ -1322,7 +1322,7 @@
  "203765": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:14+00:00",
+  "checked_at": "2026-12-14T02:51:15+00:00",
   "city": "",
   "date": "2027-01-06",
   "end": "2:00 PM",
@@ -1342,7 +1342,7 @@
  "203815": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:24+00:00",
+  "checked_at": "2026-12-14T02:53:09+00:00",
   "city": "",
   "date": "2027-01-13",
   "end": "2:00 PM",
@@ -1362,7 +1362,7 @@
  "204470": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:34+00:00",
+  "checked_at": "2026-12-14T02:40:13+00:00",
   "city": "San Jose",
   "date": "2026-12-02",
   "end": "9:00 PM",
@@ -1382,7 +1382,7 @@
  "204520": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:42+00:00",
+  "checked_at": "2026-12-14T02:43:22+00:00",
   "city": "San Jose",
   "date": "2026-12-09",
   "end": "9:00 PM",
@@ -1402,7 +1402,7 @@
  "204570": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:12+00:00",
+  "checked_at": "2026-12-14T02:46:11+00:00",
   "city": "San Jose",
   "date": "2026-12-16",
   "end": "9:00 PM",
@@ -1422,7 +1422,7 @@
  "204670": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:09+00:00",
+  "checked_at": "2026-12-14T02:40:47+00:00",
   "city": "Berkeley",
   "date": "2026-12-03",
   "end": "8:45 PM",
@@ -1442,7 +1442,7 @@
  "204720": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:09+00:00",
+  "checked_at": "2026-12-14T02:43:49+00:00",
   "city": "Berkeley",
   "date": "2026-12-10",
   "end": "8:45 PM",
@@ -1462,7 +1462,7 @@
  "204770": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:39+00:00",
+  "checked_at": "2026-12-14T02:46:38+00:00",
   "city": "Berkeley",
   "date": "2026-12-17",
   "end": "8:45 PM",
@@ -1482,7 +1482,7 @@
  "204820": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:18+00:00",
+  "checked_at": "2026-12-14T02:45:17+00:00",
   "city": "Hayward",
   "date": "2026-12-14",
   "end": "9:30 PM",
@@ -1502,7 +1502,7 @@
  "204870": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:59+00:00",
+  "checked_at": "2026-12-14T02:47:59+00:00",
   "city": "Hayward",
   "date": "2026-12-21",
   "end": "9:30 PM",
@@ -1542,7 +1542,7 @@
  "205475": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:02+00:00",
+  "checked_at": "2026-12-14T02:41:41+00:00",
   "city": "Berkeley",
   "date": "2026-12-05",
   "end": "3:00 PM",
@@ -1562,7 +1562,7 @@
  "205525": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:49+00:00",
+  "checked_at": "2026-12-14T02:44:29+00:00",
   "city": "Berkeley",
   "date": "2026-12-12",
   "end": "3:00 PM",
@@ -1582,7 +1582,7 @@
  "205530": {
   "category": "Power Soccer",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:15+00:00",
+  "checked_at": "2026-12-14T02:41:54+00:00",
   "city": "Berkeley",
   "date": "2026-12-05",
   "end": "6:30 PM",
@@ -1602,7 +1602,7 @@
  "206180": {
   "category": "Goalball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:42+00:00",
+  "checked_at": "2026-12-14T02:40:19+00:00",
   "city": "Berkeley",
   "date": "2026-12-02",
   "end": "9:00 PM",
@@ -1622,7 +1622,7 @@
  "206230": {
   "category": "Goalball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:49+00:00",
+  "checked_at": "2026-12-14T02:43:29+00:00",
   "city": "Berkeley",
   "date": "2026-12-09",
   "end": "9:00 PM",
@@ -1642,7 +1642,7 @@
  "206280": {
   "category": "Goalball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:19+00:00",
+  "checked_at": "2026-12-14T02:46:17+00:00",
   "city": "Berkeley",
   "date": "2026-12-16",
   "end": "9:00 PM",
@@ -1662,7 +1662,7 @@
  "206632": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:44:47+00:00",
+  "checked_at": "2026-12-14T02:39:26+00:00",
   "city": "",
   "date": "2026-12-01",
   "end": "11:00 AM",
@@ -1682,7 +1682,7 @@
  "206682": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:56+00:00",
+  "checked_at": "2026-12-14T02:42:35+00:00",
   "city": "",
   "date": "2026-12-08",
   "end": "11:00 AM",
@@ -1702,7 +1702,7 @@
  "206732": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:25+00:00",
+  "checked_at": "2026-12-14T02:45:23+00:00",
   "city": "",
   "date": "2026-12-15",
   "end": "11:00 AM",
@@ -1722,7 +1722,7 @@
  "206782": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:06+00:00",
+  "checked_at": "2026-12-14T02:48:05+00:00",
   "city": "",
   "date": "2026-12-22",
   "end": "11:00 AM",
@@ -1742,7 +1742,7 @@
  "206832": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:20+00:00",
+  "checked_at": "2026-12-14T02:49:20+00:00",
   "city": "",
   "date": "2026-12-29",
   "end": "11:00 AM",
@@ -1762,7 +1762,7 @@
  "206882": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:54+00:00",
+  "checked_at": "2026-12-14T02:50:54+00:00",
   "city": "",
   "date": "2027-01-05",
   "end": "11:00 AM",
@@ -1782,7 +1782,7 @@
  "206932": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:58:57+00:00",
+  "checked_at": "2026-12-14T02:52:42+00:00",
   "city": "",
   "date": "2027-01-12",
   "end": "11:00 AM",
@@ -1802,7 +1802,7 @@
  "206982": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:38+00:00",
+  "checked_at": "2026-12-14T02:54:24+00:00",
   "city": "",
   "date": "2027-01-19",
   "end": "11:00 AM",
@@ -1822,7 +1822,7 @@
  "207032": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:02:36+00:00",
+  "checked_at": "2026-12-14T02:55:51+00:00",
   "city": "",
   "date": "2027-01-26",
   "end": "11:00 AM",
@@ -1842,7 +1842,7 @@
  "207082": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:03+00:00",
+  "checked_at": "2026-12-14T02:57:19+00:00",
   "city": "",
   "date": "2027-02-02",
   "end": "11:00 AM",
@@ -1862,7 +1862,7 @@
  "207105": {
   "category": "Special Events",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:42+00:00",
+  "checked_at": "2026-12-14T02:41:20+00:00",
   "city": "Berkeley",
   "date": "2026-12-05",
   "end": "5:00 PM",
@@ -1882,7 +1882,7 @@
  "207115": {
   "category": "Goalball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:58:30+00:00",
+  "checked_at": "2026-12-14T02:52:15+00:00",
   "city": "Berkeley",
   "date": "2027-01-10",
   "end": "1:30 PM",
@@ -1902,7 +1902,7 @@
  "207120": {
   "category": "Goalball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:05:33+00:00",
+  "checked_at": "2026-12-14T02:58:33+00:00",
   "city": "Berkeley",
   "date": "2027-02-07",
   "end": "1:30 PM",
@@ -1922,7 +1922,7 @@
  "207125": {
   "category": "Goalball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:15+00:00",
+  "checked_at": "2026-12-14T03:03:17+00:00",
   "city": "Berkeley",
   "date": "2027-03-07",
   "end": "1:30 PM",
@@ -1942,7 +1942,7 @@
  "207590": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:09+00:00",
+  "checked_at": "2026-12-14T02:42:48+00:00",
   "city": "Concord",
   "date": "2026-12-08",
   "end": "8:00 PM",
@@ -1962,7 +1962,7 @@
  "207640": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:10+00:00",
+  "checked_at": "2026-12-14T02:52:56+00:00",
   "city": "Concord",
   "date": "2027-01-12",
   "end": "8:00 PM",
@@ -1982,7 +1982,7 @@
  "207690": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:05:53+00:00",
+  "checked_at": "2026-12-14T02:58:53+00:00",
   "city": "Concord",
   "date": "2027-02-09",
   "end": "8:00 PM",
@@ -2002,7 +2002,7 @@
  "207740": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:28+00:00",
+  "checked_at": "2026-12-14T03:03:30+00:00",
   "city": "Concord",
   "date": "2027-03-09",
   "end": "8:00 PM",
@@ -2022,7 +2022,7 @@
  "208440": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:29+00:00",
+  "checked_at": "2026-12-14T02:41:07+00:00",
   "city": "Berkeley",
   "date": "2026-12-04",
   "end": "8:00 PM",
@@ -2042,7 +2042,7 @@
  "208490": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:29+00:00",
+  "checked_at": "2026-12-14T02:44:09+00:00",
   "city": "Berkeley",
   "date": "2026-12-11",
   "end": "8:00 PM",
@@ -2062,7 +2062,7 @@
  "208540": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:59+00:00",
+  "checked_at": "2026-12-14T02:46:58+00:00",
   "city": "Berkeley",
   "date": "2026-12-18",
   "end": "8:00 PM",
@@ -2082,7 +2082,7 @@
  "208690": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:58:01+00:00",
+  "checked_at": "2026-12-14T02:52:02+00:00",
   "city": "",
   "date": "2027-01-08",
   "end": "8:00 PM",
@@ -2102,7 +2102,7 @@
  "208740": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:11+00:00",
+  "checked_at": "2026-12-14T02:53:57+00:00",
   "city": "",
   "date": "2027-01-15",
   "end": "8:00 PM",
@@ -2122,7 +2122,7 @@
  "208790": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:01:31+00:00",
+  "checked_at": "2026-12-14T02:55:17+00:00",
   "city": "",
   "date": "2027-01-22",
   "end": "8:00 PM",
@@ -2142,7 +2142,7 @@
  "208840": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:30+00:00",
+  "checked_at": "2026-12-14T02:56:45+00:00",
   "city": "",
   "date": "2027-01-29",
   "end": "8:00 PM",
@@ -2162,7 +2162,7 @@
  "208890": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:57+00:00",
+  "checked_at": "2026-12-14T02:58:13+00:00",
   "city": "",
   "date": "2027-02-05",
   "end": "8:00 PM",
@@ -2182,7 +2182,7 @@
  "208940": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:47+00:00",
+  "checked_at": "2026-12-14T02:59:48+00:00",
   "city": "",
   "date": "2027-02-12",
   "end": "8:00 PM",
@@ -2202,7 +2202,7 @@
  "208990": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:54+00:00",
+  "checked_at": "2026-12-14T03:00:55+00:00",
   "city": "",
   "date": "2027-02-19",
   "end": "8:00 PM",
@@ -2222,7 +2222,7 @@
  "209040": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:54+00:00",
+  "checked_at": "2026-12-14T03:01:56+00:00",
   "city": "",
   "date": "2027-02-26",
   "end": "8:00 PM",
@@ -2242,7 +2242,7 @@
  "209090": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:55+00:00",
+  "checked_at": "2026-12-14T03:02:57+00:00",
   "city": "",
   "date": "2027-03-05",
   "end": "8:00 PM",
@@ -2262,7 +2262,7 @@
  "209140": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:02+00:00",
+  "checked_at": "2026-12-14T03:04:04+00:00",
   "city": "",
   "date": "2027-03-12",
   "end": "8:00 PM",
@@ -2282,7 +2282,7 @@
  "209190": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:49+00:00",
+  "checked_at": "2026-12-14T03:04:52+00:00",
   "city": "",
   "date": "2027-03-19",
   "end": "8:00 PM",
@@ -2302,7 +2302,7 @@
  "209240": {
   "category": "Rock Climbing",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:12:22+00:00",
+  "checked_at": "2026-12-14T03:05:26+00:00",
   "city": "",
   "date": "2027-03-26",
   "end": "8:00 PM",
@@ -2322,7 +2322,7 @@
  "209252": {
   "category": "Special Events",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:12+00:00",
+  "checked_at": "2026-12-14T02:47:11+00:00",
   "city": "San Francisco",
   "date": "2026-12-19",
   "end": "4:00 PM",
@@ -2342,7 +2342,7 @@
  "209262": {
   "category": "Power Soccer",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:45:14+00:00",
+  "checked_at": "2026-12-14T02:39:53+00:00",
   "city": "Berkeley",
   "date": "2026-12-02",
   "end": "2:30 PM",
@@ -2409,7 +2409,7 @@
  "209314": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:48:22+00:00",
+  "checked_at": "2026-12-14T02:43:02+00:00",
   "city": "Berkeley",
   "date": "2026-12-09",
   "end": "12:00 PM",
@@ -2429,7 +2429,7 @@
  "209364": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:52+00:00",
+  "checked_at": "2026-12-14T02:45:50+00:00",
   "city": "Berkeley",
   "date": "2026-12-16",
   "end": "12:00 PM",
@@ -2449,7 +2449,7 @@
  "209414": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:20+00:00",
+  "checked_at": "2026-12-14T02:48:19+00:00",
   "city": "Berkeley",
   "date": "2026-12-23",
   "end": "12:00 PM",
@@ -2469,7 +2469,7 @@
  "209464": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:33+00:00",
+  "checked_at": "2026-12-14T02:49:33+00:00",
   "city": "Berkeley",
   "date": "2026-12-30",
   "end": "12:00 PM",
@@ -2489,7 +2489,7 @@
  "209514": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:07+00:00",
+  "checked_at": "2026-12-14T02:51:08+00:00",
   "city": "Berkeley",
   "date": "2027-01-06",
   "end": "12:00 PM",
@@ -2509,7 +2509,7 @@
  "209564": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:17+00:00",
+  "checked_at": "2026-12-14T02:53:03+00:00",
   "city": "Berkeley",
   "date": "2027-01-13",
   "end": "12:00 PM",
@@ -2529,7 +2529,7 @@
  "209614": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:44+00:00",
+  "checked_at": "2026-12-14T02:54:30+00:00",
   "city": "Berkeley",
   "date": "2027-01-20",
   "end": "12:00 PM",
@@ -2549,7 +2549,7 @@
  "209664": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:02:43+00:00",
+  "checked_at": "2026-12-14T02:55:58+00:00",
   "city": "Berkeley",
   "date": "2027-01-27",
   "end": "12:00 PM",
@@ -2569,7 +2569,7 @@
  "209714": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:10+00:00",
+  "checked_at": "2026-12-14T02:57:26+00:00",
   "city": "Berkeley",
   "date": "2027-02-03",
   "end": "12:00 PM",
@@ -2589,7 +2589,7 @@
  "209764": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:00+00:00",
+  "checked_at": "2026-12-14T02:59:00+00:00",
   "city": "Berkeley",
   "date": "2027-02-10",
   "end": "12:00 PM",
@@ -2609,7 +2609,7 @@
  "209814": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:20+00:00",
+  "checked_at": "2026-12-14T03:00:21+00:00",
   "city": "Berkeley",
   "date": "2027-02-17",
   "end": "12:00 PM",
@@ -2629,7 +2629,7 @@
  "209864": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:21+00:00",
+  "checked_at": "2026-12-14T03:01:22+00:00",
   "city": "Berkeley",
   "date": "2027-02-24",
   "end": "12:00 PM",
@@ -2649,7 +2649,7 @@
  "209914": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:21+00:00",
+  "checked_at": "2026-12-14T03:02:23+00:00",
   "city": "Berkeley",
   "date": "2027-03-03",
   "end": "12:00 PM",
@@ -2669,7 +2669,7 @@
  "209964": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:35+00:00",
+  "checked_at": "2026-12-14T03:03:37+00:00",
   "city": "Berkeley",
   "date": "2027-03-10",
   "end": "12:00 PM",
@@ -2689,7 +2689,7 @@
  "210014": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:22+00:00",
+  "checked_at": "2026-12-14T03:04:25+00:00",
   "city": "Berkeley",
   "date": "2027-03-17",
   "end": "12:00 PM",
@@ -2709,7 +2709,7 @@
  "210064": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:03+00:00",
+  "checked_at": "2026-12-14T02:43:42+00:00",
   "city": "Berkeley",
   "date": "2026-12-10",
   "end": "5:30 PM",
@@ -2729,7 +2729,7 @@
  "210114": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:32+00:00",
+  "checked_at": "2026-12-14T02:46:31+00:00",
   "city": "Berkeley",
   "date": "2026-12-17",
   "end": "5:30 PM",
@@ -2749,7 +2749,7 @@
  "210164": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:53+00:00",
+  "checked_at": "2026-12-14T02:48:53+00:00",
   "city": "Berkeley",
   "date": "2026-12-24",
   "end": "5:30 PM",
@@ -2769,7 +2769,7 @@
  "210214": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:07+00:00",
+  "checked_at": "2026-12-14T02:50:07+00:00",
   "city": "Berkeley",
   "date": "2026-12-31",
   "end": "5:30 PM",
@@ -2789,7 +2789,7 @@
  "210264": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:41+00:00",
+  "checked_at": "2026-12-14T02:51:42+00:00",
   "city": "Berkeley",
   "date": "2027-01-07",
   "end": "5:30 PM",
@@ -2809,7 +2809,7 @@
  "210314": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:50+00:00",
+  "checked_at": "2026-12-14T02:53:36+00:00",
   "city": "Berkeley",
   "date": "2027-01-14",
   "end": "5:30 PM",
@@ -2829,7 +2829,7 @@
  "210364": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:01:11+00:00",
+  "checked_at": "2026-12-14T02:54:57+00:00",
   "city": "Berkeley",
   "date": "2027-01-21",
   "end": "5:30 PM",
@@ -2849,7 +2849,7 @@
  "210414": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:09+00:00",
+  "checked_at": "2026-12-14T02:56:25+00:00",
   "city": "Berkeley",
   "date": "2027-01-28",
   "end": "5:30 PM",
@@ -2869,7 +2869,7 @@
  "210464": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:37+00:00",
+  "checked_at": "2026-12-14T02:57:53+00:00",
   "city": "Berkeley",
   "date": "2027-02-04",
   "end": "5:30 PM",
@@ -2889,7 +2889,7 @@
  "210514": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:27+00:00",
+  "checked_at": "2026-12-14T02:59:27+00:00",
   "city": "Berkeley",
   "date": "2027-02-11",
   "end": "5:30 PM",
@@ -2909,7 +2909,7 @@
  "210564": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:40+00:00",
+  "checked_at": "2026-12-14T03:00:42+00:00",
   "city": "Berkeley",
   "date": "2027-02-18",
   "end": "5:30 PM",
@@ -2929,7 +2929,7 @@
  "210614": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:41+00:00",
+  "checked_at": "2026-12-14T03:01:43+00:00",
   "city": "Berkeley",
   "date": "2027-02-25",
   "end": "5:30 PM",
@@ -2949,7 +2949,7 @@
  "210664": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:41+00:00",
+  "checked_at": "2026-12-14T03:02:43+00:00",
   "city": "Berkeley",
   "date": "2027-03-04",
   "end": "5:30 PM",
@@ -2969,7 +2969,7 @@
  "210714": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:55+00:00",
+  "checked_at": "2026-12-14T03:03:58+00:00",
   "city": "Berkeley",
   "date": "2027-03-11",
   "end": "5:30 PM",
@@ -2989,7 +2989,7 @@
  "210764": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:42+00:00",
+  "checked_at": "2026-12-14T03:04:45+00:00",
   "city": "Berkeley",
   "date": "2027-03-18",
   "end": "5:30 PM",
@@ -3009,7 +3009,7 @@
  "210864": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:46:22+00:00",
+  "checked_at": "2026-12-14T02:41:00+00:00",
   "city": "Berkeley",
   "date": "2026-12-04",
   "end": "5:30 PM",
@@ -3029,7 +3029,7 @@
  "210914": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:49:23+00:00",
+  "checked_at": "2026-12-14T02:44:02+00:00",
   "city": "Berkeley",
   "date": "2026-12-11",
   "end": "5:30 PM",
@@ -3049,7 +3049,7 @@
  "210964": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:52:52+00:00",
+  "checked_at": "2026-12-14T02:46:51+00:00",
   "city": "Berkeley",
   "date": "2026-12-18",
   "end": "5:30 PM",
@@ -3069,7 +3069,7 @@
  "211014": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:00+00:00",
+  "checked_at": "2026-12-14T02:48:59+00:00",
   "city": "Berkeley",
   "date": "2026-12-25",
   "end": "5:30 PM",
@@ -3089,7 +3089,7 @@
  "211064": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:20+00:00",
+  "checked_at": "2026-12-14T02:50:21+00:00",
   "city": "Berkeley",
   "date": "2027-01-01",
   "end": "5:30 PM",
@@ -3109,7 +3109,7 @@
  "211114": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:54+00:00",
+  "checked_at": "2026-12-14T02:51:55+00:00",
   "city": "Berkeley",
   "date": "2027-01-08",
   "end": "5:30 PM",
@@ -3129,7 +3129,7 @@
  "211164": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:04+00:00",
+  "checked_at": "2026-12-14T02:53:50+00:00",
   "city": "Berkeley",
   "date": "2027-01-15",
   "end": "5:30 PM",
@@ -3149,7 +3149,7 @@
  "211214": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:01:25+00:00",
+  "checked_at": "2026-12-14T02:55:11+00:00",
   "city": "Berkeley",
   "date": "2027-01-22",
   "end": "5:30 PM",
@@ -3169,7 +3169,7 @@
  "211264": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:23+00:00",
+  "checked_at": "2026-12-14T02:56:38+00:00",
   "city": "Berkeley",
   "date": "2027-01-29",
   "end": "5:30 PM",
@@ -3189,7 +3189,7 @@
  "211314": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:50+00:00",
+  "checked_at": "2026-12-14T02:58:06+00:00",
   "city": "Berkeley",
   "date": "2027-02-05",
   "end": "5:30 PM",
@@ -3209,7 +3209,7 @@
  "211364": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:40+00:00",
+  "checked_at": "2026-12-14T02:59:41+00:00",
   "city": "Berkeley",
   "date": "2027-02-12",
   "end": "5:30 PM",
@@ -3229,7 +3229,7 @@
  "211414": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:47+00:00",
+  "checked_at": "2026-12-14T03:00:48+00:00",
   "city": "Berkeley",
   "date": "2027-02-19",
   "end": "5:30 PM",
@@ -3249,7 +3249,7 @@
  "211464": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:48+00:00",
+  "checked_at": "2026-12-14T03:01:49+00:00",
   "city": "Berkeley",
   "date": "2027-02-26",
   "end": "5:30 PM",
@@ -3269,7 +3269,7 @@
  "211514": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:48+00:00",
+  "checked_at": "2026-12-14T03:02:50+00:00",
   "city": "Berkeley",
   "date": "2027-03-05",
   "end": "5:30 PM",
@@ -3289,7 +3289,7 @@
  "211614": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:47:35+00:00",
+  "checked_at": "2026-12-14T02:42:14+00:00",
   "city": "Berkeley",
   "date": "2026-12-07",
   "end": "11:00 AM",
@@ -3309,7 +3309,7 @@
  "211664": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:05+00:00",
+  "checked_at": "2026-12-14T02:45:03+00:00",
   "city": "Berkeley",
   "date": "2026-12-14",
   "end": "11:00 AM",
@@ -3329,7 +3329,7 @@
  "211714": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:53:46+00:00",
+  "checked_at": "2026-12-14T02:47:45+00:00",
   "city": "Berkeley",
   "date": "2026-12-21",
   "end": "11:00 AM",
@@ -3349,7 +3349,7 @@
  "211764": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:06+00:00",
+  "checked_at": "2026-12-14T02:49:06+00:00",
   "city": "Berkeley",
   "date": "2026-12-28",
   "end": "11:00 AM",
@@ -3369,7 +3369,7 @@
  "211814": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:33+00:00",
+  "checked_at": "2026-12-14T02:50:34+00:00",
   "city": "Berkeley",
   "date": "2027-01-04",
   "end": "11:00 AM",
@@ -3389,7 +3389,7 @@
  "211864": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:58:37+00:00",
+  "checked_at": "2026-12-14T02:52:22+00:00",
   "city": "Berkeley",
   "date": "2027-01-11",
   "end": "11:00 AM",
@@ -3409,7 +3409,7 @@
  "211914": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:18+00:00",
+  "checked_at": "2026-12-14T02:54:03+00:00",
   "city": "Berkeley",
   "date": "2027-01-18",
   "end": "11:00 AM",
@@ -3429,7 +3429,7 @@
  "211964": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:02:07+00:00",
+  "checked_at": "2026-12-14T02:55:38+00:00",
   "city": "Berkeley",
   "date": "2027-01-25",
   "end": "11:00 AM",
@@ -3449,7 +3449,7 @@
  "212014": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:50+00:00",
+  "checked_at": "2026-12-14T02:57:05+00:00",
   "city": "Berkeley",
   "date": "2027-02-01",
   "end": "11:00 AM",
@@ -3469,7 +3469,7 @@
  "212064": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:05:40+00:00",
+  "checked_at": "2026-12-14T02:58:40+00:00",
   "city": "Berkeley",
   "date": "2027-02-08",
   "end": "11:00 AM",
@@ -3489,7 +3489,7 @@
  "212114": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:07+00:00",
+  "checked_at": "2026-12-14T03:00:08+00:00",
   "city": "Berkeley",
   "date": "2027-02-15",
   "end": "11:00 AM",
@@ -3509,7 +3509,7 @@
  "212164": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:14+00:00",
+  "checked_at": "2026-12-14T03:01:15+00:00",
   "city": "Berkeley",
   "date": "2027-02-22",
   "end": "11:00 AM",
@@ -3529,7 +3529,7 @@
  "212214": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:15+00:00",
+  "checked_at": "2026-12-14T03:02:16+00:00",
   "city": "Berkeley",
   "date": "2027-03-01",
   "end": "11:00 AM",
@@ -3549,7 +3549,7 @@
  "212264": {
   "category": "In-Person Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:22+00:00",
+  "checked_at": "2026-12-14T03:03:24+00:00",
   "city": "Berkeley",
   "date": "2027-03-08",
   "end": "11:00 AM",
@@ -3569,7 +3569,7 @@
  "212314": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:01:38+00:00",
+  "checked_at": "2026-12-14T02:55:24+00:00",
   "city": "",
   "date": "2027-01-23",
   "end": "4:30 PM",
@@ -3589,7 +3589,7 @@
  "212364": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:36+00:00",
+  "checked_at": "2026-12-14T02:56:52+00:00",
   "city": "",
   "date": "2027-01-30",
   "end": "4:30 PM",
@@ -3609,7 +3609,7 @@
  "212414": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:05:20+00:00",
+  "checked_at": "2026-12-14T02:58:20+00:00",
   "city": "",
   "date": "2027-02-06",
   "end": "4:30 PM",
@@ -3629,7 +3629,7 @@
  "212464": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:54+00:00",
+  "checked_at": "2026-12-14T02:59:54+00:00",
   "city": "",
   "date": "2027-02-13",
   "end": "4:30 PM",
@@ -3649,7 +3649,7 @@
  "212514": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:01+00:00",
+  "checked_at": "2026-12-14T03:01:02+00:00",
   "city": "",
   "date": "2027-02-20",
   "end": "4:30 PM",
@@ -3669,7 +3669,7 @@
  "212564": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:01+00:00",
+  "checked_at": "2026-12-14T03:02:03+00:00",
   "city": "",
   "date": "2027-02-27",
   "end": "4:30 PM",
@@ -3689,7 +3689,7 @@
  "212614": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:01+00:00",
+  "checked_at": "2026-12-14T03:03:03+00:00",
   "city": "",
   "date": "2027-03-06",
   "end": "4:30 PM",
@@ -3709,7 +3709,7 @@
  "212664": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:09+00:00",
+  "checked_at": "2026-12-14T03:04:11+00:00",
   "city": "",
   "date": "2027-03-13",
   "end": "4:30 PM",
@@ -3729,7 +3729,7 @@
  "212714": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:56+00:00",
+  "checked_at": "2026-12-14T03:04:59+00:00",
   "city": "",
   "date": "2027-03-20",
   "end": "4:30 PM",
@@ -3749,7 +3749,7 @@
  "212764": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:12:29+00:00",
+  "checked_at": "2026-12-14T03:05:32+00:00",
   "city": "",
   "date": "2027-03-27",
   "end": "4:30 PM",
@@ -3769,7 +3769,7 @@
  "213114": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:00+00:00",
+  "checked_at": "2026-12-14T02:50:00+00:00",
   "city": "",
   "date": "2026-12-31",
   "end": "2:00 PM",
@@ -3789,7 +3789,7 @@
  "213164": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:34+00:00",
+  "checked_at": "2026-12-14T02:51:35+00:00",
   "city": "",
   "date": "2027-01-07",
   "end": "2:00 PM",
@@ -3809,7 +3809,7 @@
  "213214": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:44+00:00",
+  "checked_at": "2026-12-14T02:53:29+00:00",
   "city": "",
   "date": "2027-01-14",
   "end": "2:00 PM",
@@ -3829,7 +3829,7 @@
  "213264": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:01:05+00:00",
+  "checked_at": "2026-12-14T02:54:50+00:00",
   "city": "",
   "date": "2027-01-21",
   "end": "2:00 PM",
@@ -3849,7 +3849,7 @@
  "213314": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:03+00:00",
+  "checked_at": "2026-12-14T02:56:18+00:00",
   "city": "",
   "date": "2027-01-28",
   "end": "2:00 PM",
@@ -3869,7 +3869,7 @@
  "213364": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:30+00:00",
+  "checked_at": "2026-12-14T02:57:46+00:00",
   "city": "",
   "date": "2027-02-04",
   "end": "2:00 PM",
@@ -3889,7 +3889,7 @@
  "213414": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:20+00:00",
+  "checked_at": "2026-12-14T02:59:21+00:00",
   "city": "",
   "date": "2027-02-11",
   "end": "2:00 PM",
@@ -3909,7 +3909,7 @@
  "213464": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:34+00:00",
+  "checked_at": "2026-12-14T03:00:35+00:00",
   "city": "",
   "date": "2027-02-18",
   "end": "2:00 PM",
@@ -3929,7 +3929,7 @@
  "213514": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:34+00:00",
+  "checked_at": "2026-12-14T03:01:36+00:00",
   "city": "",
   "date": "2027-02-25",
   "end": "2:00 PM",
@@ -3949,7 +3949,7 @@
  "213564": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:35+00:00",
+  "checked_at": "2026-12-14T03:02:36+00:00",
   "city": "",
   "date": "2027-03-04",
   "end": "2:00 PM",
@@ -3969,7 +3969,7 @@
  "213614": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:49+00:00",
+  "checked_at": "2026-12-14T03:03:51+00:00",
   "city": "",
   "date": "2027-03-11",
   "end": "2:00 PM",
@@ -3989,7 +3989,7 @@
  "213664": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:36+00:00",
+  "checked_at": "2026-12-14T03:04:38+00:00",
   "city": "",
   "date": "2027-03-18",
   "end": "2:00 PM",
@@ -4009,7 +4009,7 @@
  "213714": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:12:16+00:00",
+  "checked_at": "2026-12-14T03:05:19+00:00",
   "city": "",
   "date": "2027-03-25",
   "end": "2:00 PM",
@@ -4029,7 +4029,7 @@
  "213769": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:24+00:00",
+  "checked_at": "2026-12-14T02:54:10+00:00",
   "city": "",
   "date": "2027-01-18",
   "end": "4:30 PM",
@@ -4049,7 +4049,7 @@
  "213819": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:51+00:00",
+  "checked_at": "2026-12-14T02:54:37+00:00",
   "city": "",
   "date": "2027-01-20",
   "end": "2:00 PM",
@@ -4069,7 +4069,7 @@
  "213869": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:02:49+00:00",
+  "checked_at": "2026-12-14T02:56:05+00:00",
   "city": "",
   "date": "2027-01-27",
   "end": "2:00 PM",
@@ -4089,7 +4089,7 @@
  "213919": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:17+00:00",
+  "checked_at": "2026-12-14T02:57:32+00:00",
   "city": "",
   "date": "2027-02-03",
   "end": "2:00 PM",
@@ -4109,7 +4109,7 @@
  "213969": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:07+00:00",
+  "checked_at": "2026-12-14T02:59:07+00:00",
   "city": "",
   "date": "2027-02-10",
   "end": "2:00 PM",
@@ -4129,7 +4129,7 @@
  "214019": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:27+00:00",
+  "checked_at": "2026-12-14T03:00:28+00:00",
   "city": "",
   "date": "2027-02-17",
   "end": "2:00 PM",
@@ -4149,7 +4149,7 @@
  "214069": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:28+00:00",
+  "checked_at": "2026-12-14T03:01:29+00:00",
   "city": "",
   "date": "2027-02-24",
   "end": "2:00 PM",
@@ -4169,7 +4169,7 @@
  "214119": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:28+00:00",
+  "checked_at": "2026-12-14T03:02:30+00:00",
   "city": "",
   "date": "2027-03-03",
   "end": "2:00 PM",
@@ -4189,7 +4189,7 @@
  "214169": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:42+00:00",
+  "checked_at": "2026-12-14T03:03:44+00:00",
   "city": "",
   "date": "2027-03-10",
   "end": "2:00 PM",
@@ -4209,7 +4209,7 @@
  "214219": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:29+00:00",
+  "checked_at": "2026-12-14T03:04:32+00:00",
   "city": "",
   "date": "2027-03-17",
   "end": "2:00 PM",
@@ -4229,7 +4229,7 @@
  "214269": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:12:09+00:00",
+  "checked_at": "2026-12-14T03:05:12+00:00",
   "city": "",
   "date": "2027-03-24",
   "end": "2:00 PM",
@@ -4249,7 +4249,7 @@
  "214319": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:12:43+00:00",
+  "checked_at": "2026-12-14T03:05:46+00:00",
   "city": "",
   "date": "2027-03-31",
   "end": "2:00 PM",
@@ -4269,7 +4269,7 @@
  "214569": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:01:45+00:00",
+  "checked_at": "2026-12-14T02:55:31+00:00",
   "city": "",
   "date": "2027-01-23",
   "end": "6:30 PM",
@@ -4289,7 +4289,7 @@
  "214619": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:43+00:00",
+  "checked_at": "2026-12-14T02:56:59+00:00",
   "city": "",
   "date": "2027-01-30",
   "end": "6:30 PM",
@@ -4309,7 +4309,7 @@
  "214669": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:05:26+00:00",
+  "checked_at": "2026-12-14T02:58:26+00:00",
   "city": "",
   "date": "2027-02-06",
   "end": "6:30 PM",
@@ -4329,7 +4329,7 @@
  "214719": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:00+00:00",
+  "checked_at": "2026-12-14T03:00:01+00:00",
   "city": "",
   "date": "2027-02-13",
   "end": "6:30 PM",
@@ -4349,7 +4349,7 @@
  "214769": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:08:07+00:00",
+  "checked_at": "2026-12-14T03:01:09+00:00",
   "city": "",
   "date": "2027-02-20",
   "end": "6:30 PM",
@@ -4369,7 +4369,7 @@
  "214819": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:09:08+00:00",
+  "checked_at": "2026-12-14T03:02:09+00:00",
   "city": "",
   "date": "2027-02-27",
   "end": "6:30 PM",
@@ -4389,7 +4389,7 @@
  "214869": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:10:08+00:00",
+  "checked_at": "2026-12-14T03:03:10+00:00",
   "city": "",
   "date": "2027-03-06",
   "end": "6:30 PM",
@@ -4409,7 +4409,7 @@
  "214919": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:11:15+00:00",
+  "checked_at": "2026-12-14T03:04:18+00:00",
   "city": "",
   "date": "2027-03-13",
   "end": "6:30 PM",
@@ -4429,7 +4429,7 @@
  "214969": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:12:02+00:00",
+  "checked_at": "2026-12-14T03:05:05+00:00",
   "city": "",
   "date": "2027-03-20",
   "end": "6:30 PM",
@@ -4449,7 +4449,7 @@
  "215019": {
   "category": "Virtual Fitness",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:12:36+00:00",
+  "checked_at": "2026-12-14T03:05:39+00:00",
   "city": "",
   "date": "2027-03-27",
   "end": "6:30 PM",
@@ -4488,7 +4488,7 @@
  "215275": {
   "category": "Special Events",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:51:38+00:00",
+  "checked_at": "2026-12-14T02:45:37+00:00",
   "city": "",
   "date": "2026-12-15",
   "end": "8:00 PM",
@@ -4574,7 +4574,7 @@
  "215439": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:47+00:00",
+  "checked_at": "2026-12-14T02:51:49+00:00",
   "city": "Berkeley",
   "date": "2027-01-07",
   "end": "8:45 PM",
@@ -4594,7 +4594,7 @@
  "215489": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:57+00:00",
+  "checked_at": "2026-12-14T02:53:43+00:00",
   "city": "Berkeley",
   "date": "2027-01-14",
   "end": "8:45 PM",
@@ -4614,7 +4614,7 @@
  "215539": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:01:18+00:00",
+  "checked_at": "2026-12-14T02:55:04+00:00",
   "city": "Berkeley",
   "date": "2027-01-21",
   "end": "8:45 PM",
@@ -4634,7 +4634,7 @@
  "215589": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:16+00:00",
+  "checked_at": "2026-12-14T02:56:32+00:00",
   "city": "Berkeley",
   "date": "2027-01-28",
   "end": "8:45 PM",
@@ -4654,7 +4654,7 @@
  "215639": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:43+00:00",
+  "checked_at": "2026-12-14T02:57:59+00:00",
   "city": "Berkeley",
   "date": "2027-02-04",
   "end": "8:45 PM",
@@ -4674,7 +4674,7 @@
  "215689": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:33+00:00",
+  "checked_at": "2026-12-14T02:59:34+00:00",
   "city": "Berkeley",
   "date": "2027-02-11",
   "end": "8:45 PM",
@@ -4694,7 +4694,7 @@
  "215839": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:58:08+00:00",
+  "checked_at": "2026-12-14T02:52:09+00:00",
   "city": "San Francisco",
   "date": "2027-01-09",
   "end": "6:00 PM",
@@ -4714,7 +4714,7 @@
  "215889": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:56:47+00:00",
+  "checked_at": "2026-12-14T02:50:48+00:00",
   "city": "Hayward",
   "date": "2027-01-04",
   "end": "9:30 PM",
@@ -4734,7 +4734,7 @@
  "215939": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:58:50+00:00",
+  "checked_at": "2026-12-14T02:52:36+00:00",
   "city": "Hayward",
   "date": "2027-01-11",
   "end": "9:30 PM",
@@ -4754,7 +4754,7 @@
  "215989": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:31+00:00",
+  "checked_at": "2026-12-14T02:54:17+00:00",
   "city": "Hayward",
   "date": "2027-01-18",
   "end": "9:30 PM",
@@ -4774,7 +4774,7 @@
  "216039": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:02:14+00:00",
+  "checked_at": "2026-12-14T02:55:45+00:00",
   "city": "Hayward",
   "date": "2027-01-25",
   "end": "9:30 PM",
@@ -4794,7 +4794,7 @@
  "216089": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:03:56+00:00",
+  "checked_at": "2026-12-14T02:57:12+00:00",
   "city": "Hayward",
   "date": "2027-02-01",
   "end": "9:30 PM",
@@ -4814,7 +4814,7 @@
  "216139": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:05:46+00:00",
+  "checked_at": "2026-12-14T02:58:47+00:00",
   "city": "Hayward",
   "date": "2027-02-08",
   "end": "9:30 PM",
@@ -4834,7 +4834,7 @@
  "216189": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:07:14+00:00",
+  "checked_at": "2026-12-14T03:00:15+00:00",
   "city": "Hayward",
   "date": "2027-02-15",
   "end": "9:30 PM",
@@ -4854,7 +4854,7 @@
  "216239": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:54:40+00:00",
+  "checked_at": "2026-12-14T02:48:39+00:00",
   "city": "San Jose",
   "date": "2026-12-23",
   "end": "9:00 PM",
@@ -4874,7 +4874,7 @@
  "216289": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:55:53+00:00",
+  "checked_at": "2026-12-14T02:49:54+00:00",
   "city": "San Jose",
   "date": "2026-12-30",
   "end": "9:00 PM",
@@ -4894,7 +4894,7 @@
  "216339": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:57:27+00:00",
+  "checked_at": "2026-12-14T02:51:28+00:00",
   "city": "San Jose",
   "date": "2027-01-06",
   "end": "9:00 PM",
@@ -4914,7 +4914,7 @@
  "216389": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T00:59:37+00:00",
+  "checked_at": "2026-12-14T02:53:23+00:00",
   "city": "San Jose",
   "date": "2027-01-13",
   "end": "9:00 PM",
@@ -4934,7 +4934,7 @@
  "216439": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:00:58+00:00",
+  "checked_at": "2026-12-14T02:54:44+00:00",
   "city": "San Jose",
   "date": "2027-01-20",
   "end": "9:00 PM",
@@ -4954,7 +4954,7 @@
  "216489": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:02:56+00:00",
+  "checked_at": "2026-12-14T02:56:11+00:00",
   "city": "San Jose",
   "date": "2027-01-27",
   "end": "9:00 PM",
@@ -4974,7 +4974,7 @@
  "216539": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:04:23+00:00",
+  "checked_at": "2026-12-14T02:57:39+00:00",
   "city": "San Jose",
   "date": "2027-02-03",
   "end": "9:00 PM",
@@ -4994,7 +4994,7 @@
  "216589": {
   "category": "Adult Wheelchair Basketball",
   "checked": "2026-12-14",
-  "checked_at": "2026-12-14T01:06:13+00:00",
+  "checked_at": "2026-12-14T02:59:14+00:00",
   "city": "San Jose",
   "date": "2027-02-10",
   "end": "9:00 PM",
