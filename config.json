@@ -64,5 +64,17 @@
  },
  "venue_fill": {
   "Youth Varsity Wheelchair Basketball Practice: Santa Rosa": "Santa Rosa Bible Church"
+ },
+ "max_stale_days": 7,
+ "api_get_refresh_minutes": 120,
+ "health": {
+  "notify": "issue",
+  "weekly_note": true,
+  "runs_in_a_row": 4,
+  "slow_run_minutes": 15,
+  "max_page_reads_per_run": 100,
+  "max_page_reads_per_day": 400,
+  "page_reads_per_day_warn": 300,
+  "max_gap_hours": 6
  }
 }
