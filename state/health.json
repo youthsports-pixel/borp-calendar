@@ -1,0 +1,6 @@
+{
+ "open": {},
+ "runs": [
+  {"api":"ok","at":"2026-12-15T23:35:00Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":null,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":458,"status":"ok"}
+ ]
+}
