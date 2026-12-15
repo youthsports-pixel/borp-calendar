@@ -1,0 +1,20 @@
+{
+ "status": "ok",
+ "changed": true,
+ "problem": "",
+ "fix": "",
+ "key": "",
+ "long_titles": [],
+ "warnings": [
+  "The Neon API search stopped giving usable dates and times, so the robot looks each event up one by one. That works, but the search format needs a look."
+ ],
+ "health": {
+  "notify": "issue",
+  "weekly_note": true,
+  "runs_in_a_row": 4,
+  "new": [],
+  "closed": [],
+  "page_reads_24h": 0,
+  "open": []
+ }
+}

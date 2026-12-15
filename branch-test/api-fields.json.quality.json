@@ -1,0 +1,39 @@
+{
+ "api": "ok",
+ "mode": "search",
+ "why_mode": "",
+ "run": "2026-12-15T22:41:06Z",
+ "rows": 239,
+ "events": 239,
+ "unusable": 0,
+ "fixed_by_get": 239,
+ "extra_gets": 239,
+ "missing": {
+  "date": 0,
+  "start": 239,
+  "end": 239
+ },
+ "shapes": {
+  "start_time": {
+   "99:99:99 AA Aaaaaaa Aaaa - Aaa A": 239
+  },
+  "end_time": {
+   "99:99:99 AA Aaaaaaa Aaaa - Aaa A": 239
+  }
+ },
+ "row_keys": [
+  "Address Line 1",
+  "City",
+  "Event Archive",
+  "Event Category Name",
+  "Event End Date",
+  "Event End Time",
+  "Event ID",
+  "Event Location Name",
+  "Event Name",
+  "Event Start Date",
+  "Event Start Time",
+  "Event Web Publish",
+  "Zip Code"
+ ]
+}
