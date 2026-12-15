@@ -76,6 +76,12 @@ jobs:
           done
           echo "::error::Push still rejected after 3 tries. The next run will build it again."
           exit 1
+      - name: Robot health note for Raph (a GitHub issue, never an email to Molly)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -I tools/health_issue.py run-result.json "$RUN_URL"
       - name: Close the GitHub issue when runs work again
         if: steps.run.outcome == 'success'
         env:

@@ -15,6 +15,9 @@ Where each field comes from (Dec 2026, Raph: "staff only ever edit Neon"):
   hide                       sheet "Show on public calendar?" = No
 A Neon event that is not on the sheet is shown with Neon's own details. The update does not pause.
 Stops (exit 1) if more than config "max_unreadable_share" of sessions cannot be read from Neon.
+Details that could not be confirmed with Neon for more than config "max_stale_days" (default 7) are not
+used: the event then shows "See the event page" instead of a time that may be out of date.
+Writes OUT_DIR/neon-build-summary.json (which events have no details or are on their last good details).
 Never stores or shows a link (Zoom links are only for people who registered).
 """
 import datetime, json, os, re, sys
@@ -22,9 +25,14 @@ import datetime, json, os, re, sys
 MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
 LINK = re.compile(r'https?://|www\.|zoom\.us', re.I)
 
+NOW = datetime.datetime.now(datetime.timezone.utc)
+
 def args():
     a = sys.argv[1:]
     data_dir = None
+    if '--now' in a:  # tests only: pretend it is this time (ISO, UTC)
+        global NOW
+        i = a.index('--now'); NOW = datetime.datetime.fromisoformat(a[i + 1].replace('Z', '+00:00')); del a[i:i + 2]
     if '--data' in a:
         i = a.index('--data'); data_dir = a[i + 1]; del a[i:i + 2]
     return a[0], a[1], a[2], a[3], a[4], [tuple(int(v) for v in x.split('-')) for x in a[5:]], data_dir
@@ -67,6 +75,13 @@ def title_flags(raw):
         t = t[:m.start()]
     return t.strip(), flag, ostart, oend
 
+def confirmed_at(det):
+    """When these details were last read from Neon and found good (UTC). None if unknown."""
+    v = det.get('api_run') if det.get('style') == 'api' else (det.get('checked_at') or det.get('checked'))
+    try: at = datetime.datetime.fromisoformat((v or '').replace('Z', '+00:00'))
+    except ValueError: return None
+    return at if at.tzinfo else at.replace(tzinfo=datetime.timezone.utc)
+
 def norm_street(s):
     s = re.sub(r'[^a-z0-9 ]', '', (s or '').lower())
     s = re.sub(r'\b(street|st)\b', 'st', s); s = re.sub(r'\b(avenue|ave)\b', 'ave', s)
@@ -84,8 +99,10 @@ def main():
     catmap = cfg['category_groups']; online_cats = set(cfg.get('online_categories', []))
     who_source = cfg.get('who_source', 'sheet')
     report = {k: [] for k in ('LEFT OFF', 'NEW IN NEON (not on the sheet)', 'NEON DIFFERS FROM THE SHEET',
-                              'CATEGORY NOT IN THE MAP', 'COULD NOT READ FROM NEON', 'DATE MISMATCH', 'CANCELED', 'CLOSED',
+                              'CATEGORY NOT IN THE MAP', 'COULD NOT READ FROM NEON', 'USING LAST GOOD DETAILS', 'DATE MISMATCH', 'CANCELED', 'CLOSED',
                               'ONE-DAY TIME FROM THE TITLE')}
+    max_stale = float(cfg.get('max_stale_days', 7))
+    summary = {'no_details': [], 'last_good': []}  # for the robot health checks (run.py, tools/health.py)
     P, P_index, M_out = [], {}, []
     total = unreadable = 0
     def entry(row):
@@ -124,10 +141,25 @@ def main():
                     det['date'] = '%04d-%02d-%02d' % (y, m, day)
                 else:
                     ok = False; det['why'] = 'this day is not on its Neon event page'
+            iso_day = '%04d-%02d-%02d' % (y, m, day)
+            at = confirmed_at(det) if ok else None
+            days = (NOW - at).total_seconds() / 86400 if at else None
+            if ok and days is not None and days > max_stale:
+                # Too old to trust, whatever the reason: never show a time that may be out of date.
+                ok = False; det['why'] = 'its details could not be confirmed with Neon for more than %g days' % max_stale
+            elif ok and det.get('refresh_failed'):
+                # Neon could not be re-read for this event, so these are its last good details.
+                if days is None:
+                    ok = False; det['why'] = 'its details could not be confirmed with Neon'
+                else:
+                    report['USING LAST GOOD DETAILS'].append('%s: Neon could not be re-read (%s). Showing the details last confirmed %s.'
+                                                             % (label, det['refresh_failed'], at.strftime('%b %d')))
+                    summary['last_good'].append({'id': eid, 'label': label, 'day': iso_day})
             if not ok:
                 unreadable += 1
                 det = {'why': det.get('why')}
                 report['COULD NOT READ FROM NEON'].append('%s, %s' % (label, det.get('why') or 'not read yet'))
+                summary['no_details'].append({'id': eid, 'label': label, 'day': iso_day})
             elif det.get('date') and not (det['date'] <= '%04d-%02d-%02d' % (y, m, day) <= (det.get('end_date') or det['date'])):
                 report['DATE MISMATCH'].append('%s: calendar day vs event page %s' % (label, det['date']))
             # sheet values (override list and fallback)
@@ -208,6 +240,8 @@ def main():
     for k, v in report.items():
         lines += [k] + (['  ' + x for x in v] or ['  none']) + ['']
     open(os.path.join(out_dir, 'neon-build-report.txt'), 'w').write('\n'.join(lines) + '\n')
+    summary.update(total=total, unreadable=unreadable)
+    json.dump(summary, open(os.path.join(out_dir, 'neon-build-summary.json'), 'w'), indent=1)
     print('\n'.join(lines))
     if share > cfg.get('max_unreadable_share', 0.2):
         raise SystemExit('UNREADABLE: %d of %d sessions (%d%%) could not be read from Neon. That usually means Neon changed its event pages.'

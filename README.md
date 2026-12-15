@@ -40,7 +40,12 @@ The event sheet is now an override list. It is not needed for new events.
    - The API user has Read Event plus Reports > View Report and Include Event Reports (needed for search).
    - Secrets `NEON_ORG_ID` and `NEON_API_KEY` reach the run as environment variables only. The key is never printed, logged or saved.
    - If the API fails or the secrets are missing, the run reads the event pages instead, says so in the report, and keeps going.
+   - If a search row has no usable date or time, that one event is looked up on its own (`GET /events/{id}`, kept for 2 hours). If that has none either, nothing is saved for it and its last good details stay.
+   - If a third or more of all events change date or time in one run, that is treated as a Neon format or time zone change, not real edits. Nothing from the API is saved that run, so a wrong time is never published.
 3. Any event on the public calendar that this run's API search did not return (next-gen events, new ones too, or all of them if the API failed): read the public Neon event page (no login). There is no fixed list of IDs. Results are kept in `cache/neon-details.json` by event ID. Each page is read again at least once a day, or right away if its title changes, with a pause between pages. A page that could not be read is tried again every 3 hours, not every run.
+   - Page limit: at most 100 pages a run and 400 in any 24 hours (`health` settings). New events go first. Whatever does not fit waits for the next run.
+   - An event the API covered before waits 3 hours after its last API answer before its page is read, so a short API hiccup loads no pages.
+   - A page that suddenly cannot be read never wipes good details. The last good details stay for up to `max_stale_days` (7), then the event shows "See the event page".
    - Older Neon events hold their details in the page.
    - Newer events open in the Neon Events app. Those are opened in Chrome (Playwright) and read from the page.
    - The reader never keeps the summary, the description, the Virtual Meeting URL, or any link.
@@ -56,6 +61,30 @@ If any of these happen, nothing is replaced. borp.org keeps the last good versio
 - A Neon title has a one-day time that cannot be read, or ends before it starts.
 - The event sheet's header row changed.
 - Any test fails.
+
+## Robot health (problems that do not stop a run)
+
+A run can pass every test and still be unhealthy. From Dec 12 to 15, 2026 every run passed, but the Neon API answers had become unusable, so every run re-read all 240 event pages (about 3,500 page loads a day instead of about 50), runs took 31 minutes instead of 5, and three events lost their time and place. Nothing alerted anyone.
+
+Now every run reports its numbers to `tools/health.py`, which keeps the last 8 days in `state/health.json` and checks:
+
+| Check | Opens when |
+| --- | --- |
+| `api` | The Neon API data was not usable on 4 runs in a row |
+| `slow` | 4 runs in a row took longer than 15 minutes |
+| `blank` | The same upcoming event had no details from Neon on 4 runs in a row |
+| `last-good` | An upcoming event was on its last good details on 4 runs in a row |
+| `pages` | More than 300 Neon pages were loaded in 24 hours |
+| `gap` | No run for more than 6 hours |
+
+A problem closes after 4 good runs in a row. None of this stops an update, and none of it emails Molly.
+
+- **Who hears:** one GitHub issue with the label `calendar-health`, written for Raph. It gets one comment if another problem opens, and closes itself when all is well. To get these by email, watch this repo on GitHub (Watch, Custom, Issues).
+- **Monday email:** open problems are also listed under "Notes for Raph" (`health.weekly_note`).
+- **Each run's report** ends with a "ROBOT HEALTH" line: how long the update took and how many Neon pages were loaded in the last 24 hours.
+- A crash in `run.py` is now a normal stop (report, alert, GitHub issue) instead of a silent failed run.
+
+Tests for all of this, with a faked Neon and no network: `python3 -I tests/test_robot.py`.
 
 ## Alerts
 
@@ -74,6 +103,9 @@ To test alerts without emailing Molly: Actions tab, "Send test alert", "Run work
 - `title_aliases`: Neon title to the event sheet's name, when they differ.
 - `max_unreadable_share`: default 0.2. `max_drop_ratio`: default 0.5. `months_ahead`: default 1.
 - `neon_detail_pause_seconds`: pause between Neon event pages. Default 6. Neon blocks fast page loads.
+- `max_stale_days`: how long an event may show its last good details when Neon cannot be re-read. Default 7.
+- `api_get_refresh_minutes`: how long a single event lookup from the API is kept. Default 120.
+- `health`: `notify` (`issue` or `weekly`), `weekly_note`, `runs_in_a_row` (4), `slow_run_minutes` (15), `max_page_reads_per_run` (100), `max_page_reads_per_day` (400), `page_reads_per_day_warn` (300), `max_gap_hours` (6).
 
 ## Run it now
 
@@ -99,10 +131,13 @@ Preview without WordPress: https://youthsports-pixel.github.io/borp-calendar/
 - `tools/build_from_neon.py`: builds the calendar data from Neon plus the sheet overrides
 - `tools/sheet_to_programs.py`: reads the Events tab
 - `tools/send_alert.py`: the email alert (one per problem)
+- `tools/health.py`: robot health checks and the Neon page limit
+- `tools/health_issue.py`: the GitHub issue for Raph when a health check is open
 - `tools/make_loader.py`: makes the WordPress snippet that loads the data file
 - `builder/`: the Nov 2026 builder (used when `source` is `sheet`, and for the fixture test)
 - `tests/test_live.py`: the tests every run must pass
 - `tests/test_fixture.py`: proves the loader version matches the Nov 23 calendar exactly
+- `tests/test_robot.py`: the robot's own guards, with a faked Neon (no network)
 - `alerts/`: the Apps Script and its setup steps
 - `sop/`: SOP 1 for staff (also in the Website calendar project)
 

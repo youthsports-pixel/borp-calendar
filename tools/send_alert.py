@@ -16,6 +16,8 @@ held the same way and sent by the first good run at or after 7 AM.
 Weekly warnings email: warnings never stop an update. Each run remembers them in the state file, and the
 first run on Monday at or after 9 AM Pacific emails Molly a list of what was seen in the last 7 days
 (event titles to shorten in Neon, plus notes for Raph). No warnings that week, no email.
+Robot health problems (run-result.json "health", from tools/health.py) are added to those notes for Raph,
+so the Monday email mentions them. They never send an email of their own from here.
 If the secrets are not set, it does nothing and says so.
 """
 import datetime, json, os, sys, urllib.request
@@ -120,6 +122,8 @@ for w in result.get('warnings', []):
     if w.startswith('Event title too long') or 'grid switched to the day list' in w:
         continue  # covered by the named titles
     seen['note:' + w] = today.isoformat()
+for p in ((result.get('health') or {}).get('open', []) if (result.get('health') or {}).get('weekly_note') else []):
+    if p.get('weekly'): seen['note:Robot health: ' + p['weekly']] = today.isoformat()
 week_ago = (today - datetime.timedelta(days=7)).isoformat()
 if now.weekday() == WEEKLY_DAY and now.hour >= WEEKLY_HOUR and not quiet_hours(now) and state.get('weekly_sent') != today.isoformat():
     titles = sorted(k[6:] for k, d in seen.items() if k.startswith('title:') and d >= week_ago)

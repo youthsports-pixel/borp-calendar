@@ -27,6 +27,8 @@ jobs:
         run: |
           pip install playwright==1.49.1
           npm install --prefix .cache axe-core@4.10.2
+      - name: Robot tests (no network, no secrets)
+        run: python3 -I tests/test_robot.py
       - name: Dry run against the current live data
         id: run
         continue-on-error: true

@@ -2,13 +2,23 @@
 """Read each session's details from its public Neon event page (no login) and keep them in a cache.
 
 Usage: python3 -I tools/neon_details.py CACHE.json NEON-MONTH.json [NEON-MONTH.json ...]
-       [--pause SECONDS] [--max-new N] [--no-browser]
+       [--pause SECONDS] [--max-reads N] [--no-browser]
 
 Reads an event page when the event is new, its title changed, or it was last read on an earlier day
 (so time and place edits come through at least daily). A page that could not be read last time is
 tried again only every --retry-hours hours (default 3), since runs are every 30 minutes. Events read from
 the Neon API in this run (--skip-api-run RUN) are skipped. Pauses between fetches.
-Prints one JSON line: {"fetched": n, "unreadable": [...], "cached": n}
+Prints one JSON line: {"fetched": n, "wanted": n, "left_for_later": n, "kept_last_good": [...], "unreadable": [...], "cached": n}
+
+Dec 15, 2026 guards (after four days of every page being re-read on every run):
+- No page is loaded twice within --retry-hours, unless its title changed.
+- An event the API covered before but not in this run waits --retry-hours after its last API answer
+  before its page is read, so a short API hiccup costs no page loads at all.
+- At most --max-reads pages a run (run.py passes what is left of the daily limit). New events go
+  first, then changed titles, then retries, then the oldest details. The rest wait for the next run.
+- A page that suddenly cannot be read never wipes good details: the last good details stay, marked
+  with stale_since, refresh_failed and tried_at. tools/build_from_neon.py stops using them after
+  config "max_stale_days".
 
 What it keeps per event ID (public information only):
   title, date, start, end, category, street, city, zip, online, style, ok, why
@@ -168,7 +178,8 @@ def main():
         if name in args:
             i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
         return default
-    pause = float(opt('--pause', '6')); max_new = int(opt('--max-new', '400'))
+    pause = float(opt('--pause', '6'))
+    max_reads = int(opt('--max-reads', opt('--max-new', '400')))
     skip_run = opt('--skip-api-run', '')
     retry_hours = float(opt('--retry-hours', '3'))
     no_browser = '--no-browser' in args
@@ -183,27 +194,45 @@ def main():
             day, ti, eid = tok.split(':'); want[eid] = d['titles'][int(ti)]
     today = datetime.date.today().isoformat()
     now = datetime.datetime.now(datetime.timezone.utc)
+    def when(v):
+        try: at = datetime.datetime.fromisoformat((v or '').replace('Z', '+00:00'))
+        except ValueError: return None
+        return at if at.tzinfo else at.replace(tzinfo=datetime.timezone.utc)
+    def hours_since(c, *keys):
+        """Hours since the newest of these time stamps on a cache entry. None if it has none."""
+        ats = [t for t in (when(c.get(k)) for k in keys) if t]
+        return (now - max(ats)).total_seconds() / 3600 if ats else None
     def tried_recently(c):
-        try: at = datetime.datetime.fromisoformat(c.get('checked_at') or '')
-        except ValueError: return False
-        return now - at < datetime.timedelta(hours=retry_hours)
+        h = hours_since(c, 'checked_at', 'tried_at')
+        return h is not None and h < retry_hours
     def needs_read(e, title):
+        """Why this event's page should be read now ('' = it should not). The order is the priority."""
         c = cache.get(e)
-        if c is None: return True
-        if not c.get('ok'):
+        if c is None: return 'new'
+        if c.get('style') == 'api' and c.get('ok') and not c.get('refresh_failed'):
+            # Read from the Neon API in this run: done.
+            if skip_run and c.get('api_run') == skip_run: return ''
+            if c.get('neon_title') != title: return 'title'
+            # The search did not return it, the API failed, or its answer was unusable this run:
+            # fall back to its public page, but only once the API details are retry_hours old.
+            h = hours_since(c, 'api_run')
+            return 'api-missed' if (h is None or h >= retry_hours) and not tried_recently(c) else ''
+        if not c.get('ok') or c.get('refresh_failed'):
             # Could not be read last time (for example Explore More Clinic): try again right away
             # if its title changed, otherwise only every retry_hours hours.
-            return c.get('neon_title') != title or not tried_recently(c)
-        if c.get('style') == 'api':
-            # Read from the Neon API in this run: done. Otherwise (the search did not return it,
-            # or the API failed this run) fall back to its public page right away.
-            return not (skip_run and c.get('api_run') == skip_run)
-        if c.get('neon_title') != title: return True
+            return 'retry' if (c.get('neon_title') != title or not tried_recently(c)) else ''
+        if c.get('neon_title') != title: return 'title'
+        if tried_recently(c): return ''
         # Dec 9, 2026 fix: time and place edits in Neon keep the same title, so every page is
         # read again once a day (next-gen pages always; legacy pages when the API did not run).
-        return c.get('checked') != today
-    todo = [e for e, title in want.items() if needs_read(e, title)]
-    todo = todo[:max_new]
+        return 'daily' if c.get('checked') != today else ''
+    order = ['new', 'title', 'retry', 'api-missed', 'daily']
+    todo = [(order.index(w), hours_since(cache.get(e) or {}, 'checked_at', 'tried_at', 'api_run') or 0, e)
+            for e, w in ((e, needs_read(e, title)) for e, title in want.items()) if w]
+    todo.sort(key=lambda x: (x[0], -x[1]))
+    wanted = len(todo)
+    todo = [e for _, _, e in todo][:max(0, max_reads)]
+    kept = []
     fetched, browser, pw = 0, None, None
     for i, eid in enumerate(todo):
         if i: time.sleep(pause)
@@ -228,9 +257,18 @@ def main():
         if rec and not ok:
             missing = [k for k in need if not rec.get(k)]
             why = 'missing ' + ', '.join(missing)
-        entry = dict(rec or {}); entry.update(neon_title=want[eid], ok=ok, why='' if ok else why,
-                                               checked=datetime.date.today().isoformat(),
-                                               checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'))
+        stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+        old = cache.get(eid) or {}
+        if not ok and old.get('ok'):
+            # Keep the last good details: a page that suddenly cannot be read is a reading problem,
+            # not a real change. checked, checked_at and api_run keep the time of the last GOOD read.
+            entry = dict(old)
+            entry.update(neon_title=want[eid], tried_at=stamp, refresh_failed=why or 'could not be read')
+            entry.setdefault('stale_since', stamp)
+            kept.append(eid)
+        else:
+            entry = dict(rec or {}); entry.update(neon_title=want[eid], ok=ok, why='' if ok else why,
+                                                   checked=datetime.date.today().isoformat(), checked_at=stamp)
         cache[eid] = entry; fetched += 1
         if fetched % 10 == 0:
             json.dump(cache, open(cache_path, 'w'), indent=1, sort_keys=True)
@@ -238,7 +276,9 @@ def main():
         browser.close(); pw.stop()
     json.dump(cache, open(cache_path, 'w'), indent=1, sort_keys=True)
     unreadable = sorted(e for e in want if not cache.get(e, {}).get('ok'))
-    print(json.dumps({'fetched': fetched, 'cached': len(want) - len([e for e in want if e not in cache]),
+    stale = sorted(e for e in want if cache.get(e, {}).get('ok') and cache[e].get('refresh_failed'))
+    print(json.dumps({'fetched': fetched, 'wanted': wanted, 'left_for_later': wanted - fetched, 'kept_last_good': sorted(kept),
+                      'stale': stale, 'cached': len(want) - len([e for e in want if e not in cache]),
                       'sessions_ids': len(want), 'unreadable': unreadable}))
 
 if __name__ == '__main__':

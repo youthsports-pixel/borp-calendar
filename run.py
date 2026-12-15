@@ -9,6 +9,11 @@
    If anything fails, nothing is replaced and the site keeps the last good version.
 
 Writes run-result.json (status, plain-words problem and fix, for the email alert) and run-report.txt.
+
+Robot health (Dec 15, 2026): a run that passes can still be unhealthy (unusable API answers, far too many
+Neon page loads, slow runs, events with no details). Every run reports its numbers to tools/health.py,
+which keeps state/health.json, limits Neon page loads per run and per day, and lists what is off in
+run-result.json "health". None of that ever stops an update or emails Molly.
 Usage: python3 -I run.py [--dry-run] [--months YYYY-MM,YYYY-MM] [--out FILE]
   --out FILE  write the new data to FILE instead of the live file (implies --dry-run)
 """
@@ -20,6 +25,12 @@ CFG = json.load(open(os.path.join(HERE, 'config.json')))
 PY = [sys.executable, '-I']
 UA = {'User-Agent': 'borp-calendar-builder (public event calendar rebuild)'}
 report, result = [], {'status': 'stopped', 'changed': False, 'problem': '', 'fix': '', 'key': ''}
+T0 = time.time()
+DRY = '--dry-run' in sys.argv or '--out' in sys.argv
+HEALTH_STATE = os.path.join(HERE, 'state/health.json')
+# What this run tells the health checks. None = the run did not get that far.
+facts = {'api': None, 'api_note': '', 'page_reads': None, 'page_left': 0, 'no_details': None, 'last_good': None}
+notes_for_raph = []  # go into the Monday email's "Notes for Raph", always in the same words
 
 def say(x):
     print(x); report.append(x)
@@ -32,7 +43,31 @@ def stop(key, problem, fix):
     say('Nothing was changed. borp.org keeps showing the last good version.')
     finish(1)
 
+def health_check():
+    """Report this run to tools/health.py and put what it finds into the report and run-result.json."""
+    facts.update(at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 secs=round(time.time() - T0), status=result['status'])
+    fpath = os.path.join(HERE, 'run-facts.json')
+    json.dump(facts, open(fpath, 'w'), indent=1)
+    state = HEALTH_STATE
+    if DRY:  # a dry run or branch test looks at the health state but never changes it
+        state = os.path.join(tempfile.mkdtemp(prefix='borp-health-'), 'health.json')
+        if os.path.exists(HEALTH_STATE): shutil.copy(HEALTH_STATE, state)
+    code, txt = run(PY + ['tools/health.py', fpath, state, 'config.json'])
+    h = json.loads(last(txt))
+    result['health'] = h
+    say('')
+    took = '%d min %02d s' % divmod(facts['secs'], 60)
+    if h['open']:
+        say('ROBOT HEALTH: needs a look. This is not a stop, and the website is fine. (This update took %s. Neon pages loaded in the last 24 hours: %d.)' % (took, h['page_reads_24h']))
+        for it in h['open']: say('  - ' + it['text'] + (' (Fine again on this update. This closes after %d good updates in a row.)' % h['runs_in_a_row'] if it.get('recovering') else ''))
+    else:
+        say('ROBOT HEALTH: normal. This update took %s. Neon pages loaded in the last 24 hours: %d.' % (took, h['page_reads_24h']))
+
 def finish(code):
+    try: health_check()
+    except Exception as ex:  # the health checks must never break an update
+        say('NOTE: the robot health check could not run (%s). The update itself is not affected.' % type(ex).__name__)
     json.dump(result, open(os.path.join(HERE, 'run-result.json'), 'w'), indent=1)
     open(os.path.join(HERE, 'run-report.txt'), 'w').write('\n'.join(report) + '\n')
     sys.exit(code)
@@ -45,7 +80,7 @@ def get(url, what, tries=3):
         except Exception as ex:
             err = ex; time.sleep(30 * (i + 1))
     stop('read-' + what.split()[-1].lower(), 'The update could not open %s (%s).' % (what, type(err).__name__),
-         'Usually nothing. %s may have been down for a moment. The next update tries again. If this email repeats for a day, tell Raph.' % what[0].upper() + what[1:])
+         'Usually nothing. %s may have been down for a moment. The next update tries again. If this email repeats for a day, tell Raph.' % (what[0].upper() + what[1:]))
 
 def run(cmd, env=None):
     p = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True, env=env)
@@ -54,8 +89,17 @@ def run(cmd, env=None):
 def last(txt):
     return (txt.strip().splitlines() or [''])[-1]
 
+def api_detail(api):
+    """What was missing in the API answer: counts and value shapes only, never values."""
+    parts = []
+    m = api.get('missing') or {}
+    if any(m.values()): parts.append('missing: ' + ', '.join('%s on %d' % (k, v) for k, v in m.items() if v))
+    for f, sh in (api.get('shapes') or {}).items():
+        parts.append('"%s" looks like %s' % (f, ', '.join('%s (%d times)' % kv for kv in sh.items())))
+    return '; '.join(parts)
+
 def main():
-    dry = '--dry-run' in sys.argv or '--out' in sys.argv
+    dry = DRY
     out_file = os.path.abspath(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else None
     now = datetime.datetime.now(ZoneInfo('America/Los_Angeles'))
     if '--months' in sys.argv:
@@ -107,6 +151,7 @@ def main():
             shutil.copy(cache, os.path.join(work, 'page-cache-before.json'))
         # legacy events: Neon API v2, every run. If it fails or the secrets are missing, read pages instead.
         api_cmd = PY + ['tools/neon_api.py', cache] + ['%04d-%02d' % x for x in ym]
+        api_cmd += ['--get-refresh-minutes', str(CFG.get('api_get_refresh_minutes', 120))]
         if dbg: api_cmd += ['--fields-out', os.path.join(HERE, dbg, 'api-fields.json')]
         api_cmd += ['--calendar'] + month_files
         code, txt = run(api_cmd)
@@ -114,22 +159,55 @@ def main():
         except ValueError: api = {'api': 'failed', 'why': 'no answer'}
         skip = []
         if code == 0 and api.get('api') == 'ok':
-            say('Neon API: %d legacy events read by search (%d event lookups for fields the search does not offer).' % (api['events'], api['extra_gets']))
+            rows, good, bad, fixed = api.get('rows', api['events']), api['events'], api.get('unusable', 0), api.get('fixed_by_get', 0)
+            say('Neon API: %d legacy events read by search (%d single event lookups).' % (good, api['extra_gets']))
             skip = ['--skip-api-run', api['run']]
+            facts['api'] = 'ok'
+            if fixed:
+                say('NOTE: %d events had no usable date or time in the API search answer, so each was looked up on its own and is fine (%s).' % (fixed, api_detail(api)))
+                if fixed > max(2, 0.1 * rows):
+                    notes_for_raph.append('The Neon API search stopped giving usable dates and times, so the robot looks each event up one by one. That works, but the search format needs a look.')
+            if bad:
+                say('NOTE: the Neon API answered, but %d of %d events had no usable date or time (%s). Nothing was saved for them: their last good details are kept, and their public pages are read within the page limit.' % (bad, rows, api_detail(api)))
+                if bad > max(2, 0.1 * rows):
+                    # Dec 12 to 15, 2026: this was every event, and nothing said so.
+                    facts['api'] = 'partial' if good else 'unusable'
+                    facts['api_note'] = '%d of %d events had no usable date or time' % (bad, rows)
+                    result['api_fallback'] = facts['api_note']
         else:
             note = 'the API secrets are not set' if api.get('api') == 'no-secrets' else (api.get('why') or 'it failed')
-            say('NOTE: Neon API not used this run (%s). Event pages were read instead. Edits still come through, at least once a day.' % note)
+            say('NOTE: Neon API not used this run (%s). Event pages are read instead, within the page limit. Edits still come through, about once a day.' % note)
             result['api_fallback'] = note
+            facts['api'] = api.get('api') if api.get('api') in ('no-secrets', 'suspect') else 'failed'
+            facts['api_note'] = note
         if dbg:
             code2, txt2 = run(PY + ['tools/compare_api_pages.py', os.path.join(work, 'page-cache-before.json'), cache] + month_files)
             open(os.path.join(HERE, dbg, 'api-vs-page.txt'), 'w').write(txt2 + '\n')
-        code, txt = run(PY + ['tools/neon_details.py', cache] + month_files + ['--pause', str(CFG['neon_detail_pause_seconds'])] + skip)
+        # Page limit: at most so many Neon pages this run and in any 24 hours (tools/health.py).
+        code, txt = run(PY + ['tools/health.py', '--budget', HEALTH_STATE, 'config.json'])
+        try: bud = json.loads(last(txt)); max_reads = int(bud['max_reads'])
+        except (ValueError, KeyError, TypeError): bud, max_reads = {}, 100  # never unlimited
+        code, txt = run(PY + ['tools/neon_details.py', cache] + month_files + ['--pause', str(CFG['neon_detail_pause_seconds']),
+                                                                                '--max-reads', str(max_reads)] + skip)
         if code:
             stop('neon-details-crash', 'Reading the Neon event pages failed: ' + last(txt), 'Tell Raph. This needs a fix in the calendar code.')
         say('Neon event pages: ' + last(txt))
+        try:
+            pages = json.loads(last(txt))
+            facts['page_reads'], facts['page_left'] = pages['fetched'], pages.get('left_for_later', 0)
+            if facts['page_left']:
+                say('NOTE: %d Neon pages were left for a later run (limit this run: %d; loaded in the last 24 hours: %s of %s). The calendar keeps their last good details meanwhile.'
+                    % (facts['page_left'], max_reads, bud.get('used_24h', '?'), bud.get('day_limit', '?')))
+        except (ValueError, KeyError, TypeError):
+            pass
         code, txt = run(PY + ['tools/build_from_neon.py', 'config.json', cache, os.path.join(data, 'programs.json'),
                               os.path.join(data, 'oneoffs.json'), out, '--data', data] + ['%04d-%02d' % x for x in ym])
         say(''); say(txt)
+        try:
+            summary = json.load(open(os.path.join(out, 'neon-build-summary.json')))
+            facts['no_details'], facts['last_good'] = summary['no_details'], summary['last_good']
+        except (OSError, ValueError, KeyError):
+            pass
         if code:
             msg = last(txt)
             if msg.startswith('UNREADABLE'):
@@ -171,7 +249,7 @@ def main():
     # warnings never stop the update; they are collected for the weekly email (tools/send_alert.py)
     lines = txt.splitlines()
     result['long_titles'] = [l.split('::', 2)[2] for l in lines if l.startswith('::warning title=Event title too long::')]
-    result['warnings'] = [l.split('::', 2)[2] for l in lines if l.startswith('::warning title=Calendar warning::')]
+    result['warnings'] = [l.split('::', 2)[2] for l in lines if l.startswith('::warning title=Calendar warning::')] + notes_for_raph
     if code:
         stop('tests', 'A calendar test failed, so the update was not published.', 'Tell Raph. The report lists which test failed.')
 
@@ -221,4 +299,10 @@ def diff(old, new):
     return '\n'.join(out) or '  (no session changes)'
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as ex:
+        # A crash used to leave no run-result.json, so no alert and no report. Now it is a normal stop.
+        import traceback
+        say(traceback.format_exc(limit=4))
+        stop('crash', 'The update crashed (%s).' % type(ex).__name__, 'Tell Raph. This needs a fix in the calendar code.')
