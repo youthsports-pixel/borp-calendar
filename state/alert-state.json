@@ -3,5 +3,5 @@
  "warnings_seen": {
   "note:The Neon API search stopped giving usable dates and times, so the robot looks each event up one by one. That works, but the search format needs a look.": "2026-12-21"
  },
- "weekly_sent": "2026-12-14"
+ "weekly_sent": "2026-12-21"
 }
