@@ -20,6 +20,11 @@ Prints one JSON line: {"api": "ok", "rows": n, "events": n, "unusable": n, "fixe
   details. (Before, the unusable answer replaced them, and every run then re-read every event page.)
   The JSON line counts what was missing and shows the SHAPE of the raw values (digits as 9, letters as a or A),
   never the values, so a changed Neon format can be seen in the report.
+- Dec 17, 2026: since Dec 12 the search gives times with a time zone label ('09:30:00 AM Pacific Time - Los Angeles').
+  A label that plainly means Pacific time is read (see PACIFIC). Any other label is not: that event is looked
+  up on its own, as above. And if the labelled times differ from the last good details on a third of all
+  events at once, none of them is trusted that run: every event is looked up on its own instead.
+  The JSON line names the labels seen ("zones") and how the labelled times compared ("zone_check").
 - If the API user may not search (HTTP 403), each event on the public calendar is read with GET /events/{id}
   instead, every run (about 150 calls, at most 4 a second). Next-gen events are skipped (not in the API).
 - Rate limits: events/search one request at a time; other calls at most 5 a second. On 429: back off and retry.
@@ -105,18 +110,46 @@ def pick(names, candidates):
         if norm(c) in by: return by[norm(c)]
     return None
 
-def clean_time(t):
-    """'09:30 AM', '9:30 am', '09:30:00', '21:30', '09:30:00.000', '2026-12-19T09:30:00', '9:30 AM PST' -> '9:30 AM'.
-    A time with a UTC offset or a Z is not read: the right Pacific time would be a guess."""
+# Dec 17, 2026: since Dec 12 Neon's search gives times followed by a time zone label, like
+# '09:30:00 AM Pacific Time - Los Angeles'. Only a label that plainly means Pacific time is read.
+# Any other label (another zone, or words we do not know) makes the time unusable, so that event is
+# looked up on its own instead: the right Pacific time would be a guess.
+PACIFIC = re.compile(r'^(?:\(?(?:gmt|utc) ?-0?[78](?::?00)?\)? ?)?'
+                     r'(?:pacific(?: (?:standard |daylight )?time)?(?: \(us (?:&|and) canada\))?(?: - los angeles)?'
+                     r'|america/los angeles|us/pacific|los angeles|pt|pst|pdt)$')
+TIME = re.compile(r'^(?:\d{4}-\d{2}-\d{2}[T ])?(\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(?:([AaPp])\.?[Mm]\.?(?![A-Za-z]))?\s*(.*)$', re.S)
+
+def split_time(t):
+    """A raw time -> (clock, label): '09:30:00 AM Pacific Time - Los Angeles' -> ('9:30 AM', 'Pacific Time - Los Angeles').
+    clock is '' when the digits are not a time. label is whatever follows the time, '' when nothing does."""
     t = ('' if t is None else str(t)).strip()
-    m = re.match(r'^(?:\d{4}-\d{2}-\d{2}[T ])?(\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(?:([AaPp])\.?[Mm]\.?)?(?:\s*(?:PT|PST|PDT))?$', t)
-    if not m: return ''
-    h, mi, ap = int(m.group(1)), m.group(2), (m.group(3) or '').upper()
-    if int(mi) > 59 or h > 23 or (ap and not 1 <= h <= 12): return ''
+    m = TIME.match(t)
+    if not m: return '', ''
+    h, mi, ap, label = int(m.group(1)), m.group(2), (m.group(3) or '').upper(), m.group(4).strip()
+    if int(mi) > 59 or h > 23 or (ap and not 1 <= h <= 12): return '', label
     if ap: ap += 'M'
     else:
         ap = 'PM' if h >= 12 else 'AM'; h = h % 12 or 12
-    return '%d:%s %s' % (h, mi, ap)
+    return '%d:%s %s' % (h, mi, ap), label
+
+def is_pacific(label):
+    return bool(PACIFIC.match(re.sub(r'\s+', ' ', label.replace('_', ' ')).strip(' .').lower()))
+
+def clean_time(t, zone_labels=True):
+    """'09:30 AM', '9:30 am', '09:30:00', '21:30', '09:30:00.000', '2026-12-19T09:30:00', '9:30 AM PST',
+    '09:30:00 AM Pacific Time - Los Angeles' -> '9:30 AM'.
+    A time with a UTC offset, a Z or any label that is not plainly Pacific time is not read: the right
+    Pacific time would be a guess. zone_labels=False reads no labelled time at all (see main)."""
+    clock, label = split_time(t)
+    if not clock or (label and not (zone_labels and is_pacific(label))): return ''
+    return clock
+
+def zone_label(t):
+    """The time zone label after a time, for the report: 'Pacific Time - Los Angeles'. '' when there is none.
+    Only plain label characters are passed on; anything else is shown as a shape (see shape)."""
+    clock, label = split_time(t)
+    if not clock or not label: return ''
+    return label[:40] if re.match(r'^[A-Za-z(][A-Za-z0-9 /_&()+:.\-]*$', label) else shape(label)
 
 MONTHS3 = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
@@ -142,7 +175,7 @@ def shape(v):
     if v is None: return 'null'
     if not isinstance(v, str): return type(v).__name__
     if not v.strip(): return 'empty'
-    return re.sub(r'[a-z]', 'a', re.sub(r'[A-Z]', 'A', re.sub(r'\d', '9', v.strip())))[:32]
+    return re.sub(r'[a-z]', 'a', re.sub(r'[A-Z]', 'A', re.sub(r'\d', '9', v.strip())))[:48]
 
 def usable(rec):
     return bool(rec.get('date') and rec.get('start') and rec.get('end'))
@@ -220,28 +253,15 @@ def main():
     if fields_out:
         open(fields_out, 'w').write(json.dumps({'output_fields': out_names, 'search_fields': search_names,
                                                  'chosen_output': fmap, 'chosen_search': start_search}, indent=1))
-    recs, mode, gets, why_get = {}, 'search', 0, ''
-    fixed, missing, shapes, rows = 0, {'date': 0, 'start': 0, 'end': 0}, {}, []
-    try:
-        must = ('id', 'name', 'start_date', 'start_time', 'end_time')
-        if not start_search or any(not fmap[k] for k in must):
-            raise ApiError('needed fields not offered: ' + ', '.join([k for k in must if not fmap[k]] + ([] if start_search else ['search: Event Start Date'])))
-        (y0, m0), (y1, m1) = months[0], months[-1]
-        first = '%04d-%02d-01' % (y0, m0)
-        last = '%04d-%02d-%02d' % (y1, m1, calendar.monthrange(y1, m1)[1])
-        outputs = [v for v in fmap.values() if v]
-        rows, page = [], 0
-        while True:  # one search request at a time (Neon's limit for events/search)
-            ans = call('POST', '/events/search', {
-                'searchFields': [{'field': start_search, 'operator': 'GREATER_AND_EQUAL', 'value': first},
-                                 {'field': start_search, 'operator': 'LESS_AND_EQUAL', 'value': last}],
-                'outputFields': outputs, 'pagination': {'currentPage': page, 'pageSize': 200}}, auth=auth)
-            rows += (ans or {}).get('searchResults') or []
-            pg = (ans or {}).get('pagination') or {}
-            page += 1
-            if page >= int(pg.get('totalPages') or 1) or page > 50: break
+    mode, why_get, rows, gets = 'search', '', [], [0]
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    def read_rows(zone_labels):
+        """Search rows -> records. zone_labels=False: a time with a time zone label is not read, so each
+        such event is looked up on its own instead (used when the labelled times look wrong, see below)."""
+        recs, fixed, missing, shapes = {}, 0, {'date': 0, 'start': 0, 'end': 0}, {}
+        zones = {'read': {}, 'not_read': {}}
         need_get = [k for k in ('category', 'venue', 'street', 'city', 'zip', 'publish', 'archived') if not fmap[k]]
-        now = datetime.datetime.now(datetime.timezone.utc)
         get_fails = 0
         for r in rows:
             if not isinstance(r, dict): continue
@@ -256,11 +276,15 @@ def main():
             old = cache.get(eid) or {}
             if old.get('style') == 'new' and old.get('ok'): continue
             rec = {'title': text(g('name')), 'date': clean_date(g('start_date')), 'end_date': clean_date(g('end_date')),
-                   'start': clean_time(g('start_time')), 'end': clean_time(g('end_time')),
+                   'start': clean_time(g('start_time'), zone_labels), 'end': clean_time(g('end_time'), zone_labels),
                    'category': text(g('category')), 'venue': text(g('venue')), 'street': text(g('street')),
                    'city': text(g('city')), 'zip': text(g('zip'))[:5],
                    'publish': truthy(g('publish')) if fmap['publish'] else None,
                    'archived': truthy(g('archived')) if fmap['archived'] else None}
+            for k, f in (('start', 'start_time'), ('end', 'end_time')):
+                z = zone_label(g(f))
+                if z:
+                    zc = zones['read' if rec[k] else 'not_read']; zc[z] = zc.get(z, 0) + 1
             row_ok = usable(rec)
             if not row_ok:
                 for k, f in (('date', 'start_date'), ('start', 'start_time'), ('end', 'end_time')):
@@ -273,10 +297,10 @@ def main():
                 e = extra.get(eid)
                 age = minutes_since((e or {}).get('at'), now)
                 fresh = bool(e) and ((age is not None and age < get_refresh) if not row_ok else e.get('checked') == today)
-                if not fresh and gets < max_gets and get_fails < 5:
+                if not fresh and gets[0] < max_gets and get_fails < 5:
                     try:
                         e = from_event(call('GET', '/events/%s' % eid, auth=auth) or {}, shapes); e['checked'] = today; e['at'] = RUN
-                        extra[eid] = e; gets += 1; fresh = True; get_fails = 0
+                        extra[eid] = e; gets[0] += 1; fresh = True; get_fails = 0
                     except ApiError:
                         get_fails += 1  # five in a row: stop asking this run
                 if e:
@@ -286,22 +310,60 @@ def main():
                         rec.update(date=e['date'], end_date=e.get('end_date') or '', start=e['start'], end=e['end'])
                         fixed += 1
             recs[eid] = rec
+        return recs, fixed, missing, shapes, zones
+
+    def changed_at_once(recs):
+        """(events whose date or time differs from the last good details, events that could be compared)"""
+        both = [(e, r) for e, r in recs.items() if usable(r) and (cache.get(e) or {}).get('ok') and usable(cache[e])]
+        moved = [e for e, r in both if (r['date'], r['start'], r['end']) != (cache[e].get('date'), cache[e].get('start'), cache[e].get('end'))]
+        return moved, both
+
+    try:
+        must = ('id', 'name', 'start_date', 'start_time', 'end_time')
+        if not start_search or any(not fmap[k] for k in must):
+            raise ApiError('needed fields not offered: ' + ', '.join([k for k in must if not fmap[k]] + ([] if start_search else ['search: Event Start Date'])))
+        (y0, m0), (y1, m1) = months[0], months[-1]
+        first = '%04d-%02d-01' % (y0, m0)
+        last = '%04d-%02d-%02d' % (y1, m1, calendar.monthrange(y1, m1)[1])
+        outputs = [v for v in fmap.values() if v]
+        page = 0
+        while True:  # one search request at a time (Neon's limit for events/search)
+            ans = call('POST', '/events/search', {
+                'searchFields': [{'field': start_search, 'operator': 'GREATER_AND_EQUAL', 'value': first},
+                                 {'field': start_search, 'operator': 'LESS_AND_EQUAL', 'value': last}],
+                'outputFields': outputs, 'pagination': {'currentPage': page, 'pageSize': 200}}, auth=auth)
+            rows += (ans or {}).get('searchResults') or []
+            pg = (ans or {}).get('pagination') or {}
+            page += 1
+            if page >= int(pg.get('totalPages') or 1) or page > 50: break
+        recs, fixed, missing, shapes, zones = read_rows(True)
+        # Sanity check (Dec 15, 2026): staff never change a third of all events in one half hour. If the API's
+        # dates or times differ from the last good details for that many events at once, Neon most likely
+        # changed a format or a time zone.
+        moved, both = changed_at_once(recs)
+        labelled = sum(zones['read'].values())
+        zone_check = {'compared': len(both), 'different': len(moved)} if labelled else None
+        distrusted = ''
+        if labelled and len(both) >= max(1, mass_min) and len(moved) > mass_share * len(both):
+            # Dec 17, 2026: the times that looked wrong came with a time zone label we read as Pacific.
+            # Do not trust the labelled times this run: look each event up on its own instead, and
+            # check those answers the same way.
+            distrusted = '%d of %d events' % (len(moved), len(both))
+            recs, fixed, missing, shapes, _ = read_rows(False)  # "zones" stays as first read: the labels were fine, the times were not
+            moved, both = changed_at_once(recs)
     except ApiError as ex:
         # No one-by-one fallback: run.py reads the event pages instead and notes it in the report.
         print(json.dumps({'api': 'failed', 'why': str(ex)})); sys.exit(3)
 
-    # Sanity check (Dec 15, 2026): staff never change a third of all events in one half hour. If the API's
-    # dates or times differ from the last good details for that many events at once, Neon most likely
-    # changed a format or a time zone. Save nothing, so a wrong time is never published. The public
-    # pages are then read instead (tools/neon_details.py); if the change was real they will agree with
-    # the API, and the next run accepts it again.
-    both = [(e, r) for e, r in recs.items() if usable(r) and (cache.get(e) or {}).get('ok') and usable(cache[e])]
-    moved = [e for e, r in both if (r['date'], r['start'], r['end']) != (cache[e].get('date'), cache[e].get('start'), cache[e].get('end'))]
+    # Still a third of all events changed at once: save nothing, so a wrong time is never published. The
+    # public pages are then read instead (tools/neon_details.py); if the change was real they will agree
+    # with the API, and the next run accepts it again.
     if len(both) >= max(1, mass_min) and len(moved) > mass_share * len(both):
         why = '%d of %d events changed date or time at once, which looks like a Neon format or time zone change, not real edits' % (len(moved), len(both))
         json.dump(extra, open(extra_path, 'w'), indent=1, sort_keys=True)
+        if distrusted: why += ' (the search times and the single lookups both)'
         print(json.dumps({'api': 'suspect', 'why': why, 'rows': len(recs), 'events': 0, 'unusable': len(recs),
-                          'fixed_by_get': fixed, 'extra_gets': gets})); sys.exit(4)
+                          'fixed_by_get': fixed, 'extra_gets': gets[0]})); sys.exit(4)
 
     got, bad = 0, []
     for eid, rec in recs.items():
@@ -316,7 +378,13 @@ def main():
     json.dump(cache, open(cache_path, 'w'), indent=1, sort_keys=True)
     json.dump(extra, open(extra_path, 'w'), indent=1, sort_keys=True)
     out = {'api': 'ok', 'mode': mode, 'why_mode': why_get, 'run': RUN, 'rows': len(recs), 'events': got,
-           'unusable': len(bad), 'fixed_by_get': fixed, 'extra_gets': gets}
+           'unusable': len(bad), 'fixed_by_get': fixed, 'extra_gets': gets[0]}
+    if zones['read'] or zones['not_read']:
+        # time zone labels on the search times (labels and counts only), and how the labelled times
+        # compared with the last good details
+        out['zones'] = dict((k, dict(sorted(v.items(), key=lambda kv: -kv[1])[:3])) for k, v in zones.items() if v)
+    if zone_check: out['zone_check'] = zone_check
+    if distrusted: out['zone_distrusted'] = distrusted
     if any(missing.values()):
         # counts and shapes only, never values: this line goes into the public report
         out['missing'] = missing
