@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "changed": false,
+ "problem": "",
+ "fix": "",
+ "key": "",
+ "long_titles": [],
+ "warnings": [],
+ "health": {
+  "notify": "issue",
+  "weekly_note": true,
+  "runs_in_a_row": 4,
+  "new": [],
+  "closed": [],
+  "page_reads_24h": 8,
+  "open": []
+ }
+}

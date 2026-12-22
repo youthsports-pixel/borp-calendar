@@ -1,0 +1,73 @@
+BORP calendar run, Dec 22, 2026 02:41 AM (Pacific time). Source: Neon event pages
+Months: December 2026, January 2027, February 2027, March 2027
+Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
+Neon 2026-12: 101 sessions, 42 titles
+Neon 2027-01: 65 sessions, 22 titles
+Neon 2027-02: 47 sessions, 16 titles
+Neon 2027-03: 32 sessions, 11 titles
+Neon API: 239 legacy events read by search (0 single event lookups).
+Neon search times come with a time zone label, read as Pacific time: "Pacific Time - Los Angeles" (478 start and end times). Compared with the last good details: 239 of 239 events the same.
+Neon event pages: {"fetched": 0, "wanted": 0, "left_for_later": 0, "kept_last_good": [], "stale": ["209263"], "cached": 241, "sessions_ids": 241, "unreadable": []}
+
+Neon build: December 2026, January 2027, February 2027, March 2027
+Sessions: December 101, January 65, February 47, March 32
+Read from Neon: 244 of 245 (0% could not be read)
+
+LEFT OFF
+  none
+
+NEW IN NEON (not on the sheet)
+  December 2: Power Soccer Open Gym (ID 209262): 12:30 PM to 2:30 PM, James Kenney Community Center, 1720 8th St., Berkeley
+  December 12: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  December 19: 3v3 Wheelchair Basketball Tournament (ID 209252): 9:30 AM to 4:00 PM, Gene Friend Recreation Center, 77 Harriet St, San Francisco
+  December 19: December Cycling El Cerrito (ID 209263): 10:00 AM to 2:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  January 9: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament (ID 215289): 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
+  January 10: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament (ID 215289): 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
+  January 23: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  January 24: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
+  January 25: MicroMobility Demo (Oakland) at Grassroots Open Assistive Tech (GOAT) (ID 215276): 12:00 PM to 3:00 PM, GOAT, behind the Bookmark Bookstore, 469 10th Street, Oakland
+  February 5: Chris Finn Memorial Poker Slam 2027 (ID 215270): 6:00 PM to 10:00 PM, Ed Roberts Campus, 3075 Adeline St., Berkeley
+
+NEON DIFFERS FROM THE SHEET
+  December 2: Move to the Beats! (ID 201260): time 2:30 PM to 3:30 PM (sheet: 5:30 PM to 6:30 PM)
+  December 5: 29th Annual BORP Goalball Invitational Tournament (ID 207105): time 10:00 AM to 5:00 PM (sheet: 10:00 AM to 4:00 PM)
+  December 6: 29th Annual BORP Goalball Invitational Tournament (ID 207105): time 10:00 AM to 5:00 PM (sheet: 10:00 AM to 4:00 PM)
+  December 13: Power Soccer Explore More Clinic (ID 209264): time 2:00 PM to 4:30 PM (sheet: 2:00 PM to 4:45 PM)
+
+CATEGORY NOT IN THE MAP
+  none
+
+COULD NOT READ FROM NEON
+  December 12: December Cycling El Cerrito (ID 209263), this day is not on its Neon event page
+
+USING LAST GOOD DETAILS
+  December 19: December Cycling El Cerrito (ID 209263): Neon could not be re-read (missing date, start, end). Showing the details last confirmed Dec 20.
+
+DATE MISMATCH
+  none
+
+CANCELED
+  December 7: Sit Fit (ID 200560)
+  December 14: Sit Fit (ID 200610)
+  December 21: Gentle Stretch and Movement (ID 211714)
+  December 24: Adapt & Strengthen with Nikki (ID 202310)
+  December 24: Open Gym (ID 210164)
+  December 25: Fitness for All (ID 211014)
+  December 28: Gentle Stretch and Movement (ID 211764)
+  December 30: Open Gym (ID 209464)
+  December 31: Open Gym (ID 210214)
+  January 1: Fitness for All (ID 211064)
+
+CLOSED
+  December 3: Cycling Center Thursday Open Hours (ID 162939)
+  December 5: Berkeley Cycling Center Saturday Open Hours (ID 160834)
+
+ONE-DAY TIME FROM THE TITLE
+  December 31: Adaptive Pickleball Thursdays at Ocean View (ID 194241): 6:30 PM to 8:00 PM
+
+TESTS
+LIVE PROBLEMS: 0
+
+No changes since the last update. Nothing replaced.
+
+ROBOT HEALTH: normal. This update took 4 min 31 s. Neon pages loaded in the last 24 hours: 8.
