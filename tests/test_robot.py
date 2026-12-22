@@ -7,6 +7,8 @@ What it proves:
      makes every event page get re-read.
   2. A search row with no date or time is looked up on its own (GET /events/{id}).
   3. A sudden change of date or time on a third of all events is treated as a Neon format change.
+     Dec 17, 2026: a search time with a time zone label is read only when the label plainly says Pacific
+     time; labelled times that look wrong are not trusted, and each event is looked up instead.
   4. Page reads: nothing is loaded twice within the retry hours, there is a per-run limit, new events
      go first, and a page that cannot be read keeps its last good details.
   5. Last good details stop being shown after max_stale_days.
@@ -62,15 +64,16 @@ def good(style='api', **kw):
 
 FIELDS = ['Event ID', 'Event Name', 'Event Start Date', 'Event Start Time', 'Event End Date', 'Event End Time',
           'Event Category Name', 'Event Location Name', 'Address Line 1', 'City', 'Zip Code', 'Event Web Publish', 'Event Archive']
-def fake_api(start='09:30 AM', end='11:00 AM', get_start='9:30 AM', get_end='11:00 AM', date='2026-12-20', log=None):
+def fake_api(start='09:30 AM', end='11:00 AM', get_start='9:30 AM', get_end='11:00 AM', date='2026-12-20', log=None, per=None):
+    per = per or {}  # event ID -> (start, end) for search rows that differ from the rest
     def call(method, path, body=None, auth=None, tries=5):
         if log is not None: log.append((method, path.split('?')[0]))
         if path.endswith('/outputFields'): return {'standardFields': FIELDS}
         if path.endswith('/searchFields'): return {'standardFields': [{'fieldName': 'Event Start Date'}]}
         if path == '/events/search':
             return {'pagination': {'totalPages': 1}, 'searchResults': [
-                {'Event ID': e, 'Event Name': 'Event %s' % e, 'Event Start Date': date, 'Event Start Time': start,
-                 'Event End Date': date, 'Event End Time': end, 'Event Category Name': 'Cycling', 'Event Location Name': 'Gym',
+                {'Event ID': e, 'Event Name': 'Event %s' % e, 'Event Start Date': date, 'Event Start Time': per.get(e, (start, end))[0],
+                 'Event End Date': date, 'Event End Time': per.get(e, (start, end))[1], 'Event Category Name': 'Cycling', 'Event Location Name': 'Gym',
                  'Address Line 1': '1 Main St', 'City': 'Berkeley', 'Zip Code': '94710', 'Event Web Publish': 'Yes', 'Event Archive': 'No'}
                 for e in IDS + ['9999']]}  # 9999 is not on the public calendar
         if path.startswith('/events/'):
@@ -107,8 +110,23 @@ page_new = lambda eid: {'style': 'new'}  # a next-gen page; with --no-browser it
 for raw, want in (('09:30 AM', '9:30 AM'), ('9:30 am', '9:30 AM'), ('09:30:00', '9:30 AM'), ('21:30', '9:30 PM'), ('12:00 PM', '12:00 PM'),
                   ('00:15', '12:15 AM'), ('09:30:00.000', '9:30 AM'), ('2026-12-19T09:30:00', '9:30 AM'), ('9:30 AM PST', '9:30 AM'),
                   ('9:30 p.m.', '9:30 PM'), ('2026-12-19T17:30:00Z', ''), ('09:30:00-08:00', ''), ('25:00', ''), ('13:00 PM', ''),
-                  (None, ''), ('', ''), (930, ''), ({'a': 1}, '')):
+                  (None, ''), ('', ''), (930, ''), ({'a': 1}, ''),
+                  # Dec 17, 2026: times with a time zone label. Only a plainly Pacific label is read.
+                  ('09:30:00 AM Pacific Time - Los Angeles', '9:30 AM'), ('12:00:00 PM Pacific Time - Los Angeles', '12:00 PM'),
+                  ('12:15:00 AM Pacific Time - Los Angeles', '12:15 AM'), ('09:30 pm  pacific time - los angeles ', '9:30 PM'),
+                  ('21:30:00 Pacific Time', '9:30 PM'), ('09:30 AM America/Los_Angeles', '9:30 AM'),
+                  ('09:30 AM (GMT-08:00) Pacific Time (US & Canada)', '9:30 AM'), ('9:30 AM PDT', '9:30 AM'),
+                  ('09:30:00 AM Eastern Time - New York', ''), ('09:30:00 AM Central Time - Chicago', ''),
+                  ('09:30:00 AM Mountain Time - Denver', ''), ('09:30:00 AM Pacific Time - Vancouver', ''),
+                  ('09:30 AM Pacific/Honolulu', ''), ('09:30 AM Pacific/Auckland', ''), ('09:30 AM (GMT-05:00) Pacific Time', ''),
+                  ('09:30:00 AM Pacific Time - Los Angeles (tentative)', ''), ('09:30 AM UTC', ''), ('9:30 AMERICA', ''),
+                  ('13:00:00 PM Pacific Time - Los Angeles', ''), ('09:30:00 AM Time zone', '')):
     check(neon_api.clean_time(raw) == want, 'time %r -> %r' % (raw, want))
+check(neon_api.clean_time('09:30:00 AM Pacific Time - Los Angeles', False) == '' and neon_api.clean_time('09:30 AM', False) == '9:30 AM',
+      'with labels switched off, a labelled time is not read and a plain one still is')
+check(neon_api.zone_label('09:30:00 AM Pacific Time - Los Angeles') == 'Pacific Time - Los Angeles' and neon_api.zone_label('09:30 AM') == ''
+      and neon_api.zone_label('09:30 AM <b>x</b>') == '<a>a</a>', 'the report gets the time zone label only, and odd text only as a shape')
+check(neon_api.shape('09:30:00 AM Pacific Time - Los Angeles') == '99:99:99 AA Aaaaaaa Aaaa - Aaa Aaaaaaa', 'a shape is no longer cut off before the end of the label')
 for raw, want in (('2026-12-19', '2026-12-19'), ('2026-12-19T09:30:00', '2026-12-19'), ('12/19/2026', '2026-12-19'),
                   ('Dec 19, 2026', '2026-12-19'), ('December 19, 2026', '2026-12-19'), ('2026-13-40', ''), (None, ''), (20261219, ''), ('soon', '')):
     check(neon_api.clean_date(raw) == want, 'date %r -> %r' % (raw, want))
@@ -152,6 +170,40 @@ check(code == 4 and out['api'] == 'suspect' and cache == base, 'every time moved
 few = dict(base); few['1000'] = good(start='8:00 AM', neon_title='Event 1000')
 code, out, cache, cp, d = run_api(few)
 check(code == 0 and out['events'] == N and cache['1000']['start'] == '9:30 AM', 'one event changed: a normal edit, saved')
+
+# ---- 3c. Dec 17, 2026: search times with a time zone label
+PT = ' Pacific Time - Los Angeles'
+count_gets = lambda log: len([x for x in log if x[0] == 'GET' and x[1].startswith('/events/') and 'search' not in x[1]])
+log = []
+code, out, cache, cp, d = run_api(base, start='09:30:00 AM' + PT, end='11:00:00 AM' + PT, log=log)
+check(code == 0 and out['events'] == N and out['unusable'] == 0 and out['fixed_by_get'] == 0 and count_gets(log) == 0,
+      'search times labelled Pacific: all %d read from the one search, no single lookups' % N)
+check(out.get('zones') == {'read': {'Pacific Time - Los Angeles': 2 * N}} and out.get('zone_check') == {'compared': N, 'different': 0}
+      and 'missing' not in out, 'the report names the label and says the times match the last good details')
+check(all(cache[e]['start'] == '9:30 AM' and cache[e]['end'] == '11:00 AM' and cache[e]['api_run'] == out['run'] for e in IDS), 'and they are saved as plain Pacific times')
+log = []
+code, out, cache, cp, d = run_api(few, start='09:30:00 AM' + PT, end='11:00:00 AM' + PT, log=log)
+check(code == 0 and cache['1000']['start'] == '9:30 AM' and out['zone_check'] == {'compared': N, 'different': 1} and count_gets(log) == 0,
+      'one labelled time differs from the last good details: a normal edit, saved, no lookups')
+log = []
+code, out, cache, cp, d = run_api(base, start='12:30:00 PM Eastern Time - New York', end='02:00:00 PM Eastern Time - New York', log=log)
+check(code == 0 and out['events'] == N and out['fixed_by_get'] == N and count_gets(log) == N and all(cache[e]['start'] == '9:30 AM' for e in IDS),
+      'search times labelled Eastern: none is read, every event is looked up on its own')
+check(out['zones'] == {'not_read': {'Eastern Time - New York': 2 * N}} and 'zone_check' not in out, 'and the report names the label that was not read')
+log = []
+code, out, cache, cp, d = run_api(base, start='09:30:00 AM' + PT, end='11:00:00 AM' + PT, log=log,
+                                  per={'1003': ('12:30:00 PM Eastern Time - New York', '02:00:00 PM Eastern Time - New York'), '1004': ('09:30:00 AM' + PT, None)})
+check(code == 0 and out['events'] == N and out['fixed_by_get'] == 2 and count_gets(log) == 2 and cache['1003']['start'] == '9:30 AM',
+      'two odd rows among Pacific ones: only those two events are looked up')
+log = []
+code, out, cache, cp, d = run_api(base, start='11:30:00 AM' + PT, end='01:00:00 PM' + PT, log=log)
+check(code == 0 and out['api'] == 'ok' and out.get('zone_distrusted') == '%d of %d events' % (N, N) and count_gets(log) == N,
+      'labelled Pacific but 2 hours off the last good details on every event: not trusted, every event looked up instead')
+check(out['events'] == N and all(cache[e]['start'] == '9:30 AM' and cache[e]['end'] == '11:00 AM' for e in IDS) and out['zone_check'] == {'compared': N, 'different': N}
+      and out['zones'] == {'read': {'Pacific Time - Los Angeles': 2 * N}},
+      'and the lookups, which agree with the last good details, are what gets saved')
+code, out, cache, cp, d = run_api(base, start='11:30:00 AM' + PT, end='01:00:00 PM' + PT, get_start='11:30 AM', get_end='1:00 PM')
+check(code == 4 and out['api'] == 'suspect' and cache == base, 'labelled times and lookups both 2 hours off: nothing saved, flagged as suspect')
 
 # ---- 3b. a next-gen page that could not be read takes the API answer; one that was read keeps its page details
 mixed = dict(base)

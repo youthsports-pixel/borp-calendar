@@ -96,7 +96,12 @@ def api_detail(api):
     if any(m.values()): parts.append('missing: ' + ', '.join('%s on %d' % (k, v) for k, v in m.items() if v))
     for f, sh in (api.get('shapes') or {}).items():
         parts.append('"%s" looks like %s' % (f, ', '.join('%s (%d times)' % kv for kv in sh.items())))
+    z = (api.get('zones') or {}).get('not_read')
+    if z: parts.append('time zone label not read as Pacific: ' + zone_list(z))
     return '; '.join(parts)
+
+def zone_list(z, what='times'):
+    return ', '.join('"%s" (%d %s)' % (k, v, what) for k, v in z.items())
 
 def main():
     dry = DRY
@@ -163,7 +168,15 @@ def main():
             say('Neon API: %d legacy events read by search (%d single event lookups).' % (good, api['extra_gets']))
             skip = ['--skip-api-run', api['run']]
             facts['api'] = 'ok'
-            if fixed:
+            zones, zc = api.get('zones') or {}, api.get('zone_check') or {}
+            if api.get('zone_distrusted'):
+                # Dec 17, 2026: labelled search times that disagree with the last good details are not used.
+                say('NOTE: Neon\'s search times (with a time zone label) differed from the last good details on %s at once, so they were not trusted this run. Each event was looked up on its own instead.' % api['zone_distrusted'])
+                notes_for_raph.append('The Neon API search times disagreed with the last good details on %s at once, so the robot looked each event up one by one. The search time format needs a look.' % api['zone_distrusted'])
+            elif zones.get('read'):
+                say('Neon search times come with a time zone label, read as Pacific time: %s. Compared with the last good details: %d of %d events the same.'
+                    % (zone_list(zones['read'], 'start and end times'), zc.get('compared', 0) - zc.get('different', 0), zc.get('compared', 0)))
+            if fixed and not api.get('zone_distrusted'):
                 say('NOTE: %d events had no usable date or time in the API search answer, so each was looked up on its own and is fine (%s).' % (fixed, api_detail(api)))
                 if fixed > max(2, 0.1 * rows):
                     notes_for_raph.append('The Neon API search stopped giving usable dates and times, so the robot looks each event up one by one. That works, but the search format needs a look.')
