@@ -1,17 +1,17 @@
-BORP calendar run, Dec 20, 2026 01:04 PM (Pacific time). Source: Neon event pages
+BORP calendar run, Dec 22, 2026 08:31 PM (Pacific time). Source: Neon event pages
 Months: December 2026, January 2027, February 2027, March 2027
 Event sheet: 36 programs. Last checked: Nov 17, 2026 (Molly, on the call). Update this date each time the sheet is reviewed.
-Neon 2026-12: 101 sessions, 42 titles
+Neon 2026-12: 102 sessions, 43 titles
 Neon 2027-01: 65 sessions, 22 titles
 Neon 2027-02: 47 sessions, 16 titles
 Neon 2027-03: 32 sessions, 11 titles
-Neon API: 239 legacy events read by search (0 single event lookups).
-NOTE: 239 events had no usable date or time in the API search answer, so each was looked up on its own and is fine (missing: start on 239, end on 239; "start_time" looks like 99:99:99 AA Aaaaaaa Aaaa - Aaa A (239 times); "end_time" looks like 99:99:99 AA Aaaaaaa Aaaa - Aaa A (239 times)).
-Neon event pages: {"fetched": 0, "wanted": 0, "left_for_later": 0, "kept_last_good": [], "stale": [], "cached": 241, "sessions_ids": 241, "unreadable": []}
+Neon API: 240 legacy events read by search (240 single event lookups).
+NOTE: 240 events had no usable date or time in the API search answer, so each was looked up on its own and is fine (missing: start on 240, end on 240; "start_time" looks like 99:99:99 AA Aaaaaaa Aaaa - Aaa A (240 times); "end_time" looks like 99:99:99 AA Aaaaaaa Aaaa - Aaa A (240 times)).
+Neon event pages: {"fetched": 0, "wanted": 0, "left_for_later": 0, "kept_last_good": [], "stale": ["209263"], "cached": 242, "sessions_ids": 242, "unreadable": []}
 
 Neon build: December 2026, January 2027, February 2027, March 2027
-Sessions: December 101, January 65, February 47, March 32
-Read from Neon: 244 of 245 (0% could not be read)
+Sessions: December 102, January 65, February 47, March 32
+Read from Neon: 245 of 246 (0% could not be read)
 
 LEFT OFF
   none
@@ -21,6 +21,7 @@ NEW IN NEON (not on the sheet)
   December 12: December Cycling El Cerrito (ID 209263): 10:00 AM to 4:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
   December 19: 3v3 Wheelchair Basketball Tournament (ID 209252): 9:30 AM to 4:00 PM, Gene Friend Recreation Center, 77 Harriet St, San Francisco
   December 19: December Cycling El Cerrito (ID 209263): 10:00 AM to 2:00 PM, Ohlone Greenway across Hill Street from El Cerrito del Norte BART, El Cerrito
+  December 23: SF VA Group Ride - December 23, 2026 (ID 216599): 12:00 PM to 3:00 PM, Golden Gate Park, Music Concourse Drive, San Francisco
   January 9: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament (ID 215289): 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
   January 10: BORP South Bay Sonics Recreational Wheelchair Basketball Tournament (ID 215289): 9:30 AM to 12:30 PM, Bascom Community Center, 1000 S. Bascom Ave., San Jose
   January 23: BORP Bay Area Ballerz Invitational Wheelchair Basketball Tournament (ID 215283): 8:30 AM to 4:00 PM, James Kenney Community Center, 1720 Eighth St., Berkeley
@@ -41,7 +42,7 @@ COULD NOT READ FROM NEON
   December 12: December Cycling El Cerrito (ID 209263), this day is not on its Neon event page
 
 USING LAST GOOD DETAILS
-  none
+  December 19: December Cycling El Cerrito (ID 209263): Neon could not be re-read (missing date, start, end). Showing the details last confirmed Dec 20.
 
 DATE MISMATCH
   none
@@ -69,19 +70,4 @@ TESTS
 LIVE PROBLEMS: 0
 
 WHAT CHANGED
-  CHANGED  December 21: Sit Fit, 4:00 PM to 4:30 PM, Online (CANCELED)
-        now December 21: Sit Fit, 4:00 PM to 4:30 PM, Online
-  CHANGED  December 21: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
-        now December 21: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley (CANCELED)
-  CHANGED  December 24: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
-        now December 24: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley (CANCELED)
-  CHANGED  December 25: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
-        now December 25: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley (CANCELED)
-  CHANGED  December 28: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
-        now December 28: Gentle Stretch and Movement, 10:00 AM to 11:00 AM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley (CANCELED)
-  CHANGED  December 30: Open Gym, 11:00 AM to 12:00 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
-        now December 30: Open Gym, 11:00 AM to 12:00 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley (CANCELED)
-  CHANGED  December 31: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
-        now December 31: Open Gym, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley (CANCELED)
-  CHANGED  January 1: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley
-        now January 1: Fitness for All, 4:30 PM to 5:30 PM, BORP Fitness Center, Ed Roberts Campus, 3075 Adeline St, Berkeley (CANCELED)
+  NEW      December 23: SF VA Group Ride - December 23, 2026, 12:00 PM to 3:00 PM, Golden Gate Park, Music Concourse Drive, San Francisco
