@@ -1,8 +1,6 @@
 {
  "open": {},
  "runs": [
-  {"api":"ok","at":"2026-12-16T23:46:37Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":327,"status":"ok"},
-  {"api":"ok","at":"2026-12-17T00:16:31Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":2,"secs":286,"status":"ok"},
   {"api":"ok","at":"2026-12-17T01:09:28Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":279,"status":"ok"},
   {"api":"ok","at":"2026-12-17T02:03:09Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":309,"status":"ok"},
   {"api":"ok","at":"2026-12-17T02:57:15Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":282,"status":"ok"},
@@ -226,6 +224,7 @@
   {"api":"ok","at":"2026-12-24T20:54:02Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":1,"secs":316,"status":"ok"},
   {"api":"ok","at":"2026-12-24T21:50:20Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":298,"status":"ok"},
   {"api":"ok","at":"2026-12-24T22:25:52Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":262,"status":"ok"},
-  {"api":"ok","at":"2026-12-24T23:26:00Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":264,"status":"ok"}
+  {"api":"ok","at":"2026-12-24T23:26:00Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":264,"status":"ok"},
+  {"api":"ok","at":"2026-12-25T00:19:47Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":2,"secs":309,"status":"ok"}
  ]
 }
