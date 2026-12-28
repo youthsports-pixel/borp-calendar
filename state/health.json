@@ -1,7 +1,6 @@
 {
  "open": {},
  "runs": [
-  {"api":"ok","at":"2026-12-20T06:18:44Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":274,"status":"ok"},
   {"api":"ok","at":"2026-12-20T07:06:06Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":326,"status":"ok"},
   {"api":"ok","at":"2026-12-20T07:59:35Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":279,"status":"ok"},
   {"api":"ok","at":"2026-12-20T08:54:45Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":275,"status":"ok"},
@@ -223,6 +222,7 @@
   {"api":"ok","at":"2026-12-28T02:36:04Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":286,"status":"ok"},
   {"api":"ok","at":"2026-12-28T03:37:52Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":1,"secs":272,"status":"ok"},
   {"api":"ok","at":"2026-12-28T04:52:17Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":303,"status":"ok"},
-  {"api":"ok","at":"2026-12-28T05:48:06Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":298,"status":"ok"}
+  {"api":"ok","at":"2026-12-28T05:48:06Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":0,"secs":298,"status":"ok"},
+  {"api":"ok","at":"2026-12-28T06:41:02Z","blank":[],"last_good":[],"left":0,"raw":{"api":false,"blank":false,"gap":false,"last-good":false,"pages":false,"slow":false},"reads":1,"secs":264,"status":"ok"}
  ]
 }
